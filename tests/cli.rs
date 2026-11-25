@@ -1,0 +1,630 @@
+use serde_json::{Value, json};
+use std::fs;
+use std::io::Write;
+use std::path::PathBuf;
+use std::process::{Command, Output, Stdio};
+
+const BIN: &str = env!("CARGO_BIN_EXE_asafe");
+
+struct Fixture {
+    root: tempfile::TempDir,
+    project: PathBuf,
+    config: PathBuf,
+}
+
+impl Fixture {
+    fn new() -> Self {
+        let root = tempfile::tempdir().unwrap();
+        let project = root.path().join("project");
+        let config = root
+            .path()
+            .join(if cfg!(windows) { "asafe" } else { ".asafe" });
+        fs::create_dir(&project).unwrap();
+        Self {
+            root,
+            project,
+            config,
+        }
+    }
+    fn command(&self) -> Command {
+        let mut cmd = Command::new(BIN);
+        cmd.current_dir(&self.project)
+            .env("HOME", self.root.path())
+            .env("APPDATA", self.root.path())
+            .env("XDG_CONFIG_HOME", self.root.path().join("xdg"));
+        cmd
+    }
+    fn run(&self, args: &[&str], code: i32) -> Output {
+        let out = self.command().args(args).output().unwrap();
+        assert_eq!(
+            out.status.code(),
+            Some(code),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        out
+    }
+    fn hook(&self, event: Value) -> Value {
+        let mut child = self
+            .command()
+            .arg("hook")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(event.to_string().as_bytes())
+            .unwrap();
+        let out = child.wait_with_output().unwrap();
+        assert!(out.status.success());
+        if out.stdout.is_empty() {
+            Value::Null
+        } else {
+            serde_json::from_slice(&out.stdout).unwrap()
+        }
+    }
+}
+
+#[test]
+fn hooks_and_audit() {
+    let f = Fixture::new();
+    for (tool, input, expected) in [
+        ("Bash", json!({"command":"ls"}), Value::Null),
+        ("mcp__files__get", json!({"path":".env"}), json!("deny")),
+        ("Bash", json!({"command":"cat .env.local"}), json!("deny")),
+        ("Bash", json!({"command":"bash test.sh"}), json!("deny")),
+        (
+            "NotebookEdit",
+            json!({"notebook_path":".claude/settings.json"}),
+            json!("deny"),
+        ),
+        (
+            "NotebookEdit",
+            json!({"notebook_path":"demo.ipynb"}),
+            Value::Null,
+        ),
+        ("Read", json!({"file_path":"~/.aws/config"}), json!("deny")),
+        (
+            "mcp__files__put",
+            json!({"file_path":"a","command":"ls"}),
+            json!("ask"),
+        ),
+    ] {
+        let output =
+            f.hook(json!({"hook_event_name":"PreToolUse","tool_name":tool,"tool_input":input}));
+        assert_eq!(output["hookSpecificOutput"]["permissionDecision"], expected);
+    }
+    let out = f.hook(json!({"hook_event_name":"BeforeTool", "tool_name":"run_shell_command", "tool_input":{"command":"unknown"}}));
+    assert_eq!(out["decision"], "deny");
+    fs::write(f.config.join("rules.json"), r#"{"mode":"warn"}"#).unwrap();
+    assert!(
+        f.hook(json!({"tool_name":"Read","tool_input":{"file_path":".env"}}))["systemMessage"]
+            .is_string()
+    );
+    let log = fs::read_to_string(f.config.join("audit.jsonl")).unwrap();
+    let rows: Vec<Value> = log
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(rows.len(), 10);
+    assert_eq!(rows[9]["verdict"], "deny");
+    assert_eq!(rows[9]["effective"], "allow");
+    assert!(!log.contains(".env.local"));
+}
+
+#[test]
+fn rule_precedence_and_migration() {
+    let f = Fixture::new();
+    let old = f.root.path().join("xdg/safe");
+    fs::create_dir_all(&old).unwrap();
+    let global = r#"{"rules":[{"cmd":["demo"],"action":"deny","reason":"global restriction"}]}"#;
+    fs::write(old.join("rules.json"), global).unwrap();
+    f.run(&["init"], 0);
+    assert_eq!(
+        fs::read_to_string(f.config.join("rules.json")).unwrap(),
+        global
+    );
+    f.run(&["init"], 2);
+    f.run(&["check", "demo"], 2);
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"rules":[{"cmd":["demo"],"action":"allow","reason":"local override"}]}"#,
+    )
+    .unwrap();
+    f.run(&["check", "demo"], 2);
+    let mut policy: Value = serde_json::from_str(global).unwrap();
+    policy["override_projects"] = json!([f.project]);
+    fs::write(f.config.join("rules.json"), policy.to_string()).unwrap();
+    let out = f.run(&["explain", "demo"], 0);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("local override"));
+    fs::write(f.project.join(".safe.json"), global).unwrap();
+    f.run(&["check", "demo"], 2);
+    fs::write(f.config.join("rules.json"), "{").unwrap();
+    f.run(&["check", "demo"], 2);
+}
+
+#[test]
+fn check_operands_paths_and_flags() {
+    let f = Fixture::new();
+    for (command, status) in [
+        ("rm file", 0),
+        ("rm ../outside", 2),
+        ("rm -- ../outside", 2),
+        ("sort -uo output input", 3),
+        ("sort --out=output input", 3),
+        ("uniq -c input", 0),
+        ("uniq input output", 3),
+        ("uniq input -output", 3),
+        ("uniq -- -in -out", 3),
+        ("cat < .env", 2),
+        ("cat ~/.ssh/config", 2),
+        ("cat ~/.config/chromium/Profile", 2),
+        ("grep --file=.env text", 2),
+        ("cat $path", 3),
+        ("cargo --version", 0),
+        ("printf -v PATH x", 3),
+        ("file --compile", 3),
+        ("date --set now", 3),
+        ("rg --search-zip term", 3),
+        ("diff --paginate a b", 3),
+    ] {
+        f.run(&["check", "--shell", "bash", command], status);
+    }
+}
+
+#[test]
+fn catalog_verdicts_and_ids() {
+    let f = Fixture::new();
+    for (shell, command, id, status) in [
+        (
+            "bash",
+            "docker compose up",
+            "catalog.shared.docker/compose/up",
+            3,
+        ),
+        (
+            "cmd",
+            "docker.exe compose up",
+            "catalog.shared.docker/compose/up",
+            3,
+        ),
+        (
+            "powershell",
+            "get-netadapter",
+            "catalog.powershell.Get-NetAdapter",
+            3,
+        ),
+        ("bash", "arch", "bash.arch", 0),
+        ("cmd", "date /t", "cmd.date.t", 0),
+        ("powershell", "Get-TimeZone", "powershell.get-timezone", 0),
+        ("bash", "git --version", "shared.git.version-query", 0),
+        ("powershell", "Clear-Disk", "powershell.clear-disk", 2),
+        ("bash", "git push --force", "shared.git.push.force", 2),
+    ] {
+        let out = f.run(&["explain", "--shell", shell, command], status);
+        assert!(
+            String::from_utf8_lossy(&out.stderr).contains(id),
+            "{command}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        let log = fs::read_to_string(f.config.join("audit.jsonl")).unwrap();
+        let last: Value = serde_json::from_str(log.lines().last().unwrap()).unwrap();
+        assert!(
+            last["rules"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|r| r["id"] == id)
+        );
+    }
+    f.run(&["check", "--shell", "cmd", "Get-NetAdapter"], 3);
+    let unknown = f.run(&["explain", "--shell", "bash", "unknown-example-4321"], 3);
+    assert!(!String::from_utf8_lossy(&unknown.stderr).contains("catalog."));
+    f.run(&["check", "--shell", "powershell", "gc -Raw .env"], 2);
+    f.run(&["check", "--shell", "powershell", "gc -Wait README.md"], 3);
+}
+
+#[test]
+fn named_overrides_and_parameter_limits() {
+    let f = Fixture::new();
+    f.run(&["init"], 0);
+    let project = f.project.join(".asafe.json");
+    let global = f.config.join("rules.json");
+    fs::write(&project, r#"{"overrides":{"catalog.shared.docker/compose/up":"allow","shared.git.version-query":"deny"}}"#).unwrap();
+    f.run(&["check", "docker compose up"], 3);
+    f.run(&["check", "git --version"], 2);
+    fs::write(
+        &global,
+        json!({"extends":"builtin","override_projects":[f.project]}).to_string(),
+    )
+    .unwrap();
+    f.run(&["check", "docker compose up"], 0);
+    f.run(&["check", "docker compose down"], 3);
+    f.run(&["check", "docker compose up .env"], 2);
+    fs::write(&project, r#"{"overrides":{"missing.id":"ask"}}"#).unwrap();
+    let out = f.run(&["check", "git status"], 2);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("missing.id"));
+
+    fs::write(&project, "{}").unwrap();
+    fs::write(&global, r#"{"rules":[{"shell":"powershell","cmd":["Get-Widget"],"action":"allow","allowed_parameters":["-Name"]},{"cmd":["Get-Content"],"action":"allow"}]}"#).unwrap();
+    f.run(
+        &["check", "--shell", "powershell", "Get-Widget -NAME label"],
+        0,
+    );
+    f.run(
+        &["check", "--shell", "powershell", "Get-Widget -Other label"],
+        3,
+    );
+    f.run(
+        &[
+            "check",
+            "--shell",
+            "powershell",
+            "Get-Content -Wait README.md",
+        ],
+        3,
+    );
+    f.run(&["check", "--shell", "bash", "git status"], 3);
+    fs::write(&global, r#"{"rules":[{"id":"x","cmd":["first"],"action":"allow"},{"id":"x","cmd":["second"],"action":"deny"}]}"#).unwrap();
+    assert!(String::from_utf8_lossy(&f.run(&["check", "first"], 2).stderr).contains("duplicate"));
+}
+
+#[test]
+fn windows_shell_commands() {
+    let f = Fixture::new();
+    for (command, status) in [
+        (
+            r#"gC -LiteralPath '.\release notes.txt' | Select -First 1"#,
+            0,
+        ),
+        ("Get-Location; git.exe status", 0),
+        ("Get-Location > $null", 0),
+        (r#"Write-Output 'ok' > 'build notes.txt' 2>&1"#, 0),
+        (r#"gci | Get-Content"#, 3),
+        ("Write-Output $message", 3),
+        ("Get-ChildItem Env:", 3),
+        ("Get-Content *.txt", 3),
+        ("Get-Content 'unterminated", 3),
+        ("Get-Content -LiteralPath:.env", 2),
+        (r#"Get-Content "$env:USERPROFILE\.aws\credentials""#, 2),
+        (r#"Write-Output 'ok' >> '.git\config'"#, 2),
+        (r#"Remove-Item -LiteralPath '..\outside'"#, 2),
+        ("Git.Exe push --force", 2),
+        (r#"Get-Location; cmd.exe /d /c "type .env""#, 2),
+    ] {
+        f.run(&["check", "--shell", "pwsh", command], status);
+    }
+    for (command, status) in [
+        (r#"DIR /b && TyPe ".\release notes.txt""#, 0),
+        ("@echo off\r\nver\r\n", 0),
+        ("dir /b >nul 2>&1", 0),
+        (r#"echo ok > "build notes.txt" 2>&1"#, 0),
+        (r#"echo ok | type README.md"#, 0),
+        (r#"echo ok > "..\outside""#, 3),
+        (r#"echo %MESSAGE%"#, 3),
+        (r#"echo !MESSAGE!"#, 3),
+        ("type *.txt", 3),
+        ("call demo.cmd", 3),
+        (r#"type "%USERPROFILE%\.ssh\config""#, 2),
+        (r#"type allowed & type ".env""#, 2),
+        (r#"echo ok > ".git\config""#, 2),
+        (r#"del ..\outside"#, 2),
+        ("git.exe push --force", 2),
+        (r#"pwsh -NoProfile -Command "Get-Content .env""#, 2),
+    ] {
+        f.run(&["check", "--shell", "cmd.exe", command], status);
+    }
+    f.run(
+        &["check", "Get-Location"],
+        if cfg!(windows) { 0 } else { 3 },
+    );
+    f.run(&["check", "--shell", "unknown", "echo ok"], 2);
+    f.run(
+        &[
+            "check",
+            "--shell",
+            "bash",
+            "powershell.exe -NoProfile -Command 'gc .env'",
+        ],
+        2,
+    );
+    for args in [
+        vec!["cmd.exe", "/k", "echo ready"],
+        vec!["cmd.exe", "/c", "ver"],
+        vec!["pwsh", "-Command", "Get-Location"],
+        vec!["powershell.exe", "-EncodedCommand", "fixture"],
+        vec!["powershell.exe", "-NoProfile", "-Command", "-"],
+    ] {
+        f.run(&args, 3);
+    }
+    f.run(&["powershell.exe", "-NoProfile", "-File", "example.ps1"], 2);
+}
+
+#[test]
+fn windows_script_files_hooks_and_rules() {
+    let f = Fixture::new();
+    for (name, content, status) in [
+        ("build.CMD", "@echo off\r\nDIR /b\r\n", 0),
+        ("check.bat", "@echo off\r\ntype .env\r\n", 2),
+        ("hello.PS1", "\u{feff}Get-Location; Write-Output 'hello'", 0),
+        ("check.ps1", "Write-Output 'hello'\r\nGet-Content .env", 2),
+    ] {
+        fs::write(f.project.join(name), content).unwrap();
+        f.run(&["--path", name], status);
+    }
+    let mut bytes = vec![0xff, 0xfe];
+    bytes.extend(
+        "Get-Content '.env'"
+            .encode_utf16()
+            .flat_map(u16::to_le_bytes),
+    );
+    fs::write(f.project.join("utf16.ps1"), bytes).unwrap();
+    f.run(&["--path", "utf16.ps1"], 2);
+    fs::write(f.project.join("script.txt"), "Get-Location").unwrap();
+    f.run(&["--path", "--shell", "PowerShell", "script.txt"], 0);
+
+    for (name, command, status) in [
+        ("PowerShell", "Get-Location", Value::Null),
+        ("PowerShell", r#"gc '.\.env'"#, json!("deny")),
+        ("Cmd", "dir /b", Value::Null),
+        ("Cmd", r#"DIR & TYPE .env"#, json!("deny")),
+    ] {
+        let event = json!({"tool_name":name, "tool_input":{"command":command}});
+        assert_eq!(
+            f.hook(event)["hookSpecificOutput"]["permissionDecision"],
+            status
+        );
+    }
+    let gemini = f.hook(
+        json!({"hook_event_name":"BeforeTool", "tool_name":"run_shell_command",
+        "tool_input":{"command":"Get-Location"}}),
+    );
+    assert_eq!(
+        gemini["decision"],
+        if cfg!(windows) {
+            Value::Null
+        } else {
+            json!("deny")
+        }
+    );
+    fs::write(f.project.join(".asafe.json"),
+        r#"{"rules":[{"shell":"powershell","cmd":["Get-Content"],"action":"deny","reason":"project read rule"}]}"#
+    ).unwrap();
+    let out = f.run(&["explain", "--shell", "powershell", "TYPE README.md"], 2);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("project read rule"));
+    f.run(&["check", "--shell", "cmd", "TYPE README.md"], 0);
+}
+
+#[cfg(windows)]
+#[test]
+fn guarded_windows_interpreters() {
+    let f = Fixture::new();
+    fs::write(f.project.join("release notes.txt"), "checked source\r\n").unwrap();
+    for args in [
+        vec![
+            "cmd.exe",
+            "/d",
+            "/c",
+            r#"type "release notes.txt" & echo done"#,
+        ],
+        vec![
+            "powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "Get-Content -LiteralPath 'release notes.txt'; Write-Output done",
+        ],
+    ] {
+        let out = f.run(&args, 0);
+        assert_eq!(
+            String::from_utf8_lossy(&out.stdout)
+                .lines()
+                .collect::<Vec<_>>(),
+            ["checked source", "done"]
+        );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn follow_links_and_execute_checked_snapshot() {
+    let f = Fixture::new();
+    std::os::unix::fs::symlink(f.root.path(), f.project.join("linked")).unwrap();
+    std::os::unix::fs::symlink(".env", f.project.join("alias")).unwrap();
+    f.run(&["check", "rm linked/new"], 2);
+    f.run(&["check", "cat alias"], 2);
+    f.run(&["check", "echo x > linked/new"], 3);
+    fs::write(f.project.join("demo.sh"), "echo \"$0\" \"$1\"").unwrap();
+    let out = f.run(&["sh", "demo.sh", "two words"], 0);
+    assert_eq!(out.stdout, b"demo.sh two words\n");
+    fs::write(f.project.join("demo.sh"), "sudo ls").unwrap();
+    f.run(&["sh", "demo.sh"], 2);
+    f.run(&["--path", "demo.sh"], 2);
+}
+
+#[cfg(any(unix, windows))]
+#[test]
+fn sandbox_enforces_file_access() {
+    let f = Fixture::new();
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let address = listener.local_addr().unwrap();
+    let _control = std::net::TcpStream::connect(address).unwrap();
+    listener.accept().unwrap();
+    let scratch = f.project.join("work");
+    fs::create_dir(&scratch).unwrap();
+    fs::write(f.project.join(".env"), "fixture").unwrap();
+    fs::write(f.root.path().join("outside"), "fixture").unwrap();
+    fs::write(f.project.join("allowed"), "readable").unwrap();
+    let ro = f.root.path().join("readonly");
+    let rw = f.root.path().join("writable");
+    fs::create_dir(&ro).unwrap();
+    fs::create_dir(&rw).unwrap();
+    fs::write(ro.join("data"), "data").unwrap();
+    fs::create_dir(f.project.join(".ssh")).unwrap();
+    fs::write(f.project.join(".ssh/key"), "fixture").unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(".env", f.project.join("linked")).unwrap();
+    let probe = scratch.join(if cfg!(windows) { "probe.exe" } else { "probe" });
+    fs::copy(std::env::current_exe().unwrap(), &probe).unwrap();
+    let out = f
+        .command()
+        .args(["run", "--no-net", "--ro"])
+        .arg(ro)
+        .arg("--rw")
+        .arg(rw)
+        .arg("--")
+        .arg(&probe)
+        .args(["--exact", "sandbox_probe", "--nocapture"])
+        .env("ASAFE_TEST_PROBE", address.to_string())
+        .env_remove("ASAFE_TEST_DESCENDANT")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert_eq!(fs::read(scratch.join("written")).unwrap(), b"ok");
+    assert_eq!(fs::read(scratch.join("descendant")).unwrap(), b"ok");
+    assert_eq!(fs::read(f.root.path().join("outside")).unwrap(), b"fixture");
+}
+
+#[test]
+fn sandbox_probe() {
+    if std::env::var_os("ASAFE_TEST_PROBE").is_none() {
+        return;
+    }
+    let address = std::env::var("ASAFE_TEST_PROBE").unwrap().parse().unwrap();
+    assert!(
+        std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_secs(1)).is_err()
+    );
+    assert_eq!(fs::read("allowed").unwrap(), b"readable");
+    assert_eq!(fs::read("../readonly/data").unwrap(), b"data");
+    assert!(fs::write("../readonly/data", "oops").is_err());
+    fs::write("../writable/new", "ok").unwrap();
+    #[cfg(unix)]
+    assert!(fs::read("linked").is_err());
+    for path in [".env", ".ssh/key", "../outside"] {
+        assert_eq!(
+            fs::read(path).unwrap_err().kind(),
+            std::io::ErrorKind::PermissionDenied,
+            "{path}"
+        );
+    }
+    assert!(fs::write("../outside", "oops").is_err());
+    fs::write("work/written", "ok").unwrap();
+    #[cfg(target_os = "linux")]
+    for domain in [libc::AF_UNIX, libc::AF_INET, libc::AF_INET6] {
+        for kind in [libc::SOCK_STREAM, libc::SOCK_DGRAM] {
+            assert_eq!(unsafe { libc::socket(domain, kind, 0) }, -1);
+            assert_eq!(
+                std::io::Error::last_os_error().raw_os_error(),
+                Some(libc::EPERM)
+            );
+        }
+    }
+    #[cfg(windows)]
+    unsafe {
+        use windows_sys::Win32::{Foundation::CloseHandle, Security::*, System::Threading::*};
+        let mut token = std::ptr::null_mut();
+        assert_ne!(
+            OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token),
+            0
+        );
+        let (mut yes, mut bytes) = (0u32, 0u32);
+        assert_ne!(
+            GetTokenInformation(
+                token,
+                TokenIsAppContainer,
+                (&mut yes as *mut u32).cast(),
+                4,
+                &mut bytes
+            ),
+            0
+        );
+        assert_ne!(yes, 0);
+        CloseHandle(token);
+        use windows_sys::Win32::System::JobObjects::*;
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        assert_ne!(
+            QueryInformationJobObject(
+                std::ptr::null_mut(),
+                JobObjectExtendedLimitInformation,
+                std::ptr::from_mut(&mut limits).cast(),
+                size_of_val(&limits) as u32,
+                std::ptr::null_mut(),
+            ),
+            0
+        );
+        assert_ne!(
+            limits.BasicLimitInformation.LimitFlags & JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+            0
+        );
+    }
+    // Repeat the same read, write and socket checks after another exec.
+    if std::env::var_os("ASAFE_TEST_DESCENDANT").is_some() {
+        fs::write("work/descendant", "ok").unwrap();
+    } else {
+        let child = PathBuf::from("work").join(format!("probe{}", std::env::consts::EXE_SUFFIX));
+        let status = Command::new(child)
+            .args(["--exact", "sandbox_probe", "--nocapture"])
+            .env("ASAFE_TEST_DESCENDANT", "1")
+            .status()
+            .unwrap();
+        assert!(
+            status.success(),
+            "sandboxed descendant exited with {status}"
+        );
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn unix_service_socket_isolation() {
+    use std::os::unix::net::{UnixListener, UnixStream};
+    let f = Fixture::new();
+    let scratch = f.project.join("sockets");
+    fs::create_dir(&scratch).unwrap();
+    let probe = f.project.join("probe");
+    fs::copy(std::env::current_exe().unwrap(), &probe).unwrap();
+    let mut listeners = Vec::new();
+    for name in ["docker.sock", "ssh-agent.sock", "bus"] {
+        let path = scratch.join(name);
+        let listener = UnixListener::bind(&path).unwrap();
+        let _client = UnixStream::connect(path).unwrap();
+        listener.accept().unwrap();
+        listeners.push(listener);
+    }
+    let out = f
+        .command()
+        .args(["run", "--"])
+        .arg(probe)
+        .args(["--exact", "socket_probe", "--nocapture"])
+        .env("ASAFE_TEST_SOCKETS", "1")
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}\n{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn socket_probe() {
+    if std::env::var_os("ASAFE_TEST_SOCKETS").is_none() {
+        return;
+    }
+    for name in ["docker.sock", "ssh-agent.sock", "bus"] {
+        let err =
+            std::os::unix::net::UnixStream::connect(std::path::Path::new("sockets").join(name))
+                .unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+    }
+}

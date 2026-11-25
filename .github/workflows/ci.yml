@@ -1,0 +1,36 @@
+name: Test and build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: asafe-linux-x86_64
+            binary: asafe
+          - os: macos-15
+            artifact: asafe-macos-arm64
+            binary: asafe
+          - os: windows-latest
+            artifact: asafe-windows-x86_64
+            binary: asafe.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup update stable
+      - run: cargo +stable fmt --check
+      - run: cargo +stable clippy --all-targets --locked -- -D warnings
+      - run: cargo +stable test --locked
+      - run: cargo +stable build --release --locked
+      - name: Package executable, rules and license
+        shell: bash
+        run: tar -czf "${{ matrix.artifact }}.tar.gz" LICENSE README.md rules.default.json rules -C target/release "${{ matrix.binary }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ matrix.artifact }}.tar.gz
+          archive: false
+          if-no-files-found: error

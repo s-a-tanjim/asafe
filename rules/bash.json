@@ -1,0 +1,321 @@
+{
+  "shell": "bash",
+  "rules": [
+    {
+      "id": "bash.arch",
+      "cmd": [
+        "arch"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.basename",
+      "cmd": [
+        "basename"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.cat",
+      "cmd": [
+        "cat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.cd",
+      "cmd": [
+        "cd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.cut",
+      "cmd": [
+        "cut"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.date",
+      "cmd": [
+        "date"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.df",
+      "cmd": [
+        "df"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.diff",
+      "cmd": [
+        "diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.dirname",
+      "cmd": [
+        "dirname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.du",
+      "cmd": [
+        "du"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.echo",
+      "cmd": [
+        "echo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.false",
+      "cmd": [
+        "false"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.file",
+      "cmd": [
+        "file"
+      ],
+      "max_args": 1,
+      "action": "allow"
+    },
+    {
+      "id": "bash.find",
+      "cmd": [
+        "find"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.getconf.long_bit",
+      "cmd": [
+        "getconf",
+        "LONG_BIT"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.grep",
+      "cmd": [
+        "grep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.head",
+      "cmd": [
+        "head"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.hostname",
+      "cmd": [
+        "hostname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.id",
+      "cmd": [
+        "id"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.ls",
+      "cmd": [
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.nproc",
+      "cmd": [
+        "nproc"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.printf",
+      "cmd": [
+        "printf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.pwd",
+      "cmd": [
+        "pwd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.realpath",
+      "cmd": [
+        "realpath"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.rg.version",
+      "cmd": [
+        "rg",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.rm",
+      "cmd": [
+        "rm"
+      ],
+      "action": "allow",
+      "reason": "project operand"
+    },
+    {
+      "id": "bash.sort",
+      "cmd": [
+        "sort"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.stat",
+      "cmd": [
+        "stat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.tail",
+      "cmd": [
+        "tail"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.tr",
+      "cmd": [
+        "tr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.true",
+      "cmd": [
+        "true"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.uname",
+      "cmd": [
+        "uname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.uniq",
+      "cmd": [
+        "uniq"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "at most one operand, so no output operand"
+    },
+    {
+      "id": "bash.wc",
+      "cmd": [
+        "wc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.which",
+      "cmd": [
+        "which"
+      ],
+      "action": "allow"
+    }
+  ],
+  "review_commands": {
+    "Review the code, plugins and configuration that may run.": [
+      "builtin",
+      "command",
+      "eval",
+      "exec",
+      "source",
+      "suspend",
+      "trap",
+      "type",
+      "umask"
+    ],
+    "Review the data sources, operands and output options.": [
+      "caller",
+      "compopt",
+      "dirs",
+      "help",
+      "jobs",
+      "set",
+      "times"
+    ],
+    "Review the input paths and the files this operation may change.": [
+      "alias",
+      "fc"
+    ],
+    "Review the target and any system configuration changes.": [
+      "bind",
+      "history",
+      "shopt"
+    ],
+    "Review this command's arguments and side effects.": [
+      "bg",
+      "compgen",
+      "complete",
+      "declare",
+      "disown",
+      "enable",
+      "exit",
+      "export",
+      "fg",
+      "getopts",
+      "hash",
+      "kill",
+      "let",
+      "local",
+      "logout",
+      "popd",
+      "pushd",
+      "read",
+      "readarray",
+      "readonly",
+      "shift",
+      "test",
+      "ulimit",
+      "unalias",
+      "unset",
+      "wait"
+    ]
+  }
+}

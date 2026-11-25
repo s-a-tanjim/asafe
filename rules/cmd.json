@@ -1,0 +1,140 @@
+{
+  "shell": "cmd",
+  "rules": [
+    {
+      "id": "cmd.cd",
+      "cmd": [
+        "cd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.chcp",
+      "cmd": [
+        "chcp"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.date.t",
+      "cmd": [
+        "date",
+        "/t"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.del.outside-project",
+      "cmd": [
+        "del"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "removal outside the project"
+    },
+    {
+      "id": "cmd.dir",
+      "cmd": [
+        "dir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.echo",
+      "cmd": [
+        "echo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.erase.outside-project",
+      "cmd": [
+        "erase"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "removal outside the project"
+    },
+    {
+      "id": "cmd.rd.outside-project",
+      "cmd": [
+        "rd"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "removal outside the project"
+    },
+    {
+      "id": "cmd.rmdir.outside-project",
+      "cmd": [
+        "rmdir"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "removal outside the project"
+    },
+    {
+      "id": "cmd.time.t",
+      "cmd": [
+        "time",
+        "/t"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.type",
+      "cmd": [
+        "type"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.ver",
+      "cmd": [
+        "ver"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.vol",
+      "cmd": [
+        "vol"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    }
+  ],
+  "review_commands": {
+    "Review the code, plugins and configuration that may run.": [
+      "for"
+    ],
+    "Review the data sources, operands and output options.": [
+      "assoc",
+      "date",
+      "path",
+      "set",
+      "time"
+    ],
+    "Review the input paths and the files this operation may change.": [
+      "copy",
+      "ftype",
+      "mkdir",
+      "mklink",
+      "move"
+    ],
+    "Review this command's arguments and side effects.": [
+      "cls",
+      "color",
+      "exit",
+      "if",
+      "popd",
+      "prompt",
+      "pushd",
+      "start",
+      "title"
+    ]
+  }
+}
