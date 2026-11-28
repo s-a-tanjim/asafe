@@ -45,9 +45,13 @@ impl Fixture {
         out
     }
     fn hook(&self, event: Value) -> Value {
+        self.hook_with(&[], event)
+    }
+    fn hook_with(&self, args: &[&str], event: Value) -> Value {
         let mut child = self
             .command()
             .arg("hook")
+            .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -113,6 +117,53 @@ fn hooks_and_audit() {
     assert_eq!(rows[9]["verdict"], "deny");
     assert_eq!(rows[9]["effective"], "allow");
     assert!(!log.contains(".env.local"));
+}
+
+#[test]
+fn hooks_for_other_agents() {
+    let f = Fixture::new();
+    let cwd = f.project.to_str().unwrap();
+    // Cursor
+    let shell = |command: &str| {
+        f.hook(json!({"hook_event_name":"beforeShellExecution","command":command,"cwd":cwd}))
+    };
+    assert_eq!(shell("ls"), json!({"permission":"allow"}));
+    assert_eq!(shell("cat .env")["permission"], "deny");
+    assert_eq!(shell("unknown")["permission"], "ask");
+    let read = |path: &str| {
+        f.hook(json!({"hook_event_name":"beforeReadFile","file_path":path,"workspace_roots":[cwd]}))
+    };
+    assert_eq!(read("notes.txt"), json!({"permission":"allow"}));
+    assert_eq!(read(".env")["permission"], "deny");
+    // Copilot CLI
+    let copilot = |tool: &str, args: Value| {
+        f.hook(json!({"toolName":tool,"toolArgs":args.to_string(),"cwd":cwd}))["permissionDecision"]
+            .clone()
+    };
+    assert_eq!(copilot("bash", json!({"command":"ls"})), Value::Null);
+    assert_eq!(copilot("bash", json!({"command":"cat .env"})), "deny");
+    assert_eq!(copilot("bash", json!({"command":"unknown"})), "ask");
+    assert_eq!(copilot("view", json!({"path":"notes.txt"})), Value::Null);
+    assert_eq!(copilot("edit", json!({"path":".git/config"})), "deny");
+    assert_eq!(copilot("other", json!({})), "ask");
+    // Codex CLI
+    let codex = |tool: &str, command: &str| {
+        f.hook_with(
+            &["--no-ask"],
+            json!({"hook_event_name":"PreToolUse","tool_name":tool,"tool_input":{"command":command},"cwd":cwd}),
+        )["hookSpecificOutput"]["permissionDecision"]
+            .clone()
+    };
+    assert_eq!(codex("Bash", "ls"), Value::Null);
+    assert_eq!(codex("Bash", "unknown"), "deny");
+    let patch =
+        |file: &str| format!("*** Begin Patch\n*** Update File: {file}\n@@\n-a\n+b\n*** End Patch");
+    assert_eq!(codex("apply_patch", &patch("src/lib.rs")), Value::Null);
+    assert_eq!(
+        codex("apply_patch", &patch(".git/hooks/pre-commit")),
+        "deny"
+    );
+    assert_eq!(codex("apply_patch", "nothing"), "deny");
 }
 
 #[test]
@@ -484,7 +535,8 @@ fn sandbox_enforces_file_access() {
         .unwrap();
     assert!(
         out.status.success(),
-        "{}\n{}",
+        "{}\n{}\n{}",
+        out.status,
         String::from_utf8_lossy(&out.stdout),
         String::from_utf8_lossy(&out.stderr)
     );
@@ -499,8 +551,24 @@ fn sandbox_probe() {
         return;
     }
     let address = std::env::var("ASAFE_TEST_PROBE").unwrap().parse().unwrap();
+    // The AppContainer cannot even start Winsock, and std panics when that
+    // fails, so only attempt the connection when Winsock is available.
+    #[cfg(windows)]
+    let sockets = {
+        #[link(name = "ws2_32")]
+        unsafe extern "system" {
+            fn WSAStartup(version: u16, data: *mut u64) -> i32;
+        }
+        // Larger than WSADATA and pointer-aligned.
+        let mut data = [0u64; 128];
+        unsafe { WSAStartup(0x0202, data.as_mut_ptr()) == 0 }
+    };
+    #[cfg(not(windows))]
+    let sockets = true;
     assert!(
-        std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_secs(1)).is_err()
+        !sockets
+            || std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_secs(1))
+                .is_err()
     );
     assert_eq!(fs::read("allowed").unwrap(), b"readable");
     assert_eq!(fs::read("../readonly/data").unwrap(), b"data");

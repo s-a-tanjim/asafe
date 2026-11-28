@@ -25,6 +25,9 @@ jobs:
       - run: cargo +stable fmt --check
       - run: cargo +stable clippy --all-targets --locked -- -D warnings
       - run: cargo +stable test --locked
+      - name: Show sandbox denials
+        if: failure() && runner.os == 'macOS'
+        run: log show --last 5m --style compact --predicate 'sender == "Sandbox" AND eventMessage CONTAINS "deny"' | tail -n 200
       - run: cargo +stable build --release --locked
       - name: Package executable, rules and license
         shell: bash
@@ -34,3 +37,18 @@ jobs:
           path: ${{ matrix.artifact }}.tar.gz
           archive: false
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.tar.gz --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

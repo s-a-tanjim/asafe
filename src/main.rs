@@ -14,7 +14,8 @@ use std::process::{Command, ExitCode};
 const USAGE: &str = "\
 asafe - deterministic safety gate for commands run by coding agents
 
-  asafe hook                       Claude Code PreToolUse or Gemini CLI BeforeTool JSON on stdin
+  asafe hook [--no-ask]            agent hook event JSON on stdin (Claude Code, Gemini CLI,
+                                   Codex CLI, Cursor, Copilot CLI); --no-ask denies instead of asking
   asafe run [--no-net] [--ro PATH]... [--rw PATH]... -- CMD
                                    run CMD under the platform sandbox
   asafe explain [--shell SHELL] 'COMMAND'    show the verdict and matched rules
@@ -34,7 +35,7 @@ fn main() -> ExitCode {
             println!("{USAGE}");
             Ok(ExitCode::SUCCESS)
         }
-        Some("hook") => hook::run(),
+        Some("hook") => hook::run(&args[1..]),
         Some("run") => run(&args[1..]),
         Some("init") => init(),
         Some("check" | "explain" | "--path") => check_input(&args[0], &args[1..]),
