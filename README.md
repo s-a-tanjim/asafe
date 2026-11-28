@@ -1,6 +1,10 @@
-# asafe
+# asafe (Agent Safe)
+asafe is a deterministic safety gate for the commands a coding agent runs. It parses each command and matches it against fixed rules, so the same command always gets the same answer: `allow`, `ask` or `deny`. No model decides the verdict, and `asafe explain` shows the rule behind it.
 
-asafe checks every shell command a coding agent wants to run and answers `allow`, `ask` or `deny`. It understands Bash, PowerShell and Command Prompt, and it can also run a program inside an OS sandbox.
+It has two parts:
+
+- **Checker**: reads Bash, PowerShell and Command Prompt commands before they run, and blocks the ones that touch secrets, leave the project or change the agent's own guard rails.
+- **Sandbox**: `asafe run` restricts the files and network a program can reach, for code the checker cannot read, such as scripts, tests and builds.
 
 ## Install
 

@@ -638,11 +638,31 @@ fn sandbox_probe() {
         fs::write("work/descendant", "ok").unwrap();
     } else {
         let child = PathBuf::from("work").join(format!("probe{}", std::env::consts::EXE_SUFFIX));
-        let status = Command::new(child)
-            .args(["--exact", "sandbox_probe", "--nocapture"])
-            .env("ASAFE_TEST_DESCENDANT", "1")
-            .status()
-            .unwrap();
+        let spawn = |program: &std::path::Path| {
+            let mut command = Command::new(program);
+            command
+                .args(["--exact", "sandbox_probe", "--nocapture"])
+                .env("ASAFE_TEST_DESCENDANT", "1");
+            command
+        };
+        let status = spawn(&child).status().unwrap_or_else(|error| {
+            // Temporary diagnostics: which kind of child can this sandbox start?
+            let absolute = std::env::current_dir().map(|dir| dir.join(&child));
+            let shell = std::env::var("ComSpec").unwrap_or_else(|_| "/bin/sh".into());
+            let flag = if cfg!(windows) { "/c" } else { "-c" };
+            panic!(
+                "spawn failed: {error:?}\ncwd: {:?}\nabsolute path: {:?}\nfrom work dir: {:?}\nnull stdio: {:?}\nsystem shell: {:?}",
+                std::env::current_dir(),
+                absolute.as_ref().map(|path| spawn(path).status()),
+                absolute.as_ref().map(|path| spawn(path).current_dir("work").status()),
+                spawn(&child)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status(),
+                Command::new(shell).args([flag, "exit 0"]).status(),
+            )
+        });
         assert!(
             status.success(),
             "sandboxed descendant exited with {status}"
