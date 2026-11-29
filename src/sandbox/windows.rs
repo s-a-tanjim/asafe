@@ -238,13 +238,14 @@ fn launch(profile: &Profile, cmd: &[String]) -> io::Result<u32> {
         AppContainerSid: profile.sid,
         ..Default::default()
     };
-    let mut attrs = Attributes::new(4)?;
-    let lpac = 1u32; // PROCESS_CREATION_ALL_APPLICATION_PACKAGES_OPT_OUT
+    // A less-privileged AppContainer (opting out of ALL APPLICATION PACKAGES)
+    // cannot open NUL, start Winsock or create a child process, so ordinary
+    // tools fail in it. A standard AppContainer with no capabilities can.
+    let mut attrs = Attributes::new(3)?;
     unsafe {
         attrs.set(PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES, &caps)?;
         attrs.set(PROC_THREAD_ATTRIBUTE_JOB_LIST, &raw)?;
         attrs.set(PROC_THREAD_ATTRIBUTE_HANDLE_LIST, &handles)?;
-        attrs.set(PROC_THREAD_ATTRIBUTE_ALL_APPLICATION_PACKAGES_POLICY, &lpac)?;
     }
     let mut startup = STARTUPINFOEXW::default();
     startup.StartupInfo.cb = size_of_val(&startup) as u32;

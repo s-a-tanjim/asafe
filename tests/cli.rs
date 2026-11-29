@@ -535,14 +535,63 @@ fn sandbox_enforces_file_access() {
         .unwrap();
     assert!(
         out.status.success(),
-        "{}\n{}\n{}",
+        "{}\n{}\n{}\n{}",
         out.status,
         String::from_utf8_lossy(&out.stdout),
-        String::from_utf8_lossy(&out.stderr)
+        String::from_utf8_lossy(&out.stderr),
+        macos_diagnostics()
     );
     assert_eq!(fs::read(scratch.join("written")).unwrap(), b"ok");
     assert_eq!(fs::read(scratch.join("descendant")).unwrap(), b"ok");
     assert_eq!(fs::read(f.root.path().join("outside")).unwrap(), b"fixture");
+}
+
+/// Temporary diagnostics: recent Seatbelt denials and the probe's crash report.
+fn macos_diagnostics() -> String {
+    if !cfg!(target_os = "macos") {
+        return String::new();
+    }
+    // The crash report and log entries are written shortly after the abort.
+    std::thread::sleep(std::time::Duration::from_secs(8));
+    let log = Command::new("/usr/bin/log")
+        .args(["show", "--last", "2m", "--style", "compact", "--predicate"])
+        .arg(r#"sender == "Sandbox" AND eventMessage CONTAINS "deny""#)
+        .output()
+        .map(|o| {
+            format!(
+                "{}{}",
+                String::from_utf8_lossy(&o.stdout),
+                String::from_utf8_lossy(&o.stderr)
+            )
+        })
+        .unwrap_or_else(|e| e.to_string());
+    let mut denials: Vec<&str> = log.lines().rev().take(80).collect();
+    denials.reverse();
+    let reports = PathBuf::from(std::env::var_os("HOME").unwrap_or_default())
+        .join("Library/Logs/DiagnosticReports");
+    let crash = fs::read_dir(&reports)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with("probe"))
+        })
+        .max_by_key(|path| path.metadata().and_then(|m| m.modified()).ok())
+        .map(|path| {
+            let text = fs::read_to_string(&path).unwrap_or_default();
+            format!(
+                "{}\n{}",
+                path.display(),
+                text.chars().take(5000).collect::<String>()
+            )
+        })
+        .unwrap_or_else(|| format!("no probe report in {}", reports.display()));
+    format!(
+        "--- sandbox denials ---\n{}\n--- crash report ---\n{crash}",
+        denials.join("\n")
+    )
 }
 
 #[test]
