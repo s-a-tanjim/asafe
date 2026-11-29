@@ -17,6 +17,8 @@ pub fn run(
 (deny default)
 (allow process-fork process-exec sysctl-read file-read-metadata)
 (allow signal (target self))
+; dyld opens the root directory while locating the shared cache at startup.
+(allow file-read-data (literal "/"))
 (allow file-read* file-map-executable
     (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share")
     (subpath "/usr/bin") (subpath "/usr/libexec") (subpath "/bin") (subpath "/sbin")
