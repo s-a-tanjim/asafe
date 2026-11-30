@@ -18,4 +18,4 @@ try {
 
 Write-Host "Installed $dir\asafe.exe"
 if (($env:Path -split ';') -notcontains $dir) { Write-Host "Add $dir to your PATH." }
-Write-Host "Next: run 'asafe init', then add the hook for your agent (see README)."
+Write-Host "For automatic checks across projects, add the hook to your agent's user settings (see README)."

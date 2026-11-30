@@ -6,35 +6,35 @@ It has two parts:
 - **Checker**: reads Bash, PowerShell and Command Prompt commands before they run, and blocks the ones that touch secrets, leave the project or change the agent's own guard rails.
 - **Sandbox**: `asafe run` restricts the files and network a program can reach, for code the checker cannot read, such as scripts, tests and builds.
 
-## Install
+## Install or update
 
-Linux and macOS:
+Run the command for your platform to install `asafe`. To update, rerun the same command. The installer downloads the latest release binary and replaces the copy in the install directory.
+
+**Linux and macOS**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/s-a-tanjim/asafe/main/install.sh | sh
 ```
 
-Windows (PowerShell):
+**Windows (PowerShell)**
 
 ```powershell
 irm https://raw.githubusercontent.com/s-a-tanjim/asafe/main/install.ps1 | iex
 ```
 
-The script puts `asafe` in `~/.local/bin` (`%LOCALAPPDATA%\asafe` on Windows). Set `ASAFE_INSTALL_DIR` to change that. On Linux and macOS it builds with `cargo` when there is no release binary for your platform.
+The default install directory is `~/.local/bin` on Linux and macOS and `%LOCALAPPDATA%\asafe` on Windows. If you set `ASAFE_INSTALL_DIR` for the first install, use the same value for updates. On Linux and macOS, the installer builds from source with Cargo if a release binary is unavailable.
 
-To build from source instead, you need stable Rust and a C compiler:
+To install or update from source, run this command with stable Rust and a C compiler installed.
 
 ```sh
 cargo install --locked --git https://github.com/s-a-tanjim/asafe
 ```
 
-Then create the default rules:
-
-```sh
-asafe init
-```
+The built-in rules work in every project as soon as `asafe` is on your PATH. Run `asafe init` only if you want to customize your user-wide rules.
 
 ## Use
+
+Run `asafe --version` (or `asafe -V`) to print the installed version.
 
 ```sh
 asafe check 'git status'          # allow
@@ -49,7 +49,7 @@ Exit codes are 0 for allow, 2 for deny and 3 for ask.
 
 ## Hook it into your agent
 
-Use the absolute path of the binary in every config below. `command -v asafe` prints it.
+For automatic checks across projects, add the hook once to your agent’s user-level settings as shown below. Use the absolute path printed by `command -v asafe` on Linux or macOS, or `(Get-Command asafe).Source` in PowerShell.
 
 ### Claude Code
 
@@ -145,7 +145,18 @@ A tool asafe does not recognize gets an `ask` verdict.
 
 ## Rules
 
-`asafe init` writes `~/.asafe/rules.json` (`%APPDATA%\asafe\rules.json` on Windows). Change a built-in rule by the ID that `asafe explain` prints:
+The global rules file is `~/.asafe/rules.json` on Linux and macOS, or `%APPDATA%\asafe\rules.json` on Windows. If the file is missing, run `asafe init` from any directory to create it.
+
+Set the top-level `mode` in that file to choose how the checker handles commands everywhere, including outside a project. The default, `"strict"`, enforces the policy verdict. With `"warn"`, the checker allows commands that would trigger an ask or deny and records the original verdict in the audit log. To switch modes, edit just the `mode` field. A minimal global file for warn mode looks like this.
+
+```json
+{
+  "extends": "builtin",
+  "mode": "warn"
+}
+```
+
+To customize a built-in rule, use the ID that `asafe explain` prints.
 
 ```json
 {

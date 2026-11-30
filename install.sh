@@ -35,4 +35,4 @@ case ":$PATH:" in
     *":$dir:"*) ;;
     *) echo "Add $dir to your PATH." ;;
 esac
-echo "Next: run 'asafe init', then add the hook for your agent (see README)."
+echo "For automatic checks across projects, add the hook to your agent's user settings (see README)."

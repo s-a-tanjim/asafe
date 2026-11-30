@@ -23,6 +23,7 @@ asafe - deterministic safety gate for commands run by coding agents
   asafe --path [--shell SHELL] SCRIPT        check a script (.ps1, .cmd, .bat, .sh)
   asafe CMD [ARGS]...               run CMD if it is allowed, otherwise explain why not
   asafe init                       write rules to the config directory for editing
+  asafe --version, -V              print the asafe version
 
 SHELL is bash, powershell (pwsh), or cmd. Windows defaults to PowerShell.
 Exit status of check/--path: 0 allow, 2 deny, 3 ask (a human must approve).
@@ -33,6 +34,10 @@ fn main() -> ExitCode {
     let result = match args.first().map(String::as_str) {
         None | Some("-h" | "--help" | "help") => {
             println!("{USAGE}");
+            Ok(ExitCode::SUCCESS)
+        }
+        Some("--version" | "-V") => {
+            println!("asafe {}", env!("CARGO_PKG_VERSION"));
             Ok(ExitCode::SUCCESS)
         }
         Some("hook") => hook::run(&args[1..]),
