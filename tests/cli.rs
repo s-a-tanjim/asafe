@@ -120,6 +120,43 @@ fn hooks_and_audit() {
 }
 
 #[test]
+fn denial_guidance_uses_the_global_message_only_for_blocked_calls() {
+    let f = Fixture::new();
+    let read = json!({"tool_name":"Read","tool_input":{"file_path":".env"}});
+    let reason = |response: Value| {
+        response["hookSpecificOutput"]["permissionDecisionReason"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    let default = reason(f.hook(read.clone()));
+    assert!(default.contains("secret path"));
+    assert!(default.contains("Skip this action."));
+
+    let message = "Skip optional inputs. Stop if a required input is blocked.";
+    let global = f.config.join("rules.json");
+    let mut policy = json!({"extends":"builtin","on_deny_message":message});
+    fs::write(&global, policy.to_string()).unwrap();
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"on_deny_message":"project text"}"#,
+    )
+    .unwrap();
+    let custom = reason(f.hook(read.clone()));
+    assert!(custom.contains("secret path"));
+    assert!(custom.ends_with(message));
+    assert!(!custom.contains("Skip this action."));
+
+    let unknown = json!({"tool_name":"Bash","tool_input":{"command":"unknown"}});
+    assert!(!reason(f.hook(unknown.clone())).contains(message));
+    assert!(reason(f.hook_with(&["--no-ask"], unknown)).ends_with(message));
+    policy["mode"] = json!("warn");
+    fs::write(global, policy.to_string()).unwrap();
+    let warning = f.hook(read);
+    assert!(!warning["systemMessage"].as_str().unwrap().contains(message));
+}
+
+#[test]
 fn hooks_for_other_agents() {
     let f = Fixture::new();
     let cwd = f.project.to_str().unwrap();

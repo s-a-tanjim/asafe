@@ -24,13 +24,15 @@ irm https://raw.githubusercontent.com/s-a-tanjim/asafe/main/install.ps1 | iex
 
 The default install directory is `~/.local/bin` on Linux and macOS and `%LOCALAPPDATA%\asafe` on Windows. If you set `ASAFE_INSTALL_DIR` for the first install, use the same value for updates. On Linux and macOS, the installer builds from source with Cargo if a release binary is unavailable.
 
+The installer also creates your global rules file and prints its path. Edit `~/.asafe/rules.json` on Linux and macOS or `%APPDATA%\asafe\rules.json` on Windows to change preferences for every project. Updates preserve your edits.
+
 To install or update from source, run this command with stable Rust and a C compiler installed.
 
 ```sh
 cargo install --locked --git https://github.com/s-a-tanjim/asafe
 ```
 
-The built-in rules work in every project as soon as `asafe` is on your PATH. Run `asafe init` only if you want to customize your user-wide rules.
+If you install directly with Cargo, `asafe` uses its built-in rules immediately. Run `asafe init` once if you want an editable global rules file.
 
 ## Use
 
@@ -142,6 +144,21 @@ Save as `~/.copilot/hooks/asafe.json`:
 | Copilot CLI | Shell commands, file views and edits |
 
 A tool asafe does not recognize gets an `ask` verdict.
+
+### When a hook blocks a step
+
+The hook gives the agent the reason and tells it to skip the blocked action, continue if it can complete the task without it, and otherwise stop and explain the blocker. The agent decides whether the rest of the workflow is feasible.
+
+To supply your own instruction, add `on_deny_message` to your global rules file. For example, a reporting workflow could use the following setting.
+
+```json
+{
+  "extends": "builtin",
+  "on_deny_message": "Skip optional inputs and list them in the report. If a required input is blocked, stop and tell me which one."
+}
+```
+
+The hook appends this text to the reason whenever it returns `deny`, including when `--no-ask` turns an approval request into a denial.
 
 ## Rules
 

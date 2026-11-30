@@ -30,7 +30,12 @@ fi
 
 mkdir -p "$dir"
 install -m 755 "$bin" "$dir/asafe"
+rules=$HOME/.asafe/rules.json
+if [ ! -f "$rules" ]; then
+    "$dir/asafe" init
+fi
 echo "Installed $dir/asafe"
+echo "Global rules file: $rules"
 case ":$PATH:" in
     *":$dir:"*) ;;
     *) echo "Add $dir to your PATH." ;;

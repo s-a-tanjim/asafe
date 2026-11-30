@@ -17,6 +17,7 @@ enum Base {
 struct PolicyFile {
     extends: Option<Base>,
     mode: Mode,
+    on_deny_message: Option<String>,
     rw: Vec<String>,
     override_projects: Vec<PathBuf>,
     overrides: BTreeMap<String, Action>,
@@ -46,6 +47,7 @@ const PACKS: [(&str, Option<Dialect>, &str); 4] = [
 #[derive(Default)]
 pub struct Config {
     pub mode: Mode,
+    pub on_deny_message: Option<String>,
     pub rw: Vec<String>,
     rules: Vec<Rule>,
     by_name: HashMap<String, Vec<usize>>,
@@ -271,6 +273,7 @@ pub fn load(cwd: &Path) -> Result<Config, String> {
     apply_overrides(&mut rules, &global.overrides, true)?;
     let mut cfg = Config {
         mode: global.mode,
+        on_deny_message: global.on_deny_message,
         rw: global.rw,
         rules,
         ..Config::default()

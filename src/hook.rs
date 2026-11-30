@@ -39,7 +39,6 @@ pub fn run(args: &[String]) -> Result<ExitCode, String> {
     let (action, why) = crate::verdict(&cfg, cwd, "hook", false, |checker| {
         inspect(checker, name.as_deref(), &tool);
     })?;
-    let reason = format!("asafe: {why}");
     // Gemini has no interactive ask result, and Cursor only offers one for shell commands.
     let ask = !no_ask
         && match agent {
@@ -52,6 +51,13 @@ pub fn run(args: &[String]) -> Result<ExitCode, String> {
         Action::Ask if ask => "ask",
         _ => "deny",
     };
+    let mut reason = format!("asafe: {why}");
+    if decision == "deny" {
+        let message = cfg.on_deny_message.as_deref().map(str::trim).filter(|s| !s.is_empty())
+            .unwrap_or("Skip this action. Continue if you can complete the task without it. Otherwise, stop and explain what is blocked.");
+        reason.push('\n');
+        reason.push_str(message);
+    }
     let out = match (agent, action) {
         // Cursor blocks a permission hook that prints no decision.
         (Agent::Cursor, Action::Allow) => json!({ "permission": "allow" }),

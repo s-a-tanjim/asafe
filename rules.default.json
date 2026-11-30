@@ -1,6 +1,7 @@
 {
   "extends": "builtin",
   "mode": "strict",
+  "on_deny_message": null,
   "rw": [],
   "override_projects": [],
   "overrides": {},
