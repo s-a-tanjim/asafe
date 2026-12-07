@@ -31,6 +31,16 @@ fn resolve_inner(path: &Path, depth: usize) -> io::Result<PathBuf> {
             Component::CurDir => {}
             Component::Normal(name) => {
                 out.push(name);
+                // Windows rejects these characters in file names, so such a
+                // component cannot exist. Asking the file system would fail
+                // with an invalid-name error instead of "not found".
+                #[cfg(windows)]
+                if name
+                    .to_string_lossy()
+                    .contains(['*', '?', '<', '>', '|', '"'])
+                {
+                    continue;
+                }
                 match out.symlink_metadata() {
                     Ok(meta) if meta.is_symlink() => {
                         let target = std::fs::read_link(&out)?;
