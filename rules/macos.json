@@ -1,0 +1,4664 @@
+{
+  "rules": [
+    {
+      "id": "macos.xcodebuild.version",
+      "cmd": [
+        "xcodebuild",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcode-select.version-query",
+      "cmd": [
+        "xcode-select",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcode-select.v",
+      "cmd": [
+        "xcode-select",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.version-query",
+      "cmd": [
+        "xcrun",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.pod.version-query",
+      "cmd": [
+        "pod",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.carthage.version",
+      "cmd": [
+        "carthage",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.mas.version",
+      "cmd": [
+        "mas",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.version-query",
+      "cmd": [
+        "brew",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.port.version",
+      "cmd": [
+        "port",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.ld.v",
+      "cmd": [
+        "ld",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.agvtool.help",
+      "cmd": [
+        "agvtool",
+        "-help"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcode-select.p",
+      "cmd": [
+        "xcode-select",
+        "-p"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcode-select.print-path",
+      "cmd": [
+        "xcode-select",
+        "--print-path"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcodebuild.showsdks",
+      "cmd": [
+        "xcodebuild",
+        "-showsdks"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcodebuild.checkFirstLaunchStatus",
+      "cmd": [
+        "xcodebuild",
+        "-checkFirstLaunchStatus"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-sdk-build-version",
+      "cmd": [
+        "xcrun",
+        "--show-sdk-build-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-sdk-platform-path",
+      "cmd": [
+        "xcrun",
+        "--show-sdk-platform-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-sdk-platform-version",
+      "cmd": [
+        "xcrun",
+        "--show-sdk-platform-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.show-toolchain-path",
+      "cmd": [
+        "xcrun",
+        "--show-toolchain-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.find",
+      "cmd": [
+        "xcrun",
+        "--find"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.f",
+      "cmd": [
+        "xcrun",
+        "-f"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.macosx.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.macosx.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.iphoneos.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.iphoneos.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.iphonesimulator.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.iphonesimulator.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.appletvos.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "appletvos",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.appletvos.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "appletvos",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.watchos.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "watchos",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.watchos.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "watchos",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.xros.show-sdk-path",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "xros",
+        "--show-sdk-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.sdk.xros.show-sdk-version",
+      "cmd": [
+        "xcrun",
+        "--sdk",
+        "xros",
+        "--show-sdk-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.simctl.list",
+      "cmd": [
+        "xcrun",
+        "simctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xcrun.simctl.help",
+      "cmd": [
+        "xcrun",
+        "simctl",
+        "help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.agvtool.what-version",
+      "cmd": [
+        "agvtool",
+        "what-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.agvtool.what-marketing-version",
+      "cmd": [
+        "agvtool",
+        "what-marketing-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.agvtool.vers",
+      "cmd": [
+        "agvtool",
+        "vers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.agvtool.mvers",
+      "cmd": [
+        "agvtool",
+        "mvers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.otool",
+      "cmd": [
+        "otool"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dyld_info",
+      "cmd": [
+        "dyld_info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.atos",
+      "cmd": [
+        "atos"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.symbols",
+      "cmd": [
+        "symbols"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pagestuff",
+      "cmd": [
+        "pagestuff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.getfileinfo",
+      "cmd": [
+        "GetFileInfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.mdls",
+      "cmd": [
+        "mdls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.mdfind",
+      "cmd": [
+        "mdfind"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.afinfo",
+      "cmd": [
+        "afinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.kextstat",
+      "cmd": [
+        "kextstat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ioreg",
+      "cmd": [
+        "ioreg"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.sw_vers",
+      "cmd": [
+        "sw_vers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.system_profiler",
+      "cmd": [
+        "system_profiler"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.hostinfo",
+      "cmd": [
+        "hostinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.vm_stat",
+      "cmd": [
+        "vm_stat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pagesize",
+      "cmd": [
+        "pagesize"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dwarfdump",
+      "cmd": [
+        "dwarfdump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dwarfdump.options",
+      "cmd": [
+        "dwarfdump"
+      ],
+      "any_arg": [
+        "-o",
+        "--out-file"
+      ],
+      "action": "ask",
+      "reason": "dwarfdump writes its output to a file with this option"
+    },
+    {
+      "id": "macos.lipo.info",
+      "cmd": [
+        "lipo",
+        "-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lipo.archs",
+      "cmd": [
+        "lipo",
+        "-archs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lipo.detailed_info",
+      "cmd": [
+        "lipo",
+        "-detailed_info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lipo.verify_arch",
+      "cmd": [
+        "lipo",
+        "-verify_arch"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lipo.options",
+      "cmd": [
+        "lipo"
+      ],
+      "any_arg": [
+        "-output",
+        "-create",
+        "-remove",
+        "-replace",
+        "-extract",
+        "-extract_family",
+        "-thin"
+      ],
+      "action": "ask",
+      "reason": "this lipo option writes a new binary"
+    },
+    {
+      "id": "macos.vtool.show",
+      "cmd": [
+        "vtool",
+        "-show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.vtool.show-build",
+      "cmd": [
+        "vtool",
+        "-show-build"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.vtool.show-source",
+      "cmd": [
+        "vtool",
+        "-show-source"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.vtool.show-space",
+      "cmd": [
+        "vtool",
+        "-show-space"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.vtool.options",
+      "cmd": [
+        "vtool"
+      ],
+      "any_arg": [
+        "-set-build-version",
+        "-set-version-min",
+        "-set-build-tool",
+        "-remove-build-version",
+        "-remove-build-tool",
+        "-remove-source-version",
+        "-output",
+        "-o"
+      ],
+      "action": "ask",
+      "reason": "this vtool option rewrites the binary"
+    },
+    {
+      "id": "macos.codesign.d",
+      "cmd": [
+        "codesign",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.dv",
+      "cmd": [
+        "codesign",
+        "-dv"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.dvv",
+      "cmd": [
+        "codesign",
+        "-dvv"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.dvvv",
+      "cmd": [
+        "codesign",
+        "-dvvv"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.display",
+      "cmd": [
+        "codesign",
+        "--display"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.v",
+      "cmd": [
+        "codesign",
+        "-v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.vv",
+      "cmd": [
+        "codesign",
+        "-vv"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.verify",
+      "cmd": [
+        "codesign",
+        "--verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.R",
+      "cmd": [
+        "codesign",
+        "-R"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.codesign.options",
+      "cmd": [
+        "codesign"
+      ],
+      "any_arg": [
+        "-s",
+        "--sign",
+        "-f",
+        "--force",
+        "--remove-signature",
+        "--timestamp",
+        "--entitlements",
+        "-i",
+        "--identifier"
+      ],
+      "action": "ask",
+      "reason": "this codesign option signs or rewrites the binary"
+    },
+    {
+      "id": "macos.spctl.status",
+      "cmd": [
+        "spctl",
+        "--status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.spctl.assess",
+      "cmd": [
+        "spctl",
+        "--assess"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.spctl.a",
+      "cmd": [
+        "spctl",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.spctl.t",
+      "cmd": [
+        "spctl",
+        "-t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.spctl.test-devid-status",
+      "cmd": [
+        "spctl",
+        "--test-devid-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.spctl.change",
+      "cmd": [
+        "spctl"
+      ],
+      "any_arg": [
+        "--master-disable",
+        "--global-disable",
+        "--add",
+        "--disable",
+        "--remove",
+        "--rule",
+        "--disable-devid"
+      ],
+      "action": "deny",
+      "reason": "turns off or weakens Gatekeeper"
+    },
+    {
+      "id": "macos.spctl.kext-consent.disable",
+      "cmd": [
+        "spctl",
+        "kext-consent",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "lets unapproved kernel extensions load"
+    },
+    {
+      "id": "macos.memory_pressure",
+      "cmd": [
+        "memory_pressure"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.memory_pressure.Q",
+      "cmd": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.top.l",
+      "cmd": [
+        "top",
+        "-l"
+      ],
+      "action": "allow",
+      "reason": "logging mode samples and exits"
+    },
+    {
+      "id": "macos.kmutil.showloaded",
+      "cmd": [
+        "kmutil",
+        "showloaded"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.kmutil.inspect",
+      "cmd": [
+        "kmutil",
+        "inspect"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.kmutil.print-diagnostics",
+      "cmd": [
+        "kmutil",
+        "print-diagnostics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.kextfind",
+      "cmd": [
+        "kextfind"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.kextload",
+      "cmd": [
+        "kextload"
+      ],
+      "action": "deny",
+      "reason": "loads code into the kernel"
+    },
+    {
+      "id": "macos.kmutil.load",
+      "cmd": [
+        "kmutil",
+        "load"
+      ],
+      "action": "deny",
+      "reason": "loads code into the kernel"
+    },
+    {
+      "id": "macos.kextunload",
+      "cmd": [
+        "kextunload"
+      ],
+      "action": "ask",
+      "reason": "unloads a kernel extension"
+    },
+    {
+      "id": "macos.kmutil.unload",
+      "cmd": [
+        "kmutil",
+        "unload"
+      ],
+      "action": "ask",
+      "reason": "unloads a kernel extension"
+    },
+    {
+      "id": "macos.systemextensionsctl.list",
+      "cmd": [
+        "systemextensionsctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemextensionsctl.reset",
+      "cmd": [
+        "systemextensionsctl",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "removes every system extension"
+    },
+    {
+      "id": "macos.systemextensionsctl.developer",
+      "cmd": [
+        "systemextensionsctl",
+        "developer"
+      ],
+      "action": "deny",
+      "reason": "turns off system extension security checks"
+    },
+    {
+      "id": "macos.profiles.list",
+      "cmd": [
+        "profiles",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.profiles.status",
+      "cmd": [
+        "profiles",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.profiles.show",
+      "cmd": [
+        "profiles",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.profiles.remove",
+      "cmd": [
+        "profiles",
+        "remove"
+      ],
+      "action": "deny",
+      "reason": "removes configuration or MDM profiles and their security policies"
+    },
+    {
+      "id": "macos.profiles.renew",
+      "cmd": [
+        "profiles",
+        "renew"
+      ],
+      "action": "deny",
+      "reason": "re-enrolls the device in device management"
+    },
+    {
+      "id": "macos.scutil.get",
+      "cmd": [
+        "scutil",
+        "--get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.scutil.dns",
+      "cmd": [
+        "scutil",
+        "--dns"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.scutil.proxy",
+      "cmd": [
+        "scutil",
+        "--proxy"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.scutil.nwi",
+      "cmd": [
+        "scutil",
+        "--nwi"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.scutil.nc.list",
+      "cmd": [
+        "scutil",
+        "--nc",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.scutil.nc.status",
+      "cmd": [
+        "scutil",
+        "--nc",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listallnetworkservices",
+      "cmd": [
+        "networksetup",
+        "-listallnetworkservices"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listallhardwareports",
+      "cmd": [
+        "networksetup",
+        "-listallhardwareports"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listnetworkserviceorder",
+      "cmd": [
+        "networksetup",
+        "-listnetworkserviceorder"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getinfo",
+      "cmd": [
+        "networksetup",
+        "-getinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getdnsservers",
+      "cmd": [
+        "networksetup",
+        "-getdnsservers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getsearchdomains",
+      "cmd": [
+        "networksetup",
+        "-getsearchdomains"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getwebproxy",
+      "cmd": [
+        "networksetup",
+        "-getwebproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getsecurewebproxy",
+      "cmd": [
+        "networksetup",
+        "-getsecurewebproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getsocksfirewallproxy",
+      "cmd": [
+        "networksetup",
+        "-getsocksfirewallproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getproxybypassdomains",
+      "cmd": [
+        "networksetup",
+        "-getproxybypassdomains"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getautoproxyurl",
+      "cmd": [
+        "networksetup",
+        "-getautoproxyurl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getproxyautodiscovery",
+      "cmd": [
+        "networksetup",
+        "-getproxyautodiscovery"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getftpproxy",
+      "cmd": [
+        "networksetup",
+        "-getftpproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getstreamingproxy",
+      "cmd": [
+        "networksetup",
+        "-getstreamingproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getgopherproxy",
+      "cmd": [
+        "networksetup",
+        "-getgopherproxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getcomputername",
+      "cmd": [
+        "networksetup",
+        "-getcomputername"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getairportnetwork",
+      "cmd": [
+        "networksetup",
+        "-getairportnetwork"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getairportpower",
+      "cmd": [
+        "networksetup",
+        "-getairportpower"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getmacaddress",
+      "cmd": [
+        "networksetup",
+        "-getmacaddress"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getmedia",
+      "cmd": [
+        "networksetup",
+        "-getmedia"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getMTU",
+      "cmd": [
+        "networksetup",
+        "-getMTU"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listvalidMTUrange",
+      "cmd": [
+        "networksetup",
+        "-listvalidMTUrange"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listvalidmedia",
+      "cmd": [
+        "networksetup",
+        "-listvalidmedia"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getnetworkserviceenabled",
+      "cmd": [
+        "networksetup",
+        "-getnetworkserviceenabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getcurrentlocation",
+      "cmd": [
+        "networksetup",
+        "-getcurrentlocation"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listlocations",
+      "cmd": [
+        "networksetup",
+        "-listlocations"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.getv6additionalinfo",
+      "cmd": [
+        "networksetup",
+        "-getv6additionalinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.listpreferredwirelessnetworks",
+      "cmd": [
+        "networksetup",
+        "-listpreferredwirelessnetworks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.isnetworkserviceenabled",
+      "cmd": [
+        "networksetup",
+        "-isnetworkserviceenabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.printcommands",
+      "cmd": [
+        "networksetup",
+        "-printcommands"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.version",
+      "cmd": [
+        "networksetup",
+        "-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.help",
+      "cmd": [
+        "networksetup",
+        "-help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.networksetup.removenetworkservice",
+      "cmd": [
+        "networksetup",
+        "-removenetworkservice"
+      ],
+      "action": "deny",
+      "reason": "removes network configuration and can disconnect the machine"
+    },
+    {
+      "id": "macos.networksetup.deletelocation",
+      "cmd": [
+        "networksetup",
+        "-deletelocation"
+      ],
+      "action": "deny",
+      "reason": "removes network configuration and can disconnect the machine"
+    },
+    {
+      "id": "macos.networksetup.removeallpreferredwirelessnetworks",
+      "cmd": [
+        "networksetup",
+        "-removeallpreferredwirelessnetworks"
+      ],
+      "action": "deny",
+      "reason": "removes network configuration and can disconnect the machine"
+    },
+    {
+      "id": "macos.networksetup.removepreferredwirelessnetwork",
+      "cmd": [
+        "networksetup",
+        "-removepreferredwirelessnetwork"
+      ],
+      "action": "deny",
+      "reason": "removes network configuration and can disconnect the machine"
+    },
+    {
+      "id": "macos.networksetup.setairportpower.off",
+      "cmd": [
+        "networksetup",
+        "-setairportpower"
+      ],
+      "any_arg": [
+        "off",
+        "Off",
+        "OFF"
+      ],
+      "action": "deny",
+      "reason": "turns Wi-Fi off"
+    },
+    {
+      "id": "macos.networksetup.setnetworkserviceenabled.off",
+      "cmd": [
+        "networksetup",
+        "-setnetworkserviceenabled"
+      ],
+      "any_arg": [
+        "off",
+        "Off",
+        "OFF"
+      ],
+      "action": "deny",
+      "reason": "disables a network service"
+    },
+    {
+      "id": "macos.ipconfig.getifaddr",
+      "cmd": [
+        "ipconfig",
+        "getifaddr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getpacket",
+      "cmd": [
+        "ipconfig",
+        "getpacket"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getsummary",
+      "cmd": [
+        "ipconfig",
+        "getsummary"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getoption",
+      "cmd": [
+        "ipconfig",
+        "getoption"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.ifcount",
+      "cmd": [
+        "ipconfig",
+        "ifcount"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getv6packet",
+      "cmd": [
+        "ipconfig",
+        "getv6packet"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getra",
+      "cmd": [
+        "ipconfig",
+        "getra"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ipconfig.getiflist",
+      "cmd": [
+        "ipconfig",
+        "getiflist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.route.get",
+      "cmd": [
+        "route",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.route.n.get",
+      "cmd": [
+        "route",
+        "-n",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ndp.a",
+      "cmd": [
+        "ndp",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.ndp.an",
+      "cmd": [
+        "ndp",
+        "-an"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pmset.g",
+      "cmd": [
+        "pmset",
+        "-g"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pmset.change",
+      "cmd": [
+        "pmset"
+      ],
+      "any_arg": [
+        "-a",
+        "-b",
+        "-c",
+        "-u",
+        "displaysleep",
+        "disksleep",
+        "sleep",
+        "womp",
+        "ring",
+        "autorestart",
+        "lidwake",
+        "acwake",
+        "lessbright",
+        "halfdim",
+        "sms",
+        "ttyskeepawake",
+        "destroyfvkeyonstandby",
+        "hibernatemode",
+        "hibernatefile",
+        "standby",
+        "autopoweroff",
+        "powernap",
+        "schedule",
+        "repeat",
+        "restoredefaults",
+        "touch",
+        "noidle",
+        "relative",
+        "disablesleep"
+      ],
+      "action": "ask",
+      "reason": "this pmset option changes power settings"
+    },
+    {
+      "id": "macos.pmset.sleepnow",
+      "cmd": [
+        "pmset",
+        "sleepnow"
+      ],
+      "action": "deny",
+      "reason": "puts the machine or display to sleep"
+    },
+    {
+      "id": "macos.pmset.displaysleepnow",
+      "cmd": [
+        "pmset",
+        "displaysleepnow"
+      ],
+      "action": "deny",
+      "reason": "puts the machine or display to sleep"
+    },
+    {
+      "id": "macos.launchctl.list",
+      "cmd": [
+        "launchctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.print",
+      "cmd": [
+        "launchctl",
+        "print"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.print-disabled",
+      "cmd": [
+        "launchctl",
+        "print-disabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.print-cache",
+      "cmd": [
+        "launchctl",
+        "print-cache"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.blame",
+      "cmd": [
+        "launchctl",
+        "blame"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.managerpid",
+      "cmd": [
+        "launchctl",
+        "managerpid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.manageruid",
+      "cmd": [
+        "launchctl",
+        "manageruid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.managername",
+      "cmd": [
+        "launchctl",
+        "managername"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.version",
+      "cmd": [
+        "launchctl",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.error",
+      "cmd": [
+        "launchctl",
+        "error"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.variant",
+      "cmd": [
+        "launchctl",
+        "variant"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.hostinfo",
+      "cmd": [
+        "launchctl",
+        "hostinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.dumpjpcategory",
+      "cmd": [
+        "launchctl",
+        "dumpjpcategory"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.reboot",
+      "cmd": [
+        "launchctl",
+        "reboot"
+      ],
+      "action": "deny",
+      "reason": "restarts the machine or its user space"
+    },
+    {
+      "id": "macos.launchctl.userspace-reboot",
+      "cmd": [
+        "launchctl",
+        "userspace-reboot"
+      ],
+      "action": "deny",
+      "reason": "restarts the machine or its user space"
+    },
+    {
+      "id": "macos.launchctl.bootout.system",
+      "cmd": [
+        "launchctl",
+        "bootout",
+        "system"
+      ],
+      "action": "deny",
+      "reason": "stops system services"
+    },
+    {
+      "id": "macos.log.show",
+      "cmd": [
+        "log",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.log.stats",
+      "cmd": [
+        "log",
+        "stats"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.log.stream",
+      "cmd": [
+        "log",
+        "stream"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.log.erase",
+      "cmd": [
+        "log",
+        "erase"
+      ],
+      "action": "deny",
+      "reason": "erases the system log"
+    },
+    {
+      "id": "macos.log.config",
+      "cmd": [
+        "log",
+        "config"
+      ],
+      "action": "ask",
+      "reason": "changes system logging configuration"
+    },
+    {
+      "id": "macos.log.collect",
+      "cmd": [
+        "log",
+        "collect"
+      ],
+      "action": "ask",
+      "reason": "writes a log archive that can include private data"
+    },
+    {
+      "id": "macos.sysdiagnose",
+      "cmd": [
+        "sysdiagnose"
+      ],
+      "action": "ask",
+      "reason": "collects a diagnostic archive that includes private data"
+    },
+    {
+      "id": "macos.softwareupdate.history",
+      "cmd": [
+        "softwareupdate",
+        "--history"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.softwareupdate.restart",
+      "cmd": [
+        "softwareupdate"
+      ],
+      "any_arg": [
+        "--restart",
+        "-R"
+      ],
+      "action": "deny",
+      "reason": "restarts the computer after updating"
+    },
+    {
+      "id": "macos.softwareupdate.install",
+      "cmd": [
+        "softwareupdate"
+      ],
+      "any_arg": [
+        "--schedule",
+        "--install",
+        "-i",
+        "--install-rosetta",
+        "--fetch-full-installer"
+      ],
+      "action": "ask",
+      "reason": "this softwareupdate option installs software or changes the update schedule"
+    },
+    {
+      "id": "macos.diskutil.list",
+      "cmd": [
+        "diskutil",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.info",
+      "cmd": [
+        "diskutil",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.listfilesystems",
+      "cmd": [
+        "diskutil",
+        "listFilesystems"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.activity",
+      "cmd": [
+        "diskutil",
+        "activity"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.verifyvolume",
+      "cmd": [
+        "diskutil",
+        "verifyVolume"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.verifydisk",
+      "cmd": [
+        "diskutil",
+        "verifyDisk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.apfs.list",
+      "cmd": [
+        "diskutil",
+        "apfs",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.apfs.listsnapshots",
+      "cmd": [
+        "diskutil",
+        "apfs",
+        "listSnapshots"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.apfs.listcryptousers",
+      "cmd": [
+        "diskutil",
+        "apfs",
+        "listCryptoUsers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.apfs.listvolumegroups",
+      "cmd": [
+        "diskutil",
+        "apfs",
+        "listVolumeGroups"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.apfs.listusers",
+      "cmd": [
+        "diskutil",
+        "apfs",
+        "listUsers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.cs.list",
+      "cmd": [
+        "diskutil",
+        "cs",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.ar.list",
+      "cmd": [
+        "diskutil",
+        "ar",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.appleraid.list",
+      "cmd": [
+        "diskutil",
+        "appleRAID",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.corestorage.list",
+      "cmd": [
+        "diskutil",
+        "coreStorage",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.cs.info",
+      "cmd": [
+        "diskutil",
+        "cs",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.diskutil.erasedisk",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "ERASEDISK",
+        "EraseDisk",
+        "eraseDisk",
+        "erasedisk"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.erasevolume",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "ERASEVOLUME",
+        "EraseVolume",
+        "eraseVolume",
+        "erasevolume"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.reformat",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "REFORMAT",
+        "Reformat",
+        "reformat"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.zerodisk",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "ZERODISK",
+        "ZeroDisk",
+        "zeroDisk",
+        "zerodisk"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.randomdisk",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "RANDOMDISK",
+        "RandomDisk",
+        "randomDisk",
+        "randomdisk"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.secureerase",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "SECUREERASE",
+        "SecureErase",
+        "secureErase",
+        "secureerase"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.partitiondisk",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "PARTITIONDISK",
+        "PartitionDisk",
+        "partitionDisk",
+        "partitiondisk"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.splitpartition",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "SPLITPARTITION",
+        "SplitPartition",
+        "splitPartition",
+        "splitpartition"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.mergepartitions",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "MERGEPARTITIONS",
+        "MergePartitions",
+        "mergePartitions",
+        "mergepartitions"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.eraseoptical",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "ERASEOPTICAL",
+        "EraseOptical",
+        "eraseOptical",
+        "eraseoptical"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.erasecd",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "ERASECD",
+        "EraseCD",
+        "eraseCD",
+        "erasecd"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.resizevolume",
+      "cmd": [
+        "diskutil"
+      ],
+      "any_arg": [
+        "RESIZEVOLUME",
+        "ResizeVolume",
+        "resizeVolume",
+        "resizevolume"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.deletecontainer",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "DELETECONTAINER",
+        "DeleteContainer",
+        "deleteContainer",
+        "deletecontainer"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.erasevolume",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "ERASEVOLUME",
+        "EraseVolume",
+        "eraseVolume",
+        "erasevolume"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.deletevolume",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "DELETEVOLUME",
+        "DeleteVolume",
+        "deleteVolume",
+        "deletevolume"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.deletevolumegroup",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "DELETEVOLUMEGROUP",
+        "DeleteVolumeGroup",
+        "deleteVolumeGroup",
+        "deletevolumegroup"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.deletesnapshot",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "DELETESNAPSHOT",
+        "DeleteSnapshot",
+        "deleteSnapshot",
+        "deletesnapshot"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.resizecontainer",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "RESIZECONTAINER",
+        "ResizeContainer",
+        "resizeContainer",
+        "resizecontainer"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.apfs.decryptvolume",
+      "cmd": [
+        "diskutil",
+        "apfs"
+      ],
+      "any_arg": [
+        "DECRYPTVOLUME",
+        "DecryptVolume",
+        "decryptVolume",
+        "decryptvolume"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.cs.delete",
+      "cmd": [
+        "diskutil",
+        "cs"
+      ],
+      "any_arg": [
+        "DELETE",
+        "Delete",
+        "delete",
+        "DELETEVOLUME",
+        "DeleteVolume",
+        "deleteVolume",
+        "deletevolume",
+        "REVERT",
+        "Revert",
+        "revert"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.appleraid.delete",
+      "cmd": [
+        "diskutil",
+        "appleRAID"
+      ],
+      "any_arg": [
+        "DELETE",
+        "Delete",
+        "delete",
+        "REMOVE",
+        "Remove",
+        "remove"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.diskutil.ar.delete",
+      "cmd": [
+        "diskutil",
+        "ar"
+      ],
+      "any_arg": [
+        "DELETE",
+        "Delete",
+        "delete",
+        "REMOVE",
+        "Remove",
+        "remove"
+      ],
+      "action": "deny",
+      "reason": "erases or repartitions a disk or volume"
+    },
+    {
+      "id": "macos.hdiutil.info",
+      "cmd": [
+        "hdiutil",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.hdiutil.imageinfo",
+      "cmd": [
+        "hdiutil",
+        "imageinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.hdiutil.isencrypted",
+      "cmd": [
+        "hdiutil",
+        "isencrypted"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.hdiutil.verify",
+      "cmd": [
+        "hdiutil",
+        "verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.hdiutil.pmap",
+      "cmd": [
+        "hdiutil",
+        "pmap"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.newfs_apfs",
+      "cmd": [
+        "newfs_apfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "macos.newfs_hfs",
+      "cmd": [
+        "newfs_hfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "macos.newfs_msdos",
+      "cmd": [
+        "newfs_msdos"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "macos.newfs_exfat",
+      "cmd": [
+        "newfs_exfat"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "macos.newfs_udf",
+      "cmd": [
+        "newfs_udf"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "macos.gpt.destroy",
+      "cmd": [
+        "gpt",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "changes or erases the partition table"
+    },
+    {
+      "id": "macos.gpt.remove",
+      "cmd": [
+        "gpt",
+        "remove"
+      ],
+      "action": "deny",
+      "reason": "changes or erases the partition table"
+    },
+    {
+      "id": "macos.gpt.create",
+      "cmd": [
+        "gpt",
+        "create"
+      ],
+      "action": "deny",
+      "reason": "changes or erases the partition table"
+    },
+    {
+      "id": "macos.gpt.migrate",
+      "cmd": [
+        "gpt",
+        "migrate"
+      ],
+      "action": "deny",
+      "reason": "changes or erases the partition table"
+    },
+    {
+      "id": "macos.gpt.show",
+      "cmd": [
+        "gpt",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdisk.edit",
+      "cmd": [
+        "fdisk"
+      ],
+      "any_arg": [
+        "-e",
+        "-i"
+      ],
+      "action": "deny",
+      "reason": "initializes or edits the partition table"
+    },
+    {
+      "id": "macos.asr.restore",
+      "cmd": [
+        "asr",
+        "restore"
+      ],
+      "action": "deny",
+      "reason": "erases the target volume and restores an image onto it"
+    },
+    {
+      "id": "macos.startosinstall.erase",
+      "cmd": [
+        "startosinstall"
+      ],
+      "any_arg": [
+        "--eraseinstall"
+      ],
+      "action": "deny",
+      "reason": "erases the disk and reinstalls macOS"
+    },
+    {
+      "id": "macos.eraseinstall",
+      "cmd": [
+        "eraseinstall"
+      ],
+      "action": "deny",
+      "reason": "erases the disk and reinstalls macOS"
+    },
+    {
+      "id": "macos.tmutil.listbackups",
+      "cmd": [
+        "tmutil",
+        "listbackups"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.latestbackup",
+      "cmd": [
+        "tmutil",
+        "latestbackup"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.destinationinfo",
+      "cmd": [
+        "tmutil",
+        "destinationinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.status",
+      "cmd": [
+        "tmutil",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.version",
+      "cmd": [
+        "tmutil",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.listlocalsnapshots",
+      "cmd": [
+        "tmutil",
+        "listlocalsnapshots"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.listlocalsnapshotdates",
+      "cmd": [
+        "tmutil",
+        "listlocalsnapshotdates"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.machinedirectory",
+      "cmd": [
+        "tmutil",
+        "machinedirectory"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.isexcluded",
+      "cmd": [
+        "tmutil",
+        "isexcluded"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.uniquesize",
+      "cmd": [
+        "tmutil",
+        "uniquesize"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.tmutil.delete",
+      "cmd": [
+        "tmutil",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.deletelocalsnapshots",
+      "cmd": [
+        "tmutil",
+        "deletelocalsnapshots"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.thinlocalsnapshots",
+      "cmd": [
+        "tmutil",
+        "thinlocalsnapshots"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.disable",
+      "cmd": [
+        "tmutil",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.removedestination",
+      "cmd": [
+        "tmutil",
+        "removedestination"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.deleteinprogress",
+      "cmd": [
+        "tmutil",
+        "deleteinprogress"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.disablelocal",
+      "cmd": [
+        "tmutil",
+        "disablelocal"
+      ],
+      "action": "deny",
+      "reason": "deletes backups or turns off Time Machine"
+    },
+    {
+      "id": "macos.tmutil.addexclusion",
+      "cmd": [
+        "tmutil",
+        "addexclusion"
+      ],
+      "action": "ask",
+      "reason": "excludes files from future backups"
+    },
+    {
+      "id": "macos.mdutil.s",
+      "cmd": [
+        "mdutil",
+        "-s"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.mdutil.sa",
+      "cmd": [
+        "mdutil",
+        "-sa"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.mdutil.change",
+      "cmd": [
+        "mdutil"
+      ],
+      "any_arg": [
+        "-E",
+        "-i",
+        "-X",
+        "-d"
+      ],
+      "action": "ask",
+      "reason": "this mdutil option erases or turns off the Spotlight index"
+    },
+    {
+      "id": "macos.mdimport.L",
+      "cmd": [
+        "mdimport",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.csrutil.status",
+      "cmd": [
+        "csrutil",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.csrutil.authenticated-root.status",
+      "cmd": [
+        "csrutil",
+        "authenticated-root",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.csrutil.disable",
+      "cmd": [
+        "csrutil",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "turns off System Integrity Protection"
+    },
+    {
+      "id": "macos.csrutil.clear",
+      "cmd": [
+        "csrutil",
+        "clear"
+      ],
+      "action": "deny",
+      "reason": "turns off System Integrity Protection"
+    },
+    {
+      "id": "macos.csrutil.authenticated-root.disable",
+      "cmd": [
+        "csrutil",
+        "authenticated-root",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "turns off sealed system volume protection"
+    },
+    {
+      "id": "macos.csrutil.netboot",
+      "cmd": [
+        "csrutil",
+        "netboot"
+      ],
+      "action": "deny",
+      "reason": "changes which servers may boot the machine"
+    },
+    {
+      "id": "macos.fdesetup.status",
+      "cmd": [
+        "fdesetup",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.list",
+      "cmd": [
+        "fdesetup",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.isactive",
+      "cmd": [
+        "fdesetup",
+        "isactive"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.haspersonalrecoverykey",
+      "cmd": [
+        "fdesetup",
+        "haspersonalrecoverykey"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.hasinstitutionalrecoverykey",
+      "cmd": [
+        "fdesetup",
+        "hasinstitutionalrecoverykey"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.supportsauthrestart",
+      "cmd": [
+        "fdesetup",
+        "supportsauthrestart"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.usingrecoverykey",
+      "cmd": [
+        "fdesetup",
+        "usingrecoverykey"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.showdeferralinfo",
+      "cmd": [
+        "fdesetup",
+        "showdeferralinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.fdesetup.disable",
+      "cmd": [
+        "fdesetup",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "turns off FileVault disk encryption"
+    },
+    {
+      "id": "macos.fdesetup.authrestart",
+      "cmd": [
+        "fdesetup",
+        "authrestart"
+      ],
+      "action": "deny",
+      "reason": "restarts the machine and bypasses the FileVault unlock"
+    },
+    {
+      "id": "macos.fdesetup.removeuser",
+      "cmd": [
+        "fdesetup",
+        "removeuser"
+      ],
+      "action": "deny",
+      "reason": "removes a user's ability to unlock the disk"
+    },
+    {
+      "id": "macos.fdesetup.changerecovery",
+      "cmd": [
+        "fdesetup",
+        "changerecovery"
+      ],
+      "action": "ask",
+      "reason": "replaces the FileVault recovery key"
+    },
+    {
+      "id": "macos.nvram.p",
+      "cmd": [
+        "nvram",
+        "-p"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.nvram.xp",
+      "cmd": [
+        "nvram",
+        "-xp"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.nvram.x.p",
+      "cmd": [
+        "nvram",
+        "-x",
+        "-p"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.nvram.c",
+      "cmd": [
+        "nvram",
+        "-c"
+      ],
+      "action": "deny",
+      "reason": "clears firmware variables"
+    },
+    {
+      "id": "macos.nvram.d",
+      "cmd": [
+        "nvram",
+        "-d"
+      ],
+      "action": "deny",
+      "reason": "deletes a firmware variable"
+    },
+    {
+      "id": "macos.security.show-keychain-info",
+      "cmd": [
+        "security",
+        "show-keychain-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.find-certificate",
+      "cmd": [
+        "security",
+        "find-certificate"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.find-identity",
+      "cmd": [
+        "security",
+        "find-identity"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.verify-cert",
+      "cmd": [
+        "security",
+        "verify-cert"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.dump-trust-settings",
+      "cmd": [
+        "security",
+        "dump-trust-settings"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.list-smartcards",
+      "cmd": [
+        "security",
+        "list-smartcards"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.default-keychain",
+      "cmd": [
+        "security",
+        "default-keychain"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.login-keychain",
+      "cmd": [
+        "security",
+        "login-keychain"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.list-keychains",
+      "cmd": [
+        "security",
+        "list-keychains"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.list-keychains.d",
+      "cmd": [
+        "security",
+        "list-keychains",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.list-keychains.set",
+      "cmd": [
+        "security",
+        "list-keychains"
+      ],
+      "any_arg": [
+        "-s",
+        "--setlist"
+      ],
+      "action": "ask",
+      "reason": "changes the keychain search list"
+    },
+    {
+      "id": "macos.security.authorizationdb.read",
+      "cmd": [
+        "security",
+        "authorizationdb",
+        "read"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.security.find-generic-password",
+      "cmd": [
+        "security",
+        "find-generic-password"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.find-internet-password",
+      "cmd": [
+        "security",
+        "find-internet-password"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.find-key",
+      "cmd": [
+        "security",
+        "find-key"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.dump-keychain",
+      "cmd": [
+        "security",
+        "dump-keychain"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.export",
+      "cmd": [
+        "security",
+        "export"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.export-identity",
+      "cmd": [
+        "security",
+        "export-identity"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.unlock-keychain",
+      "cmd": [
+        "security",
+        "unlock-keychain"
+      ],
+      "action": "deny",
+      "reason": "reads passwords or private keys from the keychain"
+    },
+    {
+      "id": "macos.security.delete-keychain",
+      "cmd": [
+        "security",
+        "delete-keychain"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.delete-generic-password",
+      "cmd": [
+        "security",
+        "delete-generic-password"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.delete-internet-password",
+      "cmd": [
+        "security",
+        "delete-internet-password"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.delete-identity",
+      "cmd": [
+        "security",
+        "delete-identity"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.delete-certificate",
+      "cmd": [
+        "security",
+        "delete-certificate"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.set-generic-password-partition-list",
+      "cmd": [
+        "security",
+        "set-generic-password-partition-list"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.set-internet-password-partition-list",
+      "cmd": [
+        "security",
+        "set-internet-password-partition-list"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.set-key-partition-list",
+      "cmd": [
+        "security",
+        "set-key-partition-list"
+      ],
+      "action": "deny",
+      "reason": "deletes keychain items or changes which apps can read them"
+    },
+    {
+      "id": "macos.security.add-trusted-cert",
+      "cmd": [
+        "security",
+        "add-trusted-cert"
+      ],
+      "action": "deny",
+      "reason": "trusts a new certificate authority for every connection"
+    },
+    {
+      "id": "macos.security.authorizationdb.write",
+      "cmd": [
+        "security",
+        "authorizationdb",
+        "write"
+      ],
+      "action": "deny",
+      "reason": "changes system authorization rules"
+    },
+    {
+      "id": "macos.security.authorizationdb.remove",
+      "cmd": [
+        "security",
+        "authorizationdb",
+        "remove"
+      ],
+      "action": "deny",
+      "reason": "changes system authorization rules"
+    },
+    {
+      "id": "macos.security.remove-trusted-cert",
+      "cmd": [
+        "security",
+        "remove-trusted-cert"
+      ],
+      "action": "ask",
+      "reason": "changes certificate trust settings"
+    },
+    {
+      "id": "macos.security.import",
+      "cmd": [
+        "security",
+        "import"
+      ],
+      "action": "ask",
+      "reason": "imports keys or certificates into a keychain"
+    },
+    {
+      "id": "macos.xattr",
+      "cmd": [
+        "xattr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.xattr.change",
+      "cmd": [
+        "xattr"
+      ],
+      "any_arg": [
+        "-d",
+        "-c",
+        "-w",
+        "-r"
+      ],
+      "action": "ask",
+      "reason": "this xattr option changes or removes extended attributes"
+    },
+    {
+      "id": "macos.xattr.d.com-apple-quarantine",
+      "cmd": [
+        "xattr",
+        "-d",
+        "com.apple.quarantine"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.rd.com-apple-quarantine",
+      "cmd": [
+        "xattr",
+        "-rd",
+        "com.apple.quarantine"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.dr.com-apple-quarantine",
+      "cmd": [
+        "xattr",
+        "-dr",
+        "com.apple.quarantine"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.r.d.com-apple-quarantine",
+      "cmd": [
+        "xattr",
+        "-r",
+        "-d",
+        "com.apple.quarantine"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.c",
+      "cmd": [
+        "xattr",
+        "-c"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.cr",
+      "cmd": [
+        "xattr",
+        "-cr"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.rc",
+      "cmd": [
+        "xattr",
+        "-rc"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.xattr.r.c",
+      "cmd": [
+        "xattr",
+        "-r",
+        "-c"
+      ],
+      "action": "deny",
+      "reason": "removes the quarantine flag that makes Gatekeeper check downloaded apps"
+    },
+    {
+      "id": "macos.tccutil.reset",
+      "cmd": [
+        "tccutil",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "resets privacy permissions for apps"
+    },
+    {
+      "id": "macos.bputil",
+      "cmd": [
+        "bputil"
+      ],
+      "action": "deny",
+      "reason": "changes the startup security policy"
+    },
+    {
+      "id": "macos.bless.info",
+      "cmd": [
+        "bless",
+        "--info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.bless.getBoot",
+      "cmd": [
+        "bless",
+        "--getBoot"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.bless.change",
+      "cmd": [
+        "bless"
+      ],
+      "any_arg": [
+        "--setBoot",
+        "--bootefi",
+        "--mount",
+        "--folder",
+        "--file",
+        "--device"
+      ],
+      "action": "deny",
+      "reason": "changes the startup disk or boot files"
+    },
+    {
+      "id": "macos.dscl.-.list",
+      "cmd": [
+        "dscl",
+        ".",
+        "-list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.localhost.list",
+      "cmd": [
+        "dscl",
+        "localhost",
+        "-list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.-.read",
+      "cmd": [
+        "dscl",
+        ".",
+        "-read"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.localhost.read",
+      "cmd": [
+        "dscl",
+        "localhost",
+        "-read"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.-.search",
+      "cmd": [
+        "dscl",
+        ".",
+        "-search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.localhost.search",
+      "cmd": [
+        "dscl",
+        "localhost",
+        "-search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.-.readall",
+      "cmd": [
+        "dscl",
+        ".",
+        "-readall"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.localhost.readall",
+      "cmd": [
+        "dscl",
+        "localhost",
+        "-readall"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscl.hash",
+      "cmd": [
+        "dscl"
+      ],
+      "any_arg": [
+        "ShadowHashData",
+        "dsAttrTypeNative:ShadowHashData"
+      ],
+      "action": "deny",
+      "reason": "reads password hashes"
+    },
+    {
+      "id": "macos.dscl.change",
+      "cmd": [
+        "dscl"
+      ],
+      "any_arg": [
+        "-delete",
+        "-passwd"
+      ],
+      "action": "deny",
+      "reason": "deletes directory records or changes passwords"
+    },
+    {
+      "id": "macos.dscl.edit",
+      "cmd": [
+        "dscl"
+      ],
+      "any_arg": [
+        "-create",
+        "-append",
+        "-merge",
+        "-change"
+      ],
+      "action": "ask",
+      "reason": "this dscl option changes user or group records"
+    },
+    {
+      "id": "macos.dseditgroup.o.checkmember",
+      "cmd": [
+        "dseditgroup",
+        "-o",
+        "checkmember"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dseditgroup.o.read",
+      "cmd": [
+        "dseditgroup",
+        "-o",
+        "read"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dseditgroup.o.edit.admin",
+      "cmd": [
+        "dseditgroup",
+        "-o",
+        "edit"
+      ],
+      "any_arg": [
+        "admin",
+        "wheel",
+        "_developer"
+      ],
+      "action": "deny",
+      "reason": "adds a user to an administrator group"
+    },
+    {
+      "id": "macos.sysadminctl.secureTokenStatus",
+      "cmd": [
+        "sysadminctl",
+        "-secureTokenStatus"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.sysadminctl.deleteUser",
+      "cmd": [
+        "sysadminctl",
+        "-deleteUser"
+      ],
+      "action": "deny",
+      "reason": "deletes accounts or changes passwords and administrator rights"
+    },
+    {
+      "id": "macos.sysadminctl.resetPasswordFor",
+      "cmd": [
+        "sysadminctl",
+        "-resetPasswordFor"
+      ],
+      "action": "deny",
+      "reason": "deletes accounts or changes passwords and administrator rights"
+    },
+    {
+      "id": "macos.sysadminctl.adminUser",
+      "cmd": [
+        "sysadminctl",
+        "-adminUser"
+      ],
+      "action": "deny",
+      "reason": "deletes accounts or changes passwords and administrator rights"
+    },
+    {
+      "id": "macos.sysadminctl.admin",
+      "cmd": [
+        "sysadminctl"
+      ],
+      "any_arg": [
+        "-admin"
+      ],
+      "action": "deny",
+      "reason": "creates or promotes an administrator account"
+    },
+    {
+      "id": "macos.dscacheutil.q.user",
+      "cmd": [
+        "dscacheutil",
+        "-q",
+        "user"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscacheutil.q.group",
+      "cmd": [
+        "dscacheutil",
+        "-q",
+        "group"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.dscacheutil.statistics",
+      "cmd": [
+        "dscacheutil",
+        "-statistics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getdate",
+      "cmd": [
+        "systemsetup",
+        "-getdate"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.gettime",
+      "cmd": [
+        "systemsetup",
+        "-gettime"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.gettimezone",
+      "cmd": [
+        "systemsetup",
+        "-gettimezone"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getusingnetworktime",
+      "cmd": [
+        "systemsetup",
+        "-getusingnetworktime"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getnetworktimeserver",
+      "cmd": [
+        "systemsetup",
+        "-getnetworktimeserver"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getsleep",
+      "cmd": [
+        "systemsetup",
+        "-getsleep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getcomputersleep",
+      "cmd": [
+        "systemsetup",
+        "-getcomputersleep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getdisplaysleep",
+      "cmd": [
+        "systemsetup",
+        "-getdisplaysleep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getharddisksleep",
+      "cmd": [
+        "systemsetup",
+        "-getharddisksleep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getwakeonmodem",
+      "cmd": [
+        "systemsetup",
+        "-getwakeonmodem"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getwakeonnetworkaccess",
+      "cmd": [
+        "systemsetup",
+        "-getwakeonnetworkaccess"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getrestartpowerfailure",
+      "cmd": [
+        "systemsetup",
+        "-getrestartpowerfailure"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getrestartfreeze",
+      "cmd": [
+        "systemsetup",
+        "-getrestartfreeze"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getallowpowerbuttontosleepcomputer",
+      "cmd": [
+        "systemsetup",
+        "-getallowpowerbuttontosleepcomputer"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getremotelogin",
+      "cmd": [
+        "systemsetup",
+        "-getremotelogin"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getremoteappleevents",
+      "cmd": [
+        "systemsetup",
+        "-getremoteappleevents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getcomputername",
+      "cmd": [
+        "systemsetup",
+        "-getcomputername"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getlocalsubnetname",
+      "cmd": [
+        "systemsetup",
+        "-getlocalsubnetname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getstartupdisk",
+      "cmd": [
+        "systemsetup",
+        "-getstartupdisk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getwaitforstartupafterpowerfailure",
+      "cmd": [
+        "systemsetup",
+        "-getwaitforstartupafterpowerfailure"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.getdisablekeyboardwhenenclosurelockisengaged",
+      "cmd": [
+        "systemsetup",
+        "-getdisablekeyboardwhenenclosurelockisengaged"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.listtimezones",
+      "cmd": [
+        "systemsetup",
+        "-listtimezones"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.liststartupdisks",
+      "cmd": [
+        "systemsetup",
+        "-liststartupdisks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.version",
+      "cmd": [
+        "systemsetup",
+        "-version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.help",
+      "cmd": [
+        "systemsetup",
+        "-help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.printCommands",
+      "cmd": [
+        "systemsetup",
+        "-printCommands"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.systemsetup.setremotelogin.on",
+      "cmd": [
+        "systemsetup",
+        "-setremotelogin"
+      ],
+      "any_arg": [
+        "on",
+        "On",
+        "ON"
+      ],
+      "action": "deny",
+      "reason": "turns on remote SSH login"
+    },
+    {
+      "id": "macos.systemsetup.f.setremotelogin.on",
+      "cmd": [
+        "systemsetup",
+        "-f",
+        "-setremotelogin"
+      ],
+      "any_arg": [
+        "on",
+        "On",
+        "ON"
+      ],
+      "action": "deny",
+      "reason": "turns on remote SSH login"
+    },
+    {
+      "id": "macos.systemsetup.setremoteappleevents.on",
+      "cmd": [
+        "systemsetup",
+        "-setremoteappleevents"
+      ],
+      "any_arg": [
+        "on",
+        "On",
+        "ON"
+      ],
+      "action": "deny",
+      "reason": "allows remote Apple Events"
+    },
+    {
+      "id": "macos.systemsetup.setstartupdisk",
+      "cmd": [
+        "systemsetup",
+        "-setstartupdisk"
+      ],
+      "action": "deny",
+      "reason": "changes the startup disk"
+    },
+    {
+      "id": "macos.pbpaste",
+      "cmd": [
+        "pbpaste"
+      ],
+      "action": "ask",
+      "reason": "the clipboard can hold passwords and other private data"
+    },
+    {
+      "id": "macos.screencapture",
+      "cmd": [
+        "screencapture"
+      ],
+      "action": "ask",
+      "reason": "captures the screen, which can show private data"
+    },
+    {
+      "id": "macos.osascript",
+      "cmd": [
+        "osascript"
+      ],
+      "action": "ask",
+      "reason": "runs AppleScript or JavaScript that can control other apps"
+    },
+    {
+      "id": "macos.automator",
+      "cmd": [
+        "automator"
+      ],
+      "action": "ask",
+      "reason": "runs an Automator workflow"
+    },
+    {
+      "id": "macos.shortcuts.run",
+      "cmd": [
+        "shortcuts",
+        "run"
+      ],
+      "action": "ask",
+      "reason": "runs a Shortcuts workflow"
+    },
+    {
+      "id": "macos.shortcuts.list",
+      "cmd": [
+        "shortcuts",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.open",
+      "cmd": [
+        "open"
+      ],
+      "action": "ask",
+      "reason": "opens files, URLs or apps with their default handler"
+    },
+    {
+      "id": "macos.dtrace",
+      "cmd": [
+        "dtrace"
+      ],
+      "action": "ask",
+      "reason": "traces kernel and process activity"
+    },
+    {
+      "id": "macos.plutil.p",
+      "cmd": [
+        "plutil",
+        "-p"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.plutil.lint",
+      "cmd": [
+        "plutil",
+        "-lint"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.plutil.help",
+      "cmd": [
+        "plutil",
+        "-help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.plutil.type",
+      "cmd": [
+        "plutil",
+        "-type"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.plutil.options",
+      "cmd": [
+        "plutil"
+      ],
+      "any_arg": [
+        "-convert",
+        "-insert",
+        "-replace",
+        "-remove",
+        "-extract",
+        "-o",
+        "-create",
+        "-r"
+      ],
+      "action": "ask",
+      "reason": "this plutil option rewrites or writes a property list"
+    },
+    {
+      "id": "macos.sips.g",
+      "cmd": [
+        "sips",
+        "-g"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.sips.getProperty",
+      "cmd": [
+        "sips",
+        "--getProperty"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.sips.options",
+      "cmd": [
+        "sips"
+      ],
+      "any_arg": [
+        "-s",
+        "--setProperty",
+        "-r",
+        "--rotate",
+        "-f",
+        "--flip",
+        "-c",
+        "--cropToHeightWidth",
+        "-p",
+        "--padToHeightWidth",
+        "-z",
+        "--resampleHeightWidth",
+        "-Z",
+        "--resampleHeightWidthMax",
+        "--resampleWidth",
+        "--resampleHeight",
+        "-o",
+        "--out",
+        "-i",
+        "--addIcon",
+        "-e",
+        "--embedProfile",
+        "-E",
+        "--embedProfileIfNone",
+        "-d",
+        "--deleteProperty",
+        "-m",
+        "--matchTo",
+        "-M",
+        "--matchToWithIntent",
+        "--deleteColorManagementProperties",
+        "--optimizeColorForSharing",
+        "-j",
+        "--js"
+      ],
+      "action": "ask",
+      "reason": "this sips option modifies the image, writes a file or runs JavaScript"
+    },
+    {
+      "id": "macos.textutil.info",
+      "cmd": [
+        "textutil",
+        "-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.textutil.options",
+      "cmd": [
+        "textutil"
+      ],
+      "any_arg": [
+        "-convert",
+        "-cat",
+        "-output",
+        "-stdout"
+      ],
+      "action": "ask",
+      "reason": "this textutil option converts or writes documents"
+    },
+    {
+      "id": "macos.say",
+      "cmd": [
+        "say"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.say.options",
+      "cmd": [
+        "say"
+      ],
+      "any_arg": [
+        "-o",
+        "--output-file",
+        "-n",
+        "--network-send"
+      ],
+      "action": "ask",
+      "reason": "say writes audio to a file or sends it over the network"
+    },
+    {
+      "id": "macos.pkgutil.pkgs",
+      "cmd": [
+        "pkgutil",
+        "--pkgs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.pkgs-plist",
+      "cmd": [
+        "pkgutil",
+        "--pkgs-plist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.pkg-info",
+      "cmd": [
+        "pkgutil",
+        "--pkg-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.pkg-info-plist",
+      "cmd": [
+        "pkgutil",
+        "--pkg-info-plist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.files",
+      "cmd": [
+        "pkgutil",
+        "--files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.lsbom",
+      "cmd": [
+        "pkgutil",
+        "--lsbom"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.export-plist",
+      "cmd": [
+        "pkgutil",
+        "--export-plist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.check-signature",
+      "cmd": [
+        "pkgutil",
+        "--check-signature"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.file-info",
+      "cmd": [
+        "pkgutil",
+        "--file-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.file-info-plist",
+      "cmd": [
+        "pkgutil",
+        "--file-info-plist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.pkg-groups",
+      "cmd": [
+        "pkgutil",
+        "--pkg-groups"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.groups",
+      "cmd": [
+        "pkgutil",
+        "--groups"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.group-pkgs",
+      "cmd": [
+        "pkgutil",
+        "--group-pkgs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.payload-files",
+      "cmd": [
+        "pkgutil",
+        "--payload-files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.pkgutil.options",
+      "cmd": [
+        "pkgutil"
+      ],
+      "any_arg": [
+        "--forget",
+        "--expand",
+        "--expand-full",
+        "--flatten",
+        "--learn",
+        "--bom"
+      ],
+      "action": "ask",
+      "reason": "this pkgutil option writes files or changes the package receipts"
+    },
+    {
+      "id": "macos.lsappinfo.list",
+      "cmd": [
+        "lsappinfo",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lsappinfo.info",
+      "cmd": [
+        "lsappinfo",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lsappinfo.front",
+      "cmd": [
+        "lsappinfo",
+        "front"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.lsappinfo.visibleprocesslist",
+      "cmd": [
+        "lsappinfo",
+        "visibleProcessList"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.qlmanage.m",
+      "cmd": [
+        "qlmanage",
+        "-m"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.list",
+      "cmd": [
+        "brew",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.leaves",
+      "cmd": [
+        "brew",
+        "leaves"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.prefix",
+      "cmd": [
+        "brew",
+        "--prefix"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.cellar",
+      "cmd": [
+        "brew",
+        "--cellar"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.repository",
+      "cmd": [
+        "brew",
+        "--repository"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.repo",
+      "cmd": [
+        "brew",
+        "--repo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.cache",
+      "cmd": [
+        "brew",
+        "--cache"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.caskroom",
+      "cmd": [
+        "brew",
+        "--caskroom"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.config",
+      "cmd": [
+        "brew",
+        "config"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.services.list",
+      "cmd": [
+        "brew",
+        "services",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.services.info",
+      "cmd": [
+        "brew",
+        "services",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.deps.installed",
+      "cmd": [
+        "brew",
+        "deps",
+        "--installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.deps.tree.installed",
+      "cmd": [
+        "brew",
+        "deps",
+        "--tree",
+        "--installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.uses.installed",
+      "cmd": [
+        "brew",
+        "uses",
+        "--installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.doctor",
+      "cmd": [
+        "brew",
+        "doctor"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.missing",
+      "cmd": [
+        "brew",
+        "missing"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.shellenv",
+      "cmd": [
+        "brew",
+        "shellenv"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.commands",
+      "cmd": [
+        "brew",
+        "commands"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.env",
+      "cmd": [
+        "brew",
+        "--env"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.tap-info.installed",
+      "cmd": [
+        "brew",
+        "tap-info",
+        "--installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.autoremove.dry-run",
+      "cmd": [
+        "brew",
+        "autoremove",
+        "--dry-run"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.autoremove.n",
+      "cmd": [
+        "brew",
+        "autoremove",
+        "-n"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.cleanup.dry-run",
+      "cmd": [
+        "brew",
+        "cleanup",
+        "--dry-run"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.cleanup.n",
+      "cmd": [
+        "brew",
+        "cleanup",
+        "-n"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.analytics.state",
+      "cmd": [
+        "brew",
+        "analytics",
+        "state"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.which-formula",
+      "cmd": [
+        "brew",
+        "which-formula"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.log.oneline",
+      "cmd": [
+        "brew",
+        "log",
+        "--oneline"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.tap",
+      "cmd": [
+        "brew",
+        "tap"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "macos.brew.force",
+      "cmd": [
+        "brew"
+      ],
+      "any_arg": [
+        "--force",
+        "--zap",
+        "--ignore-dependencies"
+      ],
+      "action": "ask",
+      "reason": "this brew option removes files or skips safety checks"
+    },
+    {
+      "id": "macos.port.installed",
+      "cmd": [
+        "port",
+        "installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.port.echo.installed",
+      "cmd": [
+        "port",
+        "echo",
+        "installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.port.contents",
+      "cmd": [
+        "port",
+        "contents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.mas.list",
+      "cmd": [
+        "mas",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.launchctl.load",
+      "cmd": [
+        "launchctl",
+        "load"
+      ],
+      "action": "ask",
+      "reason": "installs or starts a background service that keeps running after this session"
+    },
+    {
+      "id": "macos.launchctl.bootstrap",
+      "cmd": [
+        "launchctl",
+        "bootstrap"
+      ],
+      "action": "ask",
+      "reason": "installs or starts a background service that keeps running after this session"
+    },
+    {
+      "id": "macos.launchctl.enable",
+      "cmd": [
+        "launchctl",
+        "enable"
+      ],
+      "action": "ask",
+      "reason": "installs or starts a background service that keeps running after this session"
+    },
+    {
+      "id": "macos.launchctl.submit",
+      "cmd": [
+        "launchctl",
+        "submit"
+      ],
+      "action": "ask",
+      "reason": "installs or starts a background service that keeps running after this session"
+    },
+    {
+      "id": "macos.launchctl.unload",
+      "cmd": [
+        "launchctl",
+        "unload"
+      ],
+      "action": "ask",
+      "reason": "stops or removes a background service"
+    },
+    {
+      "id": "macos.launchctl.bootout",
+      "cmd": [
+        "launchctl",
+        "bootout"
+      ],
+      "action": "ask",
+      "reason": "stops or removes a background service"
+    },
+    {
+      "id": "macos.launchctl.disable",
+      "cmd": [
+        "launchctl",
+        "disable"
+      ],
+      "action": "ask",
+      "reason": "stops or removes a background service"
+    },
+    {
+      "id": "macos.launchctl.remove",
+      "cmd": [
+        "launchctl",
+        "remove"
+      ],
+      "action": "ask",
+      "reason": "stops or removes a background service"
+    },
+    {
+      "id": "macos.launchctl.kill",
+      "cmd": [
+        "launchctl",
+        "kill"
+      ],
+      "action": "ask",
+      "reason": "stops or removes a background service"
+    },
+    {
+      "id": "macos.launchctl.setenv",
+      "cmd": [
+        "launchctl",
+        "setenv"
+      ],
+      "action": "ask",
+      "reason": "changes the environment of every app the user starts"
+    },
+    {
+      "id": "macos.diskutil.mount",
+      "cmd": [
+        "diskutil",
+        "mount"
+      ],
+      "action": "ask",
+      "reason": "mounts, unmounts or ejects volumes"
+    },
+    {
+      "id": "macos.diskutil.unmount",
+      "cmd": [
+        "diskutil",
+        "unmount"
+      ],
+      "action": "ask",
+      "reason": "mounts, unmounts or ejects volumes"
+    },
+    {
+      "id": "macos.diskutil.unmountdisk",
+      "cmd": [
+        "diskutil",
+        "unmountDisk"
+      ],
+      "action": "ask",
+      "reason": "mounts, unmounts or ejects volumes"
+    },
+    {
+      "id": "macos.diskutil.eject",
+      "cmd": [
+        "diskutil",
+        "eject"
+      ],
+      "action": "ask",
+      "reason": "mounts, unmounts or ejects volumes"
+    },
+    {
+      "id": "macos.diskutil.mountdisk",
+      "cmd": [
+        "diskutil",
+        "mountDisk"
+      ],
+      "action": "ask",
+      "reason": "mounts, unmounts or ejects volumes"
+    },
+    {
+      "id": "macos.hdiutil.attach",
+      "cmd": [
+        "hdiutil",
+        "attach"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.hdiutil.detach",
+      "cmd": [
+        "hdiutil",
+        "detach"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.hdiutil.create",
+      "cmd": [
+        "hdiutil",
+        "create"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.hdiutil.convert",
+      "cmd": [
+        "hdiutil",
+        "convert"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.hdiutil.resize",
+      "cmd": [
+        "hdiutil",
+        "resize"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.hdiutil.compact",
+      "cmd": [
+        "hdiutil",
+        "compact"
+      ],
+      "action": "ask",
+      "reason": "mounts disk images or writes image files"
+    },
+    {
+      "id": "macos.tmutil.startbackup",
+      "cmd": [
+        "tmutil",
+        "startbackup"
+      ],
+      "action": "ask",
+      "reason": "starts, stops or changes Time Machine backups"
+    },
+    {
+      "id": "macos.tmutil.stopbackup",
+      "cmd": [
+        "tmutil",
+        "stopbackup"
+      ],
+      "action": "ask",
+      "reason": "starts, stops or changes Time Machine backups"
+    },
+    {
+      "id": "macos.tmutil.enable",
+      "cmd": [
+        "tmutil",
+        "enable"
+      ],
+      "action": "ask",
+      "reason": "starts, stops or changes Time Machine backups"
+    },
+    {
+      "id": "macos.tmutil.setdestination",
+      "cmd": [
+        "tmutil",
+        "setdestination"
+      ],
+      "action": "ask",
+      "reason": "starts, stops or changes Time Machine backups"
+    },
+    {
+      "id": "macos.tmutil.restore",
+      "cmd": [
+        "tmutil",
+        "restore"
+      ],
+      "action": "ask",
+      "reason": "starts, stops or changes Time Machine backups"
+    },
+    {
+      "id": "macos.csrutil.enable",
+      "cmd": [
+        "csrutil",
+        "enable"
+      ],
+      "action": "ask",
+      "reason": "changes System Integrity Protection"
+    },
+    {
+      "id": "macos.installer",
+      "cmd": [
+        "installer"
+      ],
+      "action": "ask",
+      "reason": "installs a package, which can run scripts as root"
+    },
+    {
+      "id": "macos.ditto",
+      "cmd": [
+        "ditto"
+      ],
+      "action": "ask",
+      "reason": "copies or extracts files and overwrites the destination"
+    },
+    {
+      "id": "macos.chflags",
+      "cmd": [
+        "chflags"
+      ],
+      "action": "ask",
+      "reason": "changes file flags such as immutability"
+    },
+    {
+      "id": "macos.defaults.write",
+      "cmd": [
+        "defaults",
+        "write"
+      ],
+      "action": "ask",
+      "reason": "changes app or system preferences"
+    },
+    {
+      "id": "macos.defaults.delete",
+      "cmd": [
+        "defaults",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "deletes app or system preferences"
+    },
+    {
+      "id": "macos.defaults.import",
+      "cmd": [
+        "defaults",
+        "import"
+      ],
+      "action": "ask",
+      "reason": "replaces app or system preferences"
+    },
+    {
+      "id": "macos.defaults.domains",
+      "cmd": [
+        "defaults",
+        "domains"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.defaults.read-type",
+      "cmd": [
+        "defaults",
+        "read-type"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.wdutil.info",
+      "cmd": [
+        "wdutil",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "macos.wdutil.diagnose",
+      "cmd": [
+        "wdutil",
+        "diagnose"
+      ],
+      "action": "ask",
+      "reason": "collects a diagnostic archive that includes private data"
+    },
+    {
+      "id": "macos.nettop.L",
+      "cmd": [
+        "nettop",
+        "-L"
+      ],
+      "action": "allow",
+      "reason": "logging mode samples and exits"
+    },
+    {
+      "id": "macos.xcrun.simctl.erase",
+      "cmd": [
+        "xcrun",
+        "simctl",
+        "erase"
+      ],
+      "action": "ask",
+      "reason": "erases or deletes simulators and their data"
+    },
+    {
+      "id": "macos.xcrun.simctl.delete",
+      "cmd": [
+        "xcrun",
+        "simctl",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "erases or deletes simulators and their data"
+    },
+    {
+      "id": "macos.xcrun.notarytool",
+      "cmd": [
+        "xcrun",
+        "notarytool"
+      ],
+      "action": "ask",
+      "reason": "uploads software to Apple"
+    },
+    {
+      "id": "macos.xcrun.altool",
+      "cmd": [
+        "xcrun",
+        "altool"
+      ],
+      "action": "ask",
+      "reason": "uploads software to Apple"
+    },
+    {
+      "id": "macos.powermetrics",
+      "cmd": [
+        "powermetrics"
+      ],
+      "action": "ask",
+      "reason": "samples kernel and process activity"
+    }
+  ]
+}

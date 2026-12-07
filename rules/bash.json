@@ -10,9 +10,37 @@
       "action": "allow"
     },
     {
+      "id": "bash.b2sum",
+      "cmd": [
+        "b2sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.base32",
+      "cmd": [
+        "base32"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.base64",
+      "cmd": [
+        "base64"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.basename",
       "cmd": [
         "basename"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.basenc",
+      "cmd": [
+        "basenc"
       ],
       "action": "allow"
     },
@@ -27,6 +55,50 @@
       "id": "bash.cd",
       "cmd": [
         "cd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.cksum",
+      "cmd": [
+        "cksum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.cmp",
+      "cmd": [
+        "cmp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.column",
+      "cmd": [
+        "column"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.comm",
+      "cmd": [
+        "comm"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.command.v",
+      "cmd": [
+        "command",
+        "-v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.command.v-upper",
+      "cmd": [
+        "command",
+        "-V"
       ],
       "action": "allow"
     },
@@ -60,6 +132,13 @@
       "action": "allow"
     },
     {
+      "id": "bash.diff3",
+      "cmd": [
+        "diff3"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.dirname",
       "cmd": [
         "dirname"
@@ -81,9 +160,44 @@
       "action": "allow"
     },
     {
+      "id": "bash.expand",
+      "cmd": [
+        "expand"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.expr",
+      "cmd": [
+        "expr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.factor",
+      "cmd": [
+        "factor"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.false",
       "cmd": [
         "false"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.fd",
+      "cmd": [
+        "fd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.fdfind",
+      "cmd": [
+        "fdfind"
       ],
       "action": "allow"
     },
@@ -99,6 +213,27 @@
       "id": "bash.find",
       "cmd": [
         "find"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.fmt",
+      "cmd": [
+        "fmt"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.fold",
+      "cmd": [
+        "fold"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.free",
+      "cmd": [
+        "free"
       ],
       "action": "allow"
     },
@@ -119,9 +254,23 @@
       "action": "allow"
     },
     {
+      "id": "bash.groups",
+      "cmd": [
+        "groups"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.head",
       "cmd": [
         "head"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.hexdump",
+      "cmd": [
+        "hexdump"
       ],
       "action": "allow"
     },
@@ -141,9 +290,79 @@
       "action": "allow"
     },
     {
+      "id": "bash.join",
+      "cmd": [
+        "join"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.jq",
+      "cmd": [
+        "jq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.locale",
+      "cmd": [
+        "locale"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.logname",
+      "cmd": [
+        "logname"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.ls",
       "cmd": [
         "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.lsblk",
+      "cmd": [
+        "lsblk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.lscpu",
+      "cmd": [
+        "lscpu"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.md5sum",
+      "cmd": [
+        "md5sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.mkdir",
+      "cmd": [
+        "mkdir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.nl",
+      "cmd": [
+        "nl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.nm",
+      "cmd": [
+        "nm"
       ],
       "action": "allow"
     },
@@ -153,6 +372,41 @@
         "nproc"
       ],
       "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "bash.numfmt",
+      "cmd": [
+        "numfmt"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.objdump",
+      "cmd": [
+        "objdump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.od",
+      "cmd": [
+        "od"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.paste",
+      "cmd": [
+        "paste"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.pr",
+      "cmd": [
+        "pr"
+      ],
       "action": "allow"
     },
     {
@@ -170,9 +424,30 @@
       "action": "allow"
     },
     {
+      "id": "bash.readelf",
+      "cmd": [
+        "readelf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.readlink",
+      "cmd": [
+        "readlink"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.realpath",
       "cmd": [
         "realpath"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.rev",
+      "cmd": [
+        "rev"
       ],
       "action": "allow"
     },
@@ -194,6 +469,76 @@
       "reason": "project operand"
     },
     {
+      "id": "bash.sdiff",
+      "cmd": [
+        "sdiff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.seq",
+      "cmd": [
+        "seq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sha1sum",
+      "cmd": [
+        "sha1sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sha224sum",
+      "cmd": [
+        "sha224sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sha256sum",
+      "cmd": [
+        "sha256sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sha384sum",
+      "cmd": [
+        "sha384sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sha512sum",
+      "cmd": [
+        "sha512sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.shuf",
+      "cmd": [
+        "shuf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.size",
+      "cmd": [
+        "size"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sleep",
+      "cmd": [
+        "sleep"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.sort",
       "cmd": [
         "sort"
@@ -208,9 +553,44 @@
       "action": "allow"
     },
     {
+      "id": "bash.strings",
+      "cmd": [
+        "strings"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.sum",
+      "cmd": [
+        "sum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.tac",
+      "cmd": [
+        "tac"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.tail",
       "cmd": [
         "tail"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.test",
+      "cmd": [
+        "test"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.touch",
+      "cmd": [
+        "touch"
       ],
       "action": "allow"
     },
@@ -222,6 +602,13 @@
       "action": "allow"
     },
     {
+      "id": "bash.tree",
+      "cmd": [
+        "tree"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.true",
       "cmd": [
         "true"
@@ -229,9 +616,37 @@
       "action": "allow"
     },
     {
+      "id": "bash.tsort",
+      "cmd": [
+        "tsort"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.tty",
+      "cmd": [
+        "tty"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.type",
+      "cmd": [
+        "type"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.uname",
       "cmd": [
         "uname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.unexpand",
+      "cmd": [
+        "unexpand"
       ],
       "action": "allow"
     },
@@ -245,9 +660,23 @@
       "reason": "at most one operand, so no output operand"
     },
     {
+      "id": "bash.uptime",
+      "cmd": [
+        "uptime"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "bash.wc",
       "cmd": [
         "wc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "bash.whereis",
+      "cmd": [
+        "whereis"
       ],
       "action": "allow"
     },
@@ -257,6 +686,15 @@
         "which"
       ],
       "action": "allow"
+    },
+    {
+      "id": "bash.xxd",
+      "cmd": [
+        "xxd"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "at most one operand, so no output operand"
     }
   ],
   "review_commands": {

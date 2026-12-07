@@ -58,6 +58,45 @@
       "reason": "removal outside the project"
     },
     {
+      "id": "cmd.fc",
+      "cmd": [
+        "fc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.find",
+      "cmd": [
+        "find"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.hostname",
+      "cmd": [
+        "hostname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.ipconfig",
+      "cmd": [
+        "ipconfig"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.ipconfig.all",
+      "cmd": [
+        "ipconfig",
+        "/all"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "cmd.rd.outside-project",
       "cmd": [
         "rd"
@@ -76,12 +115,47 @@
       "reason": "removal outside the project"
     },
     {
+      "id": "cmd.systeminfo",
+      "cmd": [
+        "systeminfo"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.tasklist",
+      "cmd": [
+        "tasklist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "cmd.tasklist.remote",
+      "cmd": [
+        "tasklist"
+      ],
+      "any_arg": [
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "tasklist connects to a remote computer with this option"
+    },
+    {
       "id": "cmd.time.t",
       "cmd": [
         "time",
         "/t"
       ],
       "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.tree",
+      "cmd": [
+        "tree"
+      ],
       "action": "allow"
     },
     {
@@ -104,6 +178,13 @@
         "vol"
       ],
       "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "cmd.where",
+      "cmd": [
+        "where"
+      ],
       "action": "allow"
     }
   ],

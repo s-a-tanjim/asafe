@@ -1,3 +1,4 @@
+mod audit;
 mod check;
 mod config;
 mod hook;
@@ -5,7 +6,7 @@ mod paths;
 mod sandbox;
 mod shell;
 
-use check::{Action, Checker, Config, Mode};
+use check::{Action, Checker, Config, Kind, Mode};
 use shell::Dialect;
 use std::io::Write;
 use std::path::PathBuf;
@@ -92,51 +93,34 @@ fn verdict(
 ) -> Result<(Action, String), String> {
     let mut c = Checker::new(cfg, cwd.clone());
     f(&mut c);
-    let effective = if cfg.mode == Mode::Warn {
-        Action::Allow
-    } else {
-        c.action
-    };
-    let entry = serde_json::json!({
-        "time": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs(),
-        "cwd": cwd, "source": source, "verdict": c.action, "effective": effective, "rules": c.matched,
-    });
-    let dir = config::config_dir();
-    std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create audit directory: {e}"))?;
-    let mut options = std::fs::OpenOptions::new();
-    options.create(true).read(true).append(true);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
+    // Warn mode applies per kind of check: a warned finding is reported and
+    // logged but does not block.
+    let warned = |kind| cfg.mode.of(kind) == Mode::Warn;
+    let enforced = |kind, action| if warned(kind) { Action::Allow } else { action };
+    let effective =
+        enforced(Kind::Command, c.command_action).max(enforced(Kind::File, c.file_action));
+    cfg.audit
+        .record(&cwd, source, &c, effective)
+        .map_err(|e| format!("cannot write audit log: {e}"))?;
+    let (warnings, blocking): (Vec<_>, Vec<_>) =
+        c.reasons.iter().partition(|(kind, _)| warned(*kind));
+    let mut why: Vec<String> = blocking.into_iter().map(|(_, r)| r.clone()).collect();
+    if !warnings.is_empty() {
+        let text: Vec<_> = warnings.into_iter().map(|(_, r)| r.as_str()).collect();
+        why.push(format!(
+            "warning (warn mode, not blocked): {}",
+            text.join("; ")
+        ));
     }
-    let mut log = options
-        .open(dir.join("audit.jsonl"))
-        .map_err(|e| format!("cannot open audit log: {e}"))?;
-    writeln_record(&mut log, &entry).map_err(|e| format!("cannot append audit log: {e}"))?;
     if explain {
-        c.reasons.extend(c.matched.iter().map(|rule| {
+        why.extend(c.matched.iter().map(|rule| {
             format!(
                 "matched {}",
                 serde_json::to_string(rule).expect("serializable rule")
             )
         }));
     }
-    let why = c.reasons.join("; ");
-    if effective != c.action {
-        return Ok((
-            effective,
-            format!("warning (warn mode, not blocked): {why}"),
-        ));
-    }
-    Ok((effective, why))
-}
-
-fn writeln_record(log: &mut std::fs::File, entry: &serde_json::Value) -> std::io::Result<()> {
-    let mut line = entry.to_string();
-    line.push('\n');
-    log.lock()?;
-    log.write_all(line.as_bytes())
+    Ok((effective, why.join("; ")))
 }
 
 fn report(source: &str, f: impl FnOnce(&mut Checker)) -> Result<ExitCode, String> {

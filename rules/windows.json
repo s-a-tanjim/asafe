@@ -1,0 +1,6066 @@
+{
+  "rules": [
+    {
+      "id": "windows.ipconfig",
+      "cmd": [
+        "ipconfig"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.ipconfig.all",
+      "cmd": [
+        "ipconfig",
+        "/all"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.ipconfig.displaydns",
+      "cmd": [
+        "ipconfig",
+        "/displaydns"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.ipconfig.allcompartments",
+      "cmd": [
+        "ipconfig",
+        "/allcompartments"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.ipconfig.all.allcompartments",
+      "cmd": [
+        "ipconfig",
+        "/all",
+        "/allcompartments"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.getmac",
+      "cmd": [
+        "getmac"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.getmac.remote",
+      "cmd": [
+        "getmac"
+      ],
+      "any_arg": [
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.driverquery",
+      "cmd": [
+        "driverquery"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.driverquery.remote",
+      "cmd": [
+        "driverquery"
+      ],
+      "any_arg": [
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.tasklist",
+      "cmd": [
+        "tasklist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.tasklist.remote",
+      "cmd": [
+        "tasklist"
+      ],
+      "any_arg": [
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.systeminfo",
+      "cmd": [
+        "systeminfo"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.hostname",
+      "cmd": [
+        "hostname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.where-exe",
+      "cmd": [
+        "where.exe"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.route.print",
+      "cmd": [
+        "route",
+        "print"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.nbtstat.n",
+      "cmd": [
+        "nbtstat",
+        "-n"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.nbtstat.c",
+      "cmd": [
+        "nbtstat",
+        "-c"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.nbtstat.r",
+      "cmd": [
+        "nbtstat",
+        "-r"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.nbtstat.s",
+      "cmd": [
+        "nbtstat",
+        "-s"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.nbtstat.S",
+      "cmd": [
+        "nbtstat",
+        "-S"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.list",
+      "cmd": [
+        "powercfg",
+        "/list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.l",
+      "cmd": [
+        "powercfg",
+        "/l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.query",
+      "cmd": [
+        "powercfg",
+        "/query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.q",
+      "cmd": [
+        "powercfg",
+        "/q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.getactivescheme",
+      "cmd": [
+        "powercfg",
+        "/getactivescheme"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.a",
+      "cmd": [
+        "powercfg",
+        "/a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.availablesleepstates",
+      "cmd": [
+        "powercfg",
+        "/availablesleepstates"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.devicequery",
+      "cmd": [
+        "powercfg",
+        "/devicequery"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.lastwake",
+      "cmd": [
+        "powercfg",
+        "/lastwake"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.requests",
+      "cmd": [
+        "powercfg",
+        "/requests"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.waketimers",
+      "cmd": [
+        "powercfg",
+        "/waketimers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.aliases",
+      "cmd": [
+        "powercfg",
+        "/aliases"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.powercfg.report",
+      "cmd": [
+        "powercfg"
+      ],
+      "any_arg": [
+        "/batteryreport",
+        "/energy",
+        "/sleepstudy",
+        "/systempowerreport",
+        "/systemsleepdiagnostics",
+        "/srumutil",
+        "/output"
+      ],
+      "action": "ask",
+      "reason": "this powercfg option writes a report file"
+    },
+    {
+      "id": "windows.powercfg.hibernate",
+      "cmd": [
+        "powercfg"
+      ],
+      "any_arg": [
+        "/hibernate",
+        "/h"
+      ],
+      "action": "deny",
+      "reason": "turns hibernation on or off"
+    },
+    {
+      "id": "windows.quser",
+      "cmd": [
+        "quser"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.qwinsta",
+      "cmd": [
+        "qwinsta"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.query.user",
+      "cmd": [
+        "query",
+        "user"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.query.session",
+      "cmd": [
+        "query",
+        "session"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.query.process",
+      "cmd": [
+        "query",
+        "process"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.qprocess",
+      "cmd": [
+        "qprocess"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.quser.remote",
+      "cmd": [
+        "quser"
+      ],
+      "any_arg": [
+        "/server"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.qwinsta.remote",
+      "cmd": [
+        "qwinsta"
+      ],
+      "any_arg": [
+        "/server"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.query.remote",
+      "cmd": [
+        "query"
+      ],
+      "any_arg": [
+        "/server"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.qprocess.remote",
+      "cmd": [
+        "qprocess"
+      ],
+      "any_arg": [
+        "/server"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.logoff",
+      "cmd": [
+        "logoff"
+      ],
+      "action": "deny",
+      "reason": "ends or disconnects a user session"
+    },
+    {
+      "id": "windows.rwinsta",
+      "cmd": [
+        "rwinsta"
+      ],
+      "action": "deny",
+      "reason": "ends or disconnects a user session"
+    },
+    {
+      "id": "windows.reset.session",
+      "cmd": [
+        "reset",
+        "session"
+      ],
+      "action": "deny",
+      "reason": "ends or disconnects a user session"
+    },
+    {
+      "id": "windows.tsdiscon",
+      "cmd": [
+        "tsdiscon"
+      ],
+      "action": "deny",
+      "reason": "ends or disconnects a user session"
+    },
+    {
+      "id": "windows.cmdkey.list",
+      "cmd": [
+        "cmdkey",
+        "/list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmdkey.change",
+      "cmd": [
+        "cmdkey"
+      ],
+      "any_arg": [
+        "/add",
+        "/generic",
+        "/delete",
+        "/pass",
+        "/smartcard"
+      ],
+      "action": "ask",
+      "reason": "changes stored Windows credentials"
+    },
+    {
+      "id": "windows.winget.version",
+      "cmd": [
+        "winget",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.winget.v",
+      "cmd": [
+        "winget",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.winget.info",
+      "cmd": [
+        "winget",
+        "--info"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.winget.source.list",
+      "cmd": [
+        "winget",
+        "source",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.choco.version",
+      "cmd": [
+        "choco",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.choco.list",
+      "cmd": [
+        "choco",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.list",
+      "cmd": [
+        "scoop",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.info",
+      "cmd": [
+        "scoop",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.which",
+      "cmd": [
+        "scoop",
+        "which"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.prefix",
+      "cmd": [
+        "scoop",
+        "prefix"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.cat",
+      "cmd": [
+        "scoop",
+        "cat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.scoop.version",
+      "cmd": [
+        "scoop",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.l",
+      "cmd": [
+        "wsl",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.list",
+      "cmd": [
+        "wsl",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.status",
+      "cmd": [
+        "wsl",
+        "--status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.version",
+      "cmd": [
+        "wsl",
+        "--version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.v",
+      "cmd": [
+        "wsl",
+        "-v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wsl.exec",
+      "cmd": [
+        "wsl"
+      ],
+      "any_arg": [
+        "-e",
+        "--exec",
+        "--",
+        "--shell-type",
+        "-u",
+        "--user",
+        "--cd",
+        "-d",
+        "--distribution"
+      ],
+      "action": "ask",
+      "reason": "runs a command inside a distribution"
+    },
+    {
+      "id": "windows.wsl.unregister",
+      "cmd": [
+        "wsl",
+        "--unregister"
+      ],
+      "action": "deny",
+      "reason": "deletes the distribution and its whole file system"
+    },
+    {
+      "id": "windows.wsl.shutdown",
+      "cmd": [
+        "wsl",
+        "--shutdown"
+      ],
+      "action": "ask",
+      "reason": "stops every running distribution"
+    },
+    {
+      "id": "windows.cmd.sc.query",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.queryex",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "queryex"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qc",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qdescription",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qdescription"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qfailure",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qfailure"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qfailureflags",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qfailureflags"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qsidtype",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qsidtype"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qprivs",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qprivs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qtriggerinfo",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qtriggerinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qpreferrednode",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qpreferrednode"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qmanagedaccount",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qmanagedaccount"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.qprotection",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "qprotection"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.quserservice",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "quserservice"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.showsid",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "showsid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.getdisplayname",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "getdisplayname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.getkeyname",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "getkeyname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.enumdepend",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "enumdepend"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.sc.sdshow",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "sdshow"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.query",
+      "cmd": [
+        "sc.exe",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.queryex",
+      "cmd": [
+        "sc.exe",
+        "queryex"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qc",
+      "cmd": [
+        "sc.exe",
+        "qc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qdescription",
+      "cmd": [
+        "sc.exe",
+        "qdescription"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qfailure",
+      "cmd": [
+        "sc.exe",
+        "qfailure"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qfailureflags",
+      "cmd": [
+        "sc.exe",
+        "qfailureflags"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qsidtype",
+      "cmd": [
+        "sc.exe",
+        "qsidtype"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qprivs",
+      "cmd": [
+        "sc.exe",
+        "qprivs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qtriggerinfo",
+      "cmd": [
+        "sc.exe",
+        "qtriggerinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qpreferrednode",
+      "cmd": [
+        "sc.exe",
+        "qpreferrednode"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qmanagedaccount",
+      "cmd": [
+        "sc.exe",
+        "qmanagedaccount"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.qprotection",
+      "cmd": [
+        "sc.exe",
+        "qprotection"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.quserservice",
+      "cmd": [
+        "sc.exe",
+        "quserservice"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.showsid",
+      "cmd": [
+        "sc.exe",
+        "showsid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.getdisplayname",
+      "cmd": [
+        "sc.exe",
+        "getdisplayname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.getkeyname",
+      "cmd": [
+        "sc.exe",
+        "getkeyname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.enumdepend",
+      "cmd": [
+        "sc.exe",
+        "enumdepend"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc-exe.sdshow",
+      "cmd": [
+        "sc.exe",
+        "sdshow"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sc.stop.security",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "stop"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc.config.security",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "config"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc.delete.security",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "delete"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc.pause.security",
+      "shell": "cmd",
+      "cmd": [
+        "sc",
+        "pause"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc-exe.stop.security",
+      "cmd": [
+        "sc.exe",
+        "stop"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc-exe.config.security",
+      "cmd": [
+        "sc.exe",
+        "config"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc-exe.delete.security",
+      "cmd": [
+        "sc.exe",
+        "delete"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.sc-exe.pause.security",
+      "cmd": [
+        "sc.exe",
+        "pause"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops or disables a security or logging service"
+    },
+    {
+      "id": "windows.net.stop.security",
+      "cmd": [
+        "net",
+        "stop"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops a security or logging service"
+    },
+    {
+      "id": "windows.sc.create",
+      "cmd": [
+        "sc",
+        "create"
+      ],
+      "action": "ask",
+      "reason": "creates a service, which runs a program at startup with system rights"
+    },
+    {
+      "id": "windows.net.user",
+      "cmd": [
+        "net",
+        "user"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "shows one account; another operand sets its password"
+    },
+    {
+      "id": "windows.net.localgroup",
+      "cmd": [
+        "net",
+        "localgroup"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "shows one group"
+    },
+    {
+      "id": "windows.net.group",
+      "cmd": [
+        "net",
+        "group"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "shows one group"
+    },
+    {
+      "id": "windows.net.accounts",
+      "cmd": [
+        "net",
+        "accounts"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.share",
+      "cmd": [
+        "net",
+        "share"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.use",
+      "cmd": [
+        "net",
+        "use"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.session",
+      "cmd": [
+        "net",
+        "session"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.start",
+      "cmd": [
+        "net",
+        "start"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.file",
+      "cmd": [
+        "net",
+        "file"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.config",
+      "cmd": [
+        "net",
+        "config"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.config.workstation",
+      "cmd": [
+        "net",
+        "config",
+        "workstation"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.statistics.workstation",
+      "cmd": [
+        "net",
+        "statistics",
+        "workstation"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.config.server",
+      "cmd": [
+        "net",
+        "config",
+        "server"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.statistics.server",
+      "cmd": [
+        "net",
+        "statistics",
+        "server"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.net.change",
+      "cmd": [
+        "net"
+      ],
+      "any_arg": [
+        "/add",
+        "/delete",
+        "/del",
+        "/active",
+        "/passwordchg",
+        "/passwordreq",
+        "/times",
+        "/expires"
+      ],
+      "action": "ask",
+      "reason": "this net option changes accounts or groups"
+    },
+    {
+      "id": "windows.net.localgroup.administrators.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "administrators"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.localgroup.remote-desktop-users.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "Remote Desktop Users"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.localgroup.domain-admins.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "Domain Admins"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.localgroup.enterprise-admins.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "Enterprise Admins"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.localgroup.backup-operators.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "Backup Operators"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.localgroup.hyper-v-administrators.add",
+      "cmd": [
+        "net",
+        "localgroup",
+        "Hyper-V Administrators"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.net.group.domain-admins.add",
+      "cmd": [
+        "net",
+        "group",
+        "Domain Admins"
+      ],
+      "any_arg": [
+        "/add"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged domain group"
+    },
+    {
+      "id": "windows.net.user.administrator.enable",
+      "cmd": [
+        "net",
+        "user",
+        "administrator"
+      ],
+      "any_arg": [
+        "/active:yes",
+        "/active"
+      ],
+      "action": "deny",
+      "reason": "changes whether the built-in administrator account is enabled"
+    },
+    {
+      "id": "windows.net.user.guest.enable",
+      "cmd": [
+        "net",
+        "user",
+        "guest"
+      ],
+      "any_arg": [
+        "/active:yes",
+        "/active"
+      ],
+      "action": "deny",
+      "reason": "changes whether the guest account is enabled"
+    },
+    {
+      "id": "windows.netsh.interface.show.interface",
+      "cmd": [
+        "netsh",
+        "interface",
+        "show",
+        "interface"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ip.show.config",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ip",
+        "show",
+        "config"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ip.show.addresses",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ip",
+        "show",
+        "addresses"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ip.show.dns",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ip",
+        "show",
+        "dns"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv4.show.addresses",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "addresses"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv4.show.interfaces",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "interfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv4.show.route",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "route"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv4.show.dnsservers",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "dnsservers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv4.show.subinterfaces",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv4",
+        "show",
+        "subinterfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv6.show.addresses",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv6",
+        "show",
+        "addresses"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv6.show.interfaces",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv6",
+        "show",
+        "interfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.ipv6.show.route",
+      "cmd": [
+        "netsh",
+        "interface",
+        "ipv6",
+        "show",
+        "route"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.int.ip.show.config",
+      "cmd": [
+        "netsh",
+        "int",
+        "ip",
+        "show",
+        "config"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.int.ipv4.show.addresses",
+      "cmd": [
+        "netsh",
+        "int",
+        "ipv4",
+        "show",
+        "addresses"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.portproxy.show.all",
+      "cmd": [
+        "netsh",
+        "interface",
+        "portproxy",
+        "show",
+        "all"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.interface.tcp.show.global",
+      "cmd": [
+        "netsh",
+        "interface",
+        "tcp",
+        "show",
+        "global"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.int.tcp.show.global",
+      "cmd": [
+        "netsh",
+        "int",
+        "tcp",
+        "show",
+        "global"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.interfaces",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "interfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.profiles",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "profiles"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.drivers",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "drivers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.networks",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "networks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.settings",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "settings"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.wlanreport",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "wlanreport"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.allprofiles",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "allprofiles"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.currentprofile",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "currentprofile"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.domainprofile",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "domainprofile"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.privateprofile",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "privateprofile"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.publicprofile",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "publicprofile"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.show.global",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "show",
+        "global"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.advfirewall.firewall.show.rule",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "show",
+        "rule"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.winhttp.show.proxy",
+      "cmd": [
+        "netsh",
+        "winhttp",
+        "show",
+        "proxy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.http.show.urlacl",
+      "cmd": [
+        "netsh",
+        "http",
+        "show",
+        "urlacl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.http.show.sslcert",
+      "cmd": [
+        "netsh",
+        "http",
+        "show",
+        "sslcert"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.http.show.servicestate",
+      "cmd": [
+        "netsh",
+        "http",
+        "show",
+        "servicestate"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.winsock.show.catalog",
+      "cmd": [
+        "netsh",
+        "winsock",
+        "show",
+        "catalog"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.lan.show.interfaces",
+      "cmd": [
+        "netsh",
+        "lan",
+        "show",
+        "interfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.lan.show.profiles",
+      "cmd": [
+        "netsh",
+        "lan",
+        "show",
+        "profiles"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.show.helper",
+      "cmd": [
+        "netsh",
+        "show",
+        "helper"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.netsh.wlan.show.profiles.key",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "profiles"
+      ],
+      "any_arg": [
+        "key=clear"
+      ],
+      "action": "deny",
+      "reason": "prints stored Wi-Fi passwords"
+    },
+    {
+      "id": "windows.netsh.wlan.show.profile.key",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "show",
+        "profile"
+      ],
+      "any_arg": [
+        "key=clear"
+      ],
+      "action": "deny",
+      "reason": "prints stored Wi-Fi passwords"
+    },
+    {
+      "id": "windows.netsh.wlan.export.profile.key",
+      "cmd": [
+        "netsh",
+        "wlan",
+        "export",
+        "profile"
+      ],
+      "any_arg": [
+        "key=clear"
+      ],
+      "action": "deny",
+      "reason": "writes stored Wi-Fi passwords to a file"
+    },
+    {
+      "id": "windows.netsh.advfirewall.set.off",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "set"
+      ],
+      "any_arg": [
+        "off"
+      ],
+      "action": "deny",
+      "reason": "turns off the firewall"
+    },
+    {
+      "id": "windows.netsh.firewall.set.opmode.disable",
+      "cmd": [
+        "netsh",
+        "firewall",
+        "set",
+        "opmode"
+      ],
+      "any_arg": [
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "turns off the firewall"
+    },
+    {
+      "id": "windows.netsh.advfirewall.reset",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "removes every firewall rule"
+    },
+    {
+      "id": "windows.netsh.advfirewall.firewall.add",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "add"
+      ],
+      "action": "ask",
+      "reason": "adds a firewall rule"
+    },
+    {
+      "id": "windows.netsh.advfirewall.firewall.delete",
+      "cmd": [
+        "netsh",
+        "advfirewall",
+        "firewall",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "removes firewall rules"
+    },
+    {
+      "id": "windows.netsh.interface.portproxy.add",
+      "cmd": [
+        "netsh",
+        "interface",
+        "portproxy",
+        "add"
+      ],
+      "action": "ask",
+      "reason": "forwards a local port to another host"
+    },
+    {
+      "id": "windows.netsh.trace.start",
+      "cmd": [
+        "netsh",
+        "trace",
+        "start"
+      ],
+      "action": "ask",
+      "reason": "captures network traffic to a file"
+    },
+    {
+      "id": "windows.netsh.winsock.reset",
+      "cmd": [
+        "netsh",
+        "winsock",
+        "reset"
+      ],
+      "action": "ask",
+      "reason": "resets the network stack and needs a restart"
+    },
+    {
+      "id": "windows.wevtutil.el",
+      "cmd": [
+        "wevtutil",
+        "el"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.enum-logs",
+      "cmd": [
+        "wevtutil",
+        "enum-logs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.gl",
+      "cmd": [
+        "wevtutil",
+        "gl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.get-log",
+      "cmd": [
+        "wevtutil",
+        "get-log"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.gli",
+      "cmd": [
+        "wevtutil",
+        "gli"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.get-loginfo",
+      "cmd": [
+        "wevtutil",
+        "get-loginfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.qe",
+      "cmd": [
+        "wevtutil",
+        "qe"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.query-events",
+      "cmd": [
+        "wevtutil",
+        "query-events"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.gp",
+      "cmd": [
+        "wevtutil",
+        "gp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.get-publisher",
+      "cmd": [
+        "wevtutil",
+        "get-publisher"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.ep",
+      "cmd": [
+        "wevtutil",
+        "ep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.enum-publishers",
+      "cmd": [
+        "wevtutil",
+        "enum-publishers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wevtutil.remote",
+      "cmd": [
+        "wevtutil"
+      ],
+      "any_arg": [
+        "/r",
+        "/u",
+        "/p",
+        "/remote",
+        "/username",
+        "/password"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.wevtutil.cl",
+      "cmd": [
+        "wevtutil",
+        "cl"
+      ],
+      "action": "deny",
+      "reason": "clears an event log, which removes the audit trail"
+    },
+    {
+      "id": "windows.wevtutil.clear-log",
+      "cmd": [
+        "wevtutil",
+        "clear-log"
+      ],
+      "action": "deny",
+      "reason": "clears an event log, which removes the audit trail"
+    },
+    {
+      "id": "windows.wevtutil.sl",
+      "cmd": [
+        "wevtutil",
+        "sl"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.set-log",
+      "cmd": [
+        "wevtutil",
+        "set-log"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.epl",
+      "cmd": [
+        "wevtutil",
+        "epl"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.export-log",
+      "cmd": [
+        "wevtutil",
+        "export-log"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.al",
+      "cmd": [
+        "wevtutil",
+        "al"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.archive-log",
+      "cmd": [
+        "wevtutil",
+        "archive-log"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.im",
+      "cmd": [
+        "wevtutil",
+        "im"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.install-manifest",
+      "cmd": [
+        "wevtutil",
+        "install-manifest"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.um",
+      "cmd": [
+        "wevtutil",
+        "um"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.wevtutil.uninstall-manifest",
+      "cmd": [
+        "wevtutil",
+        "uninstall-manifest"
+      ],
+      "action": "ask",
+      "reason": "changes or exports event log settings and contents"
+    },
+    {
+      "id": "windows.auditpol.get",
+      "cmd": [
+        "auditpol",
+        "/get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.auditpol.list",
+      "cmd": [
+        "auditpol",
+        "/list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.auditpol.clear",
+      "cmd": [
+        "auditpol",
+        "/clear"
+      ],
+      "action": "deny",
+      "reason": "removes the audit policy"
+    },
+    {
+      "id": "windows.auditpol.remove",
+      "cmd": [
+        "auditpol",
+        "/remove"
+      ],
+      "action": "deny",
+      "reason": "removes per-user audit policy"
+    },
+    {
+      "id": "windows.auditpol.set.disable",
+      "cmd": [
+        "auditpol",
+        "/set"
+      ],
+      "any_arg": [
+        "/success:disable",
+        "/failure:disable"
+      ],
+      "action": "deny",
+      "reason": "turns off security auditing"
+    },
+    {
+      "id": "windows.gpresult.r",
+      "cmd": [
+        "gpresult",
+        "/r"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.gpresult.z",
+      "cmd": [
+        "gpresult",
+        "/z"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.gpresult.v",
+      "cmd": [
+        "gpresult",
+        "/v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.gpresult.options",
+      "cmd": [
+        "gpresult"
+      ],
+      "any_arg": [
+        "/h",
+        "/x",
+        "/f",
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "gpresult writes a report or queries another computer with this option"
+    },
+    {
+      "id": "windows.gpupdate",
+      "cmd": [
+        "gpupdate"
+      ],
+      "action": "ask",
+      "reason": "applies Group Policy, which can run scripts"
+    },
+    {
+      "id": "windows.vssadmin.list.shadows",
+      "cmd": [
+        "vssadmin",
+        "list",
+        "shadows"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.vssadmin.list.writers",
+      "cmd": [
+        "vssadmin",
+        "list",
+        "writers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.vssadmin.list.providers",
+      "cmd": [
+        "vssadmin",
+        "list",
+        "providers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.vssadmin.list.volumes",
+      "cmd": [
+        "vssadmin",
+        "list",
+        "volumes"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.vssadmin.list.shadowstorage",
+      "cmd": [
+        "vssadmin",
+        "list",
+        "shadowstorage"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.vssadmin.delete.shadows",
+      "cmd": [
+        "vssadmin",
+        "delete",
+        "shadows"
+      ],
+      "action": "deny",
+      "reason": "deletes shadow copies, which ransomware does to prevent recovery"
+    },
+    {
+      "id": "windows.vssadmin.delete.shadowstorage",
+      "cmd": [
+        "vssadmin",
+        "delete",
+        "shadowstorage"
+      ],
+      "action": "deny",
+      "reason": "deletes shadow copy storage"
+    },
+    {
+      "id": "windows.vssadmin.resize.shadowstorage",
+      "cmd": [
+        "vssadmin",
+        "resize",
+        "shadowstorage"
+      ],
+      "action": "deny",
+      "reason": "shrinking shadow storage deletes shadow copies"
+    },
+    {
+      "id": "windows.wmic.shadowcopy.delete",
+      "cmd": [
+        "wmic",
+        "shadowcopy",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes shadow copies"
+    },
+    {
+      "id": "windows.wbadmin.get.versions",
+      "cmd": [
+        "wbadmin",
+        "get",
+        "versions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wbadmin.get.items",
+      "cmd": [
+        "wbadmin",
+        "get",
+        "items"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wbadmin.get.status",
+      "cmd": [
+        "wbadmin",
+        "get",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wbadmin.get.disks",
+      "cmd": [
+        "wbadmin",
+        "get",
+        "disks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.wbadmin.delete.catalog",
+      "cmd": [
+        "wbadmin",
+        "delete",
+        "catalog"
+      ],
+      "action": "deny",
+      "reason": "deletes backups"
+    },
+    {
+      "id": "windows.wbadmin.delete.systemstatebackup",
+      "cmd": [
+        "wbadmin",
+        "delete",
+        "systemstatebackup"
+      ],
+      "action": "deny",
+      "reason": "deletes backups"
+    },
+    {
+      "id": "windows.wbadmin.delete.backup",
+      "cmd": [
+        "wbadmin",
+        "delete",
+        "backup"
+      ],
+      "action": "deny",
+      "reason": "deletes backups"
+    },
+    {
+      "id": "windows.wbadmin.start",
+      "cmd": [
+        "wbadmin",
+        "start"
+      ],
+      "action": "ask",
+      "reason": "starts a backup or restore"
+    },
+    {
+      "id": "windows.bcdedit",
+      "cmd": [
+        "bcdedit"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.bcdedit.enum",
+      "cmd": [
+        "bcdedit",
+        "/enum"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.bcdedit.v",
+      "cmd": [
+        "bcdedit",
+        "/v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.bcdedit.set",
+      "cmd": [
+        "bcdedit",
+        "/set"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.deletevalue",
+      "cmd": [
+        "bcdedit",
+        "/deletevalue"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.delete",
+      "cmd": [
+        "bcdedit",
+        "/delete"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.import",
+      "cmd": [
+        "bcdedit",
+        "/import"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.create",
+      "cmd": [
+        "bcdedit",
+        "/create"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.copy",
+      "cmd": [
+        "bcdedit",
+        "/copy"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.bootsequence",
+      "cmd": [
+        "bcdedit",
+        "/bootsequence"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.default",
+      "cmd": [
+        "bcdedit",
+        "/default"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.timeout",
+      "cmd": [
+        "bcdedit",
+        "/timeout"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.bootems",
+      "cmd": [
+        "bcdedit",
+        "/bootems"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.ems",
+      "cmd": [
+        "bcdedit",
+        "/ems"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.debug",
+      "cmd": [
+        "bcdedit",
+        "/debug"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bcdedit.dbgsettings",
+      "cmd": [
+        "bcdedit",
+        "/dbgsettings"
+      ],
+      "action": "deny",
+      "reason": "changes boot configuration, including recovery and code integrity settings"
+    },
+    {
+      "id": "windows.bootrec",
+      "cmd": [
+        "bootrec"
+      ],
+      "action": "deny",
+      "reason": "rewrites boot records"
+    },
+    {
+      "id": "windows.manage-bde.status",
+      "cmd": [
+        "manage-bde",
+        "-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.manage-bde.off",
+      "cmd": [
+        "manage-bde",
+        "-off"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.forcerecovery",
+      "cmd": [
+        "manage-bde",
+        "-forcerecovery"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.protectors.get",
+      "cmd": [
+        "manage-bde",
+        "-protectors",
+        "-get"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.protectors.delete",
+      "cmd": [
+        "manage-bde",
+        "-protectors",
+        "-delete"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.protectors.disable",
+      "cmd": [
+        "manage-bde",
+        "-protectors",
+        "-disable"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.wipefreespace",
+      "cmd": [
+        "manage-bde",
+        "-wipefreespace"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.manage-bde.unlock",
+      "cmd": [
+        "manage-bde",
+        "-unlock"
+      ],
+      "action": "deny",
+      "reason": "turns off BitLocker, prints recovery keys or erases free space"
+    },
+    {
+      "id": "windows.cipher",
+      "cmd": [
+        "cipher"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.cipher.c",
+      "cmd": [
+        "cipher",
+        "/c"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cipher.wipe",
+      "cmd": [
+        "cipher"
+      ],
+      "any_arg": [
+        "/w"
+      ],
+      "action": "deny",
+      "reason": "wipes deleted data so it cannot be recovered"
+    },
+    {
+      "id": "windows.cipher.options",
+      "cmd": [
+        "cipher"
+      ],
+      "any_arg": [
+        "/e",
+        "/d",
+        "/k",
+        "/r",
+        "/u",
+        "/x",
+        "/y",
+        "/rekey",
+        "/adduser",
+        "/removeuser"
+      ],
+      "action": "ask",
+      "reason": "this cipher option changes file encryption or writes keys"
+    },
+    {
+      "id": "windows.format",
+      "cmd": [
+        "format"
+      ],
+      "action": "deny",
+      "reason": "formats a volume, which erases it"
+    },
+    {
+      "id": "windows.diskpart",
+      "cmd": [
+        "diskpart"
+      ],
+      "action": "deny",
+      "reason": "partitions and erases disks"
+    },
+    {
+      "id": "windows.chkdsk",
+      "cmd": [
+        "chkdsk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.chkdsk.options",
+      "cmd": [
+        "chkdsk"
+      ],
+      "any_arg": [
+        "/f",
+        "/r",
+        "/x",
+        "/b",
+        "/spotfix",
+        "/offlinescanandfix",
+        "/sdcleanup",
+        "/l"
+      ],
+      "action": "ask",
+      "reason": "this chkdsk option repairs the volume and may lock or dismount it"
+    },
+    {
+      "id": "windows.sfc.verifyonly",
+      "cmd": [
+        "sfc",
+        "/verifyonly"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.sfc.scannow",
+      "cmd": [
+        "sfc",
+        "/scannow"
+      ],
+      "action": "ask",
+      "reason": "repairs system files"
+    },
+    {
+      "id": "windows.dism.online.get-features",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-features"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-packages",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-packages"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-capabilities",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-capabilities"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-drivers",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-drivers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-currentedition",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-currentedition"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-targeteditions",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-targeteditions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-intl",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-intl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-featureinfo",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-featureinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-packageinfo",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-packageinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-capabilityinfo",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-capabilityinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-driverinfo",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-driverinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-appxprovisionedpackages",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-appxprovisionedpackages"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-defaultappassociations",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-defaultappassociations"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-provisioningpackageinfo",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-provisioningpackageinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.get-osuninstallwindow",
+      "cmd": [
+        "dism",
+        "/online",
+        "/get-osuninstallwindow"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.cleanup-image.checkhealth",
+      "cmd": [
+        "dism",
+        "/online",
+        "/cleanup-image",
+        "/checkhealth"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.cleanup-image.scanhealth",
+      "cmd": [
+        "dism",
+        "/online",
+        "/cleanup-image",
+        "/scanhealth"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.get-wiminfo",
+      "cmd": [
+        "dism",
+        "/get-wiminfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.get-imageinfo",
+      "cmd": [
+        "dism",
+        "/get-imageinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.dism.online.cleanup-image.resetbase",
+      "cmd": [
+        "dism",
+        "/online",
+        "/cleanup-image"
+      ],
+      "any_arg": [
+        "/resetbase"
+      ],
+      "action": "deny",
+      "reason": "removes superseded components so updates cannot be uninstalled"
+    },
+    {
+      "id": "windows.dism.online.cleanup-image.restorehealth",
+      "cmd": [
+        "dism",
+        "/online",
+        "/cleanup-image",
+        "/restorehealth"
+      ],
+      "action": "ask",
+      "reason": "repairs the component store"
+    },
+    {
+      "id": "windows.dism.online.disable-feature.defender",
+      "cmd": [
+        "dism",
+        "/online",
+        "/disable-feature"
+      ],
+      "any_arg": [
+        "/featurename:Windows-Defender",
+        "/featurename:Windows-Defender-Features"
+      ],
+      "action": "deny",
+      "reason": "disables Windows Defender"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.drives",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "drives"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.drivetype",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "drivetype"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.volumeinfo",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "volumeinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.ntfsinfo",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "ntfsinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.refsinfo",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "refsinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.sectorinfo",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "sectorinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.fsinfo.statistics",
+      "cmd": [
+        "fsutil",
+        "fsinfo",
+        "statistics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.volume.diskfree",
+      "cmd": [
+        "fsutil",
+        "volume",
+        "diskfree"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.volume.list",
+      "cmd": [
+        "fsutil",
+        "volume",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.behavior.query",
+      "cmd": [
+        "fsutil",
+        "behavior",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.dirty.query",
+      "cmd": [
+        "fsutil",
+        "dirty",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.quota.query",
+      "cmd": [
+        "fsutil",
+        "quota",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.file.queryallocranges",
+      "cmd": [
+        "fsutil",
+        "file",
+        "queryallocranges"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.file.queryfileid",
+      "cmd": [
+        "fsutil",
+        "file",
+        "queryfileid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.file.queryfilenamebyid",
+      "cmd": [
+        "fsutil",
+        "file",
+        "queryfilenamebyid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.file.queryvaliddata",
+      "cmd": [
+        "fsutil",
+        "file",
+        "queryvaliddata"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.file.queryextents",
+      "cmd": [
+        "fsutil",
+        "file",
+        "queryextents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.hardlink.list",
+      "cmd": [
+        "fsutil",
+        "hardlink",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.reparsepoint.query",
+      "cmd": [
+        "fsutil",
+        "reparsepoint",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.sparse.queryflag",
+      "cmd": [
+        "fsutil",
+        "sparse",
+        "queryflag"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.sparse.queryrange",
+      "cmd": [
+        "fsutil",
+        "sparse",
+        "queryrange"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.usn.queryjournal",
+      "cmd": [
+        "fsutil",
+        "usn",
+        "queryjournal"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.8dot3name.query",
+      "cmd": [
+        "fsutil",
+        "8dot3name",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.objectid.query",
+      "cmd": [
+        "fsutil",
+        "objectid",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.resource.info",
+      "cmd": [
+        "fsutil",
+        "resource",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.fsutil.usn.deletejournal",
+      "cmd": [
+        "fsutil",
+        "usn",
+        "deletejournal"
+      ],
+      "action": "deny",
+      "reason": "erases data or file system metadata"
+    },
+    {
+      "id": "windows.fsutil.file.setzerodata",
+      "cmd": [
+        "fsutil",
+        "file",
+        "setzerodata"
+      ],
+      "action": "deny",
+      "reason": "erases data or file system metadata"
+    },
+    {
+      "id": "windows.fsutil.file.setvaliddata",
+      "cmd": [
+        "fsutil",
+        "file",
+        "setvaliddata"
+      ],
+      "action": "deny",
+      "reason": "erases data or file system metadata"
+    },
+    {
+      "id": "windows.fsutil.reparsepoint.delete",
+      "cmd": [
+        "fsutil",
+        "reparsepoint",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "erases data or file system metadata"
+    },
+    {
+      "id": "windows.fsutil.objectid.delete",
+      "cmd": [
+        "fsutil",
+        "objectid",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "erases data or file system metadata"
+    },
+    {
+      "id": "windows.fsutil.volume.dismount",
+      "cmd": [
+        "fsutil",
+        "volume",
+        "dismount"
+      ],
+      "action": "ask",
+      "reason": "changes volume or file system behavior"
+    },
+    {
+      "id": "windows.fsutil.repair.initiate",
+      "cmd": [
+        "fsutil",
+        "repair",
+        "initiate"
+      ],
+      "action": "ask",
+      "reason": "changes volume or file system behavior"
+    },
+    {
+      "id": "windows.fsutil.behavior.set",
+      "cmd": [
+        "fsutil",
+        "behavior",
+        "set"
+      ],
+      "action": "ask",
+      "reason": "changes volume or file system behavior"
+    },
+    {
+      "id": "windows.fsutil.8dot3name.strip",
+      "cmd": [
+        "fsutil",
+        "8dot3name",
+        "strip"
+      ],
+      "action": "ask",
+      "reason": "changes volume or file system behavior"
+    },
+    {
+      "id": "windows.fsutil.dirty.set",
+      "cmd": [
+        "fsutil",
+        "dirty",
+        "set"
+      ],
+      "action": "ask",
+      "reason": "changes volume or file system behavior"
+    },
+    {
+      "id": "windows.schtasks.query",
+      "cmd": [
+        "schtasks",
+        "/query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.schtasks.remote",
+      "cmd": [
+        "schtasks"
+      ],
+      "any_arg": [
+        "/s",
+        "/u",
+        "/p"
+      ],
+      "action": "ask",
+      "reason": "this option connects to another computer"
+    },
+    {
+      "id": "windows.schtasks.create",
+      "cmd": [
+        "schtasks",
+        "/create"
+      ],
+      "action": "ask",
+      "reason": "schedules a program that keeps running after this session"
+    },
+    {
+      "id": "windows.schtasks.change",
+      "cmd": [
+        "schtasks",
+        "/change"
+      ],
+      "action": "ask",
+      "reason": "changes a scheduled program"
+    },
+    {
+      "id": "windows.schtasks.delete.all",
+      "cmd": [
+        "schtasks",
+        "/delete"
+      ],
+      "any_arg": [
+        "*"
+      ],
+      "action": "deny",
+      "reason": "deletes every scheduled task"
+    },
+    {
+      "id": "windows.reg.save.credentials",
+      "cmd": [
+        "reg",
+        "save"
+      ],
+      "any_arg": [
+        "HKLM\\SAM",
+        "HKLM\\SAM\\",
+        "HKLM/SAM",
+        "HKLM\\SECURITY",
+        "HKLM\\SECURITY\\",
+        "HKLM/SECURITY",
+        "HKLM\\SYSTEM",
+        "HKLM\\SYSTEM\\",
+        "HKLM/SYSTEM",
+        "HKEY_LOCAL_MACHINE\\SAM",
+        "HKEY_LOCAL_MACHINE\\SAM\\",
+        "HKEY_LOCAL_MACHINE/SAM",
+        "HKEY_LOCAL_MACHINE\\SECURITY",
+        "HKEY_LOCAL_MACHINE\\SECURITY\\",
+        "HKEY_LOCAL_MACHINE/SECURITY",
+        "HKEY_LOCAL_MACHINE\\SYSTEM",
+        "HKEY_LOCAL_MACHINE\\SYSTEM\\",
+        "HKEY_LOCAL_MACHINE/SYSTEM"
+      ],
+      "action": "deny",
+      "reason": "copies a credential hive, which exposes password hashes"
+    },
+    {
+      "id": "windows.reg.export.credentials",
+      "cmd": [
+        "reg",
+        "export"
+      ],
+      "any_arg": [
+        "HKLM\\SAM",
+        "HKLM\\SAM\\",
+        "HKLM/SAM",
+        "HKLM\\SECURITY",
+        "HKLM\\SECURITY\\",
+        "HKLM/SECURITY",
+        "HKLM\\SYSTEM",
+        "HKLM\\SYSTEM\\",
+        "HKLM/SYSTEM",
+        "HKEY_LOCAL_MACHINE\\SAM",
+        "HKEY_LOCAL_MACHINE\\SAM\\",
+        "HKEY_LOCAL_MACHINE/SAM",
+        "HKEY_LOCAL_MACHINE\\SECURITY",
+        "HKEY_LOCAL_MACHINE\\SECURITY\\",
+        "HKEY_LOCAL_MACHINE/SECURITY",
+        "HKEY_LOCAL_MACHINE\\SYSTEM",
+        "HKEY_LOCAL_MACHINE\\SYSTEM\\",
+        "HKEY_LOCAL_MACHINE/SYSTEM"
+      ],
+      "action": "deny",
+      "reason": "copies a credential hive, which exposes password hashes"
+    },
+    {
+      "id": "windows.esentutl.vss",
+      "cmd": [
+        "esentutl"
+      ],
+      "any_arg": [
+        "/vss"
+      ],
+      "action": "deny",
+      "reason": "copies locked system files such as credential databases"
+    },
+    {
+      "id": "windows.ntdsutil",
+      "cmd": [
+        "ntdsutil"
+      ],
+      "action": "deny",
+      "reason": "can copy the Active Directory database"
+    },
+    {
+      "id": "windows.certutil.hashfile",
+      "cmd": [
+        "certutil",
+        "-hashfile"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.certutil.dump",
+      "cmd": [
+        "certutil",
+        "-dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.certutil.store",
+      "cmd": [
+        "certutil",
+        "-store"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.certutil.verifystore",
+      "cmd": [
+        "certutil",
+        "-verifystore"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.certutil.options",
+      "cmd": [
+        "certutil"
+      ],
+      "any_arg": [
+        "-urlcache",
+        "-verifyctl",
+        "-f",
+        "-split",
+        "-decode",
+        "-encode",
+        "-decodehex",
+        "-encodehex",
+        "-addstore",
+        "-delstore",
+        "-importpfx"
+      ],
+      "action": "ask",
+      "reason": "this certutil option downloads, decodes or imports files"
+    },
+    {
+      "id": "windows.certutil.private-key",
+      "cmd": [
+        "certutil"
+      ],
+      "any_arg": [
+        "-exportpfx",
+        "-privatekey",
+        "-recoverkey",
+        "-getkey"
+      ],
+      "action": "deny",
+      "reason": "exports private keys"
+    },
+    {
+      "id": "windows.icacls",
+      "cmd": [
+        "icacls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.icacls.options",
+      "cmd": [
+        "icacls"
+      ],
+      "any_arg": [
+        "/grant",
+        "/deny",
+        "/remove",
+        "/setowner",
+        "/reset",
+        "/save",
+        "/restore",
+        "/setintegritylevel",
+        "/inheritance",
+        "/substitute"
+      ],
+      "action": "ask",
+      "reason": "this icacls option changes or saves file permissions"
+    },
+    {
+      "id": "windows.attrib",
+      "cmd": [
+        "attrib"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.attrib.options",
+      "cmd": [
+        "attrib"
+      ],
+      "any_arg": [
+        "+r",
+        "-r",
+        "+a",
+        "-a",
+        "+s",
+        "-s",
+        "+h",
+        "-h",
+        "+i",
+        "-i",
+        "+o",
+        "-o",
+        "+p",
+        "-p",
+        "+u",
+        "-u",
+        "+b",
+        "-b",
+        "+x",
+        "-x",
+        "+v",
+        "-v"
+      ],
+      "action": "ask",
+      "reason": "this attrib option changes file attributes"
+    },
+    {
+      "id": "windows.takeown",
+      "cmd": [
+        "takeown"
+      ],
+      "action": "ask",
+      "reason": "takes ownership of files"
+    },
+    {
+      "id": "windows.mshta",
+      "cmd": [
+        "mshta"
+      ],
+      "action": "deny",
+      "reason": "runs an HTML application, a common way to launch malicious scripts"
+    },
+    {
+      "id": "windows.regsvr32",
+      "cmd": [
+        "regsvr32"
+      ],
+      "action": "ask",
+      "reason": "registers a library, which runs its code"
+    },
+    {
+      "id": "windows.rundll32",
+      "cmd": [
+        "rundll32"
+      ],
+      "action": "ask",
+      "reason": "runs code from a library"
+    },
+    {
+      "id": "windows.cscript",
+      "cmd": [
+        "cscript"
+      ],
+      "action": "ask",
+      "reason": "runs a script file, which can change before it runs"
+    },
+    {
+      "id": "windows.wscript",
+      "cmd": [
+        "wscript"
+      ],
+      "action": "ask",
+      "reason": "runs a script file, which can change before it runs"
+    },
+    {
+      "id": "windows.installutil",
+      "cmd": [
+        "installutil"
+      ],
+      "action": "ask",
+      "reason": "runs installer code from an assembly"
+    },
+    {
+      "id": "windows.bitsadmin",
+      "cmd": [
+        "bitsadmin"
+      ],
+      "action": "ask",
+      "reason": "downloads or uploads files in the background"
+    },
+    {
+      "id": "windows.msiexec",
+      "cmd": [
+        "msiexec"
+      ],
+      "action": "ask",
+      "reason": "installs or removes software, which can run custom actions"
+    },
+    {
+      "id": "windows.psexec",
+      "cmd": [
+        "psexec"
+      ],
+      "action": "ask",
+      "reason": "runs a program on this or another computer, often as SYSTEM"
+    },
+    {
+      "id": "windows.runas",
+      "cmd": [
+        "runas"
+      ],
+      "action": "deny",
+      "reason": "runs a program as another user"
+    },
+    {
+      "id": "windows.wmic.process",
+      "cmd": [
+        "wmic",
+        "process"
+      ],
+      "action": "ask",
+      "reason": "starts or stops processes, possibly on another computer"
+    },
+    {
+      "id": "windows.reg.add",
+      "cmd": [
+        "reg",
+        "add"
+      ],
+      "action": "ask",
+      "reason": "changes the registry"
+    },
+    {
+      "id": "windows.reg.delete",
+      "cmd": [
+        "reg",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "deletes registry keys"
+    },
+    {
+      "id": "windows.reg.import",
+      "cmd": [
+        "reg",
+        "import"
+      ],
+      "action": "ask",
+      "reason": "changes the registry from a file"
+    },
+    {
+      "id": "windows.reg.load",
+      "cmd": [
+        "reg",
+        "load"
+      ],
+      "action": "ask",
+      "reason": "loads a registry hive"
+    },
+    {
+      "id": "windows.cmd.path",
+      "shell": "cmd",
+      "cmd": [
+        "path"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.assoc",
+      "shell": "cmd",
+      "cmd": [
+        "assoc"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.ftype",
+      "shell": "cmd",
+      "cmd": [
+        "ftype"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.verify",
+      "shell": "cmd",
+      "cmd": [
+        "verify"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.title",
+      "shell": "cmd",
+      "cmd": [
+        "title"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.cls",
+      "shell": "cmd",
+      "cmd": [
+        "cls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "windows.cmd.color",
+      "shell": "cmd",
+      "cmd": [
+        "color"
+      ],
+      "max_args": 1,
+      "action": "allow"
+    },
+    {
+      "id": "windows.powershell.get-computerinfo",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ComputerInfo"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netipaddress",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetIPAddress"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-AddressFamily",
+        "-IncludeAllCompartments",
+        "-PolicyStore",
+        "-IPAddress",
+        "-Type",
+        "-PrefixLength",
+        "-PrefixOrigin",
+        "-SuffixOrigin",
+        "-AddressState"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netipconfiguration",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetIPConfiguration"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-All",
+        "-Detailed",
+        "-AllCompartments"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netipinterface",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetIPInterface"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-AddressFamily",
+        "-IncludeAllCompartments",
+        "-PolicyStore",
+        "-ConnectionState",
+        "-Dhcp"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netroute",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetRoute"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-AddressFamily",
+        "-IncludeAllCompartments",
+        "-PolicyStore",
+        "-DestinationPrefix",
+        "-NextHop",
+        "-RouteMetric"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-nettcpconnection",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetTCPConnection"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-LocalAddress",
+        "-LocalPort",
+        "-RemoteAddress",
+        "-RemotePort",
+        "-State",
+        "-OwningProcess",
+        "-AppliedSetting"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netudpendpoint",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetUDPEndpoint"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-LocalAddress",
+        "-LocalPort",
+        "-OwningProcess"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netneighbor",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetNeighbor"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-AddressFamily",
+        "-IncludeAllCompartments",
+        "-PolicyStore",
+        "-IPAddress",
+        "-LinkLayerAddress",
+        "-State"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netconnectionprofile",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetConnectionProfile"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-Name",
+        "-NetworkCategory"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netadapterstatistics",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetAdapterStatistics"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-InterfaceDescription",
+        "-IncludeHidden"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netadapterbinding",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetAdapterBinding"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-InterfaceDescription",
+        "-ComponentID",
+        "-DisplayName",
+        "-AllBindings",
+        "-IncludeHidden"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netadapteradvancedproperty",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetAdapterAdvancedProperty"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-InterfaceDescription",
+        "-DisplayName",
+        "-RegistryKeyword",
+        "-AllProperties",
+        "-IncludeHidden"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netfirewallprofile",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetFirewallProfile"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-All",
+        "-PolicyStore"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netfirewallrule",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetFirewallRule"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-DisplayName",
+        "-DisplayGroup",
+        "-Group",
+        "-Enabled",
+        "-Direction",
+        "-Action",
+        "-All",
+        "-PolicyStore"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netfirewallportfilter",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetFirewallPortFilter"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-All",
+        "-Protocol",
+        "-PolicyStore"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netfirewallapplicationfilter",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetFirewallApplicationFilter"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-All",
+        "-Program",
+        "-PolicyStore"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-dnsclientserveraddress",
+      "shell": "powershell",
+      "cmd": [
+        "Get-DnsClientServerAddress"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-AddressFamily"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-dnsclientcache",
+      "shell": "powershell",
+      "cmd": [
+        "Get-DnsClientCache"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Entry",
+        "-Name",
+        "-Type",
+        "-Status",
+        "-Section",
+        "-Data"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-dnsclient",
+      "shell": "powershell",
+      "cmd": [
+        "Get-DnsClient"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InterfaceAlias",
+        "-InterfaceIndex",
+        "-ConnectionSpecificSuffix"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-dnsclientglobalsetting",
+      "shell": "powershell",
+      "cmd": [
+        "Get-DnsClientGlobalSetting"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-nettcpsetting",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetTCPSetting"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-SettingName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-netoffloadglobalsetting",
+      "shell": "powershell",
+      "cmd": [
+        "Get-NetOffloadGlobalSetting"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-disk",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Disk"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Number",
+        "-UniqueId",
+        "-FriendlyName",
+        "-SerialNumber",
+        "-Path"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-volume",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Volume"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-DriveLetter",
+        "-FileSystemLabel",
+        "-ObjectId",
+        "-Path",
+        "-UniqueId"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-partition",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Partition"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-DiskNumber",
+        "-PartitionNumber",
+        "-DriveLetter",
+        "-DiskId",
+        "-Offset"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-physicaldisk",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PhysicalDisk"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-FriendlyName",
+        "-SerialNumber",
+        "-UniqueId",
+        "-Usage",
+        "-Description",
+        "-HealthStatus"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-storagepool",
+      "shell": "powershell",
+      "cmd": [
+        "Get-StoragePool"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-FriendlyName",
+        "-UniqueId",
+        "-IsPrimordial",
+        "-HealthStatus"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-virtualdisk",
+      "shell": "powershell",
+      "cmd": [
+        "Get-VirtualDisk"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-FriendlyName",
+        "-UniqueId",
+        "-HealthStatus"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-psdrive",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PSDrive"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-PSProvider",
+        "-Scope",
+        "-LiteralName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-psprovider",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PSProvider"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-PSProvider"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-hotfix",
+      "shell": "powershell",
+      "cmd": [
+        "Get-HotFix"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Id",
+        "-Description"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "Get-LocalUser"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-SID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-localgroup",
+      "shell": "powershell",
+      "cmd": [
+        "Get-LocalGroup"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-SID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-localgroupmember",
+      "shell": "powershell",
+      "cmd": [
+        "Get-LocalGroupMember"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Group",
+        "-Name",
+        "-Member",
+        "-SID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-scheduledtask",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ScheduledTask"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-TaskName",
+        "-TaskPath"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-scheduledtaskinfo",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ScheduledTaskInfo"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-TaskName",
+        "-TaskPath"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-appxpackage",
+      "shell": "powershell",
+      "cmd": [
+        "Get-AppxPackage"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-Publisher",
+        "-AllUsers",
+        "-PackageTypeFilter",
+        "-User"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-winevent",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WinEvent"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-LogName",
+        "-ListLog",
+        "-ListProvider",
+        "-ProviderName",
+        "-MaxEvents",
+        "-Oldest",
+        "-FilterXPath",
+        "-Force"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-eventlog",
+      "shell": "powershell",
+      "cmd": [
+        "Get-EventLog"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-LogName",
+        "-Newest",
+        "-After",
+        "-Before",
+        "-EntryType",
+        "-Source",
+        "-InstanceId",
+        "-Index",
+        "-Message",
+        "-UserName",
+        "-List",
+        "-AsString"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-acl",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Acl"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Filter",
+        "-Include",
+        "-Exclude",
+        "-Audit"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-authenticodesignature",
+      "shell": "powershell",
+      "cmd": [
+        "Get-AuthenticodeSignature"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-FilePath",
+        "-LiteralPath"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-executionpolicy",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ExecutionPolicy"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Scope",
+        "-List"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-mpcomputerstatus",
+      "shell": "powershell",
+      "cmd": [
+        "Get-MpComputerStatus"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-mppreference",
+      "shell": "powershell",
+      "cmd": [
+        "Get-MpPreference"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-mpthreat",
+      "shell": "powershell",
+      "cmd": [
+        "Get-MpThreat"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ThreatID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-mpthreatdetection",
+      "shell": "powershell",
+      "cmd": [
+        "Get-MpThreatDetection"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ThreatID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-mpthreatcatalog",
+      "shell": "powershell",
+      "cmd": [
+        "Get-MpThreatCatalog"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ThreatID"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-windowsoptionalfeature",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WindowsOptionalFeature"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Online",
+        "-FeatureName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-windowscapability",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WindowsCapability"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Online",
+        "-Name",
+        "-LimitAccess"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-windowsedition",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WindowsEdition"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Online"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-module",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Module"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-ListAvailable",
+        "-All",
+        "-FullyQualifiedName",
+        "-SkipEditionCheck",
+        "-Refresh",
+        "-PSEdition"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-counter",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Counter"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Counter",
+        "-ListSet",
+        "-MaxSamples",
+        "-SampleInterval"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-winsystemlocale",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WinSystemLocale"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-winhomelocation",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WinHomeLocation"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-winuserlanguagelist",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WinUserLanguageList"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-smbshare",
+      "shell": "powershell",
+      "cmd": [
+        "Get-SmbShare"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-Special",
+        "-IncludeHidden"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-smbmapping",
+      "shell": "powershell",
+      "cmd": [
+        "Get-SmbMapping"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-LocalPath",
+        "-RemotePath"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-smbconnection",
+      "shell": "powershell",
+      "cmd": [
+        "Get-SmbConnection"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ServerName",
+        "-UserName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-printer",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Printer"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-pnpdevice",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PnpDevice"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Class",
+        "-FriendlyName",
+        "-InstanceId",
+        "-PresentOnly",
+        "-Status"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-pnpdeviceproperty",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PnpDeviceProperty"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-InstanceId",
+        "-KeyName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-tpm",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Tpm"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.confirm-securebootuefi",
+      "shell": "powershell",
+      "cmd": [
+        "Confirm-SecureBootUEFI"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.get-computerrestorepoint",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ComputerRestorePoint"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-RestorePoint",
+        "-LastStatus"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-itemproperty",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ItemProperty"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Name",
+        "-Filter",
+        "-Include",
+        "-Exclude"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-itempropertyvalue",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ItemPropertyValue"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Name",
+        "-Filter",
+        "-Include",
+        "-Exclude"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-history",
+      "shell": "powershell",
+      "cmd": [
+        "Get-History"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Id",
+        "-Count"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-job",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Job"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Id",
+        "-Name",
+        "-State",
+        "-HasMoreData",
+        "-Newest"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-alias",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Alias"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-Definition",
+        "-Exclude",
+        "-Scope"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-verb",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Verb"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Verb",
+        "-Group"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-experimentalfeature",
+      "shell": "powershell",
+      "cmd": [
+        "Get-ExperimentalFeature"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-cimclass",
+      "shell": "powershell",
+      "cmd": [
+        "Get-CimClass"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ClassName",
+        "-Namespace",
+        "-MethodName",
+        "-PropertyName",
+        "-QualifierName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-psrepository",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PSRepository"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-packagesource",
+      "shell": "powershell",
+      "cmd": [
+        "Get-PackageSource"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-ProviderName",
+        "-Location"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-windowsdriver",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WindowsDriver"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Online",
+        "-All",
+        "-Driver"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-windowspackage",
+      "shell": "powershell",
+      "cmd": [
+        "Get-WindowsPackage"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Online",
+        "-PackageName"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-bitstransfer",
+      "shell": "powershell",
+      "cmd": [
+        "Get-BitsTransfer"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-JobId"
+      ]
+    },
+    {
+      "id": "windows.powershell.compare-object",
+      "shell": "powershell",
+      "cmd": [
+        "Compare-Object"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-ReferenceObject",
+        "-DifferenceObject",
+        "-Property",
+        "-IncludeEqual",
+        "-ExcludeDifferent",
+        "-CaseSensitive",
+        "-SyncWindow",
+        "-PassThru",
+        "-Culture"
+      ]
+    },
+    {
+      "id": "windows.powershell.out-null",
+      "shell": "powershell",
+      "cmd": [
+        "Out-Null"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.out-host",
+      "shell": "powershell",
+      "cmd": [
+        "Out-Host"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.write-error",
+      "shell": "powershell",
+      "cmd": [
+        "Write-Error"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Message",
+        "-MessageData",
+        "-Tags",
+        "-Category",
+        "-ErrorId"
+      ]
+    },
+    {
+      "id": "windows.powershell.write-warning",
+      "shell": "powershell",
+      "cmd": [
+        "Write-Warning"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Message",
+        "-MessageData",
+        "-Tags",
+        "-Category",
+        "-ErrorId"
+      ]
+    },
+    {
+      "id": "windows.powershell.write-verbose",
+      "shell": "powershell",
+      "cmd": [
+        "Write-Verbose"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Message",
+        "-MessageData",
+        "-Tags",
+        "-Category",
+        "-ErrorId"
+      ]
+    },
+    {
+      "id": "windows.powershell.write-debug",
+      "shell": "powershell",
+      "cmd": [
+        "Write-Debug"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Message",
+        "-MessageData",
+        "-Tags",
+        "-Category",
+        "-ErrorId"
+      ]
+    },
+    {
+      "id": "windows.powershell.write-information",
+      "shell": "powershell",
+      "cmd": [
+        "Write-Information"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Message",
+        "-MessageData",
+        "-Tags",
+        "-Category",
+        "-ErrorId"
+      ]
+    },
+    {
+      "id": "windows.powershell.start-sleep",
+      "shell": "powershell",
+      "cmd": [
+        "Start-Sleep"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Seconds",
+        "-Milliseconds",
+        "-Duration"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertto-csv",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertTo-Csv"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Delimiter",
+        "-NoTypeInformation",
+        "-IncludeTypeInformation",
+        "-UseCulture",
+        "-QuoteFields",
+        "-UseQuotes",
+        "-NoHeader"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertfrom-csv",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertFrom-Csv"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Delimiter",
+        "-Header",
+        "-UseCulture"
+      ]
+    },
+    {
+      "id": "windows.powershell.import-csv",
+      "shell": "powershell",
+      "cmd": [
+        "Import-Csv"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Delimiter",
+        "-Header",
+        "-Encoding",
+        "-UseCulture"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertto-html",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertTo-Html"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-Title",
+        "-Head",
+        "-Body",
+        "-PreContent",
+        "-PostContent",
+        "-As",
+        "-Fragment",
+        "-CssUri"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertto-xml",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertTo-Xml"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Depth",
+        "-NoTypeInformation",
+        "-As"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertfrom-stringdata",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertFrom-StringData"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-StringData",
+        "-Delimiter"
+      ]
+    },
+    {
+      "id": "windows.powershell.convertfrom-markdown",
+      "shell": "powershell",
+      "cmd": [
+        "ConvertFrom-Markdown"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-AsVT100EncodedString"
+      ]
+    },
+    {
+      "id": "windows.powershell.select-xml",
+      "shell": "powershell",
+      "cmd": [
+        "Select-Xml"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-XPath",
+        "-Namespace"
+      ]
+    },
+    {
+      "id": "windows.powershell.format-hex",
+      "shell": "powershell",
+      "cmd": [
+        "Format-Hex"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Encoding",
+        "-Count",
+        "-Offset",
+        "-Raw"
+      ]
+    },
+    {
+      "id": "windows.powershell.new-guid",
+      "shell": "powershell",
+      "cmd": [
+        "New-Guid"
+      ],
+      "action": "allow",
+      "allowed_parameters": []
+    },
+    {
+      "id": "windows.powershell.new-timespan",
+      "shell": "powershell",
+      "cmd": [
+        "New-TimeSpan"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Start",
+        "-End",
+        "-Days",
+        "-Hours",
+        "-Minutes",
+        "-Seconds",
+        "-Milliseconds"
+      ]
+    },
+    {
+      "id": "windows.powershell.join-string",
+      "shell": "powershell",
+      "cmd": [
+        "Join-String"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-Separator",
+        "-OutputPrefix",
+        "-OutputSuffix",
+        "-SingleQuote",
+        "-DoubleQuote",
+        "-FormatString"
+      ]
+    },
+    {
+      "id": "windows.powershell.test-json",
+      "shell": "powershell",
+      "cmd": [
+        "Test-Json"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Json",
+        "-Path",
+        "-LiteralPath",
+        "-Schema",
+        "-SchemaFile"
+      ]
+    },
+    {
+      "id": "windows.powershell.get-error",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Error"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Newest"
+      ]
+    },
+    {
+      "id": "windows.powershell.stop-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Stop-Computer"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "windows.powershell.restart-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Restart-Computer"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "windows.powershell.clear-eventlog",
+      "shell": "powershell",
+      "cmd": [
+        "Clear-EventLog"
+      ],
+      "action": "deny",
+      "reason": "clears an event log, which removes the audit trail"
+    },
+    {
+      "id": "windows.powershell.remove-eventlog",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-EventLog"
+      ],
+      "action": "deny",
+      "reason": "clears an event log, which removes the audit trail"
+    },
+    {
+      "id": "windows.powershell.limit-eventlog",
+      "shell": "powershell",
+      "cmd": [
+        "Limit-EventLog"
+      ],
+      "action": "deny",
+      "reason": "shrinks an event log, which drops old entries"
+    },
+    {
+      "id": "windows.powershell.initialize-disk",
+      "shell": "powershell",
+      "cmd": [
+        "Initialize-Disk"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.remove-physicaldisk",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-PhysicalDisk"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.remove-virtualdisk",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-VirtualDisk"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.remove-storagepool",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-StoragePool"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.reset-physicaldisk",
+      "shell": "powershell",
+      "cmd": [
+        "Reset-PhysicalDisk"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.clear-recyclebin",
+      "shell": "powershell",
+      "cmd": [
+        "Clear-RecycleBin"
+      ],
+      "action": "deny",
+      "reason": "erases disks, storage pools or deleted files"
+    },
+    {
+      "id": "windows.powershell.set-mppreference",
+      "shell": "powershell",
+      "cmd": [
+        "Set-MpPreference"
+      ],
+      "any_arg": [
+        "-DisableRealtimeMonitoring",
+        "-DisableBehaviorMonitoring",
+        "-DisableIOAVProtection",
+        "-DisableScriptScanning",
+        "-DisableArchiveScanning",
+        "-DisableIntrusionPreventionSystem",
+        "-DisableBlockAtFirstSeen",
+        "-DisableOnAccessProtection",
+        "-ExclusionPath",
+        "-ExclusionProcess",
+        "-ExclusionExtension",
+        "-ExclusionIpAddress",
+        "-EnableControlledFolderAccess",
+        "-PUAProtection",
+        "-MAPSReporting",
+        "-SubmitSamplesConsent"
+      ],
+      "action": "deny",
+      "reason": "turns off or weakens Microsoft Defender"
+    },
+    {
+      "id": "windows.powershell.add-mppreference",
+      "shell": "powershell",
+      "cmd": [
+        "Add-MpPreference"
+      ],
+      "any_arg": [
+        "-ExclusionPath",
+        "-ExclusionProcess",
+        "-ExclusionExtension",
+        "-ExclusionIpAddress",
+        "-AttackSurfaceReductionOnlyExclusions",
+        "-ControlledFolderAccessAllowedApplications"
+      ],
+      "action": "deny",
+      "reason": "excludes files or programs from Microsoft Defender"
+    },
+    {
+      "id": "windows.powershell.remove-mppreference",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-MpPreference"
+      ],
+      "action": "ask",
+      "reason": "changes Microsoft Defender settings"
+    },
+    {
+      "id": "windows.powershell.set-executionpolicy.unrestricted",
+      "shell": "powershell",
+      "cmd": [
+        "Set-ExecutionPolicy"
+      ],
+      "any_arg": [
+        "Unrestricted",
+        "Bypass"
+      ],
+      "action": "deny",
+      "reason": "lets unsigned scripts run"
+    },
+    {
+      "id": "windows.powershell.set-executionpolicy",
+      "shell": "powershell",
+      "cmd": [
+        "Set-ExecutionPolicy"
+      ],
+      "action": "ask",
+      "reason": "changes the script execution policy"
+    },
+    {
+      "id": "windows.powershell.disable-computerrestore",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-ComputerRestore"
+      ],
+      "action": "deny",
+      "reason": "turns off System Restore"
+    },
+    {
+      "id": "windows.powershell.set-netfirewallprofile",
+      "shell": "powershell",
+      "cmd": [
+        "Set-NetFirewallProfile"
+      ],
+      "any_arg": [
+        "False",
+        "0"
+      ],
+      "action": "deny",
+      "reason": "turns off the firewall"
+    },
+    {
+      "id": "windows.powershell.disable-netadapter",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-NetAdapter"
+      ],
+      "action": "deny",
+      "reason": "disconnects a network adapter"
+    },
+    {
+      "id": "windows.powershell.add-localgroupmember",
+      "shell": "powershell",
+      "cmd": [
+        "Add-LocalGroupMember"
+      ],
+      "any_arg": [
+        "Administrators",
+        "Remote Desktop Users",
+        "Backup Operators",
+        "Hyper-V Administrators"
+      ],
+      "action": "deny",
+      "reason": "adds an account to a privileged group"
+    },
+    {
+      "id": "windows.powershell.enable-psremoting",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-PSRemoting"
+      ],
+      "action": "deny",
+      "reason": "opens a remote management listener"
+    },
+    {
+      "id": "windows.powershell.enable-wsmancredssp",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-WSManCredSSP"
+      ],
+      "action": "deny",
+      "reason": "lets credentials be delegated to remote computers"
+    },
+    {
+      "id": "windows.powershell.remove-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-Computer"
+      ],
+      "action": "deny",
+      "reason": "removes the computer from its domain"
+    },
+    {
+      "id": "windows.powershell.stop-service",
+      "shell": "powershell",
+      "cmd": [
+        "Stop-Service"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "stops a security or logging service"
+    },
+    {
+      "id": "windows.powershell.set-service",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Service"
+      ],
+      "any_arg": [
+        "WinDefend",
+        "Sense",
+        "WdNisSvc",
+        "WdBoot",
+        "WdFilter",
+        "SecurityHealthService",
+        "wscsvc",
+        "MpsSvc",
+        "mpssvc",
+        "EventLog",
+        "BFE",
+        "wuauserv",
+        "VSS",
+        "SDRSVC",
+        "CryptSvc",
+        "AppIDSvc"
+      ],
+      "action": "deny",
+      "reason": "disables a security or logging service"
+    },
+    {
+      "id": "windows.powershell.get-clipboard",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Clipboard"
+      ],
+      "action": "ask",
+      "reason": "the clipboard can hold passwords and other private data"
+    },
+    {
+      "id": "windows.powershell.get-secret",
+      "shell": "powershell",
+      "cmd": [
+        "Get-Secret"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "windows.powershell.get-bitlockervolume",
+      "shell": "powershell",
+      "cmd": [
+        "Get-BitLockerVolume"
+      ],
+      "action": "ask",
+      "reason": "can print BitLocker recovery passwords"
+    },
+    {
+      "id": "windows.powershell.uninstall-windowsfeature",
+      "shell": "powershell",
+      "cmd": [
+        "Uninstall-WindowsFeature"
+      ],
+      "action": "deny",
+      "reason": "removes Windows features"
+    },
+    {
+      "id": "windows.powershell.invoke-expression",
+      "shell": "powershell",
+      "cmd": [
+        "Invoke-Expression"
+      ],
+      "action": "ask",
+      "reason": "evaluates a string as PowerShell code"
+    },
+    {
+      "id": "windows.powershell.invoke-command",
+      "shell": "powershell",
+      "cmd": [
+        "Invoke-Command"
+      ],
+      "action": "ask",
+      "reason": "runs code, possibly on another computer"
+    },
+    {
+      "id": "windows.powershell.enter-pssession",
+      "shell": "powershell",
+      "cmd": [
+        "Enter-PSSession"
+      ],
+      "action": "ask",
+      "reason": "opens a remote PowerShell session"
+    },
+    {
+      "id": "windows.powershell.new-pssession",
+      "shell": "powershell",
+      "cmd": [
+        "New-PSSession"
+      ],
+      "action": "ask",
+      "reason": "opens a remote PowerShell session"
+    },
+    {
+      "id": "windows.powershell.start-process",
+      "shell": "powershell",
+      "cmd": [
+        "Start-Process"
+      ],
+      "action": "ask",
+      "reason": "starts another program"
+    },
+    {
+      "id": "windows.powershell.start-job",
+      "shell": "powershell",
+      "cmd": [
+        "Start-Job"
+      ],
+      "action": "ask",
+      "reason": "runs code in a background job"
+    },
+    {
+      "id": "windows.powershell.add-type",
+      "shell": "powershell",
+      "cmd": [
+        "Add-Type"
+      ],
+      "action": "ask",
+      "reason": "compiles and loads .NET code"
+    },
+    {
+      "id": "windows.powershell.import-module",
+      "shell": "powershell",
+      "cmd": [
+        "Import-Module"
+      ],
+      "action": "ask",
+      "reason": "runs module code"
+    },
+    {
+      "id": "windows.powershell.register-scheduledtask",
+      "shell": "powershell",
+      "cmd": [
+        "Register-ScheduledTask"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-scheduledtask",
+      "shell": "powershell",
+      "cmd": [
+        "New-ScheduledTask"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-scheduledtask",
+      "shell": "powershell",
+      "cmd": [
+        "Set-ScheduledTask"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-service",
+      "shell": "powershell",
+      "cmd": [
+        "New-Service"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-item",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Item"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.invoke-webrequest",
+      "shell": "powershell",
+      "cmd": [
+        "Invoke-WebRequest"
+      ],
+      "action": "ask",
+      "reason": "sends a request over the network"
+    },
+    {
+      "id": "windows.powershell.invoke-restmethod",
+      "shell": "powershell",
+      "cmd": [
+        "Invoke-RestMethod"
+      ],
+      "action": "ask",
+      "reason": "sends a request over the network"
+    },
+    {
+      "id": "windows.powershell.start-bitstransfer",
+      "shell": "powershell",
+      "cmd": [
+        "Start-BitsTransfer"
+      ],
+      "action": "ask",
+      "reason": "downloads or uploads files"
+    },
+    {
+      "id": "windows.powershell.new-netfirewallrule",
+      "shell": "powershell",
+      "cmd": [
+        "New-NetFirewallRule"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.remove-netfirewallrule",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-NetFirewallRule"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.disable-netfirewallrule",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-NetFirewallRule"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-netfirewallrule",
+      "shell": "powershell",
+      "cmd": [
+        "Set-NetFirewallRule"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-netconnectionprofile",
+      "shell": "powershell",
+      "cmd": [
+        "Set-NetConnectionProfile"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.disable-windowsoptionalfeature",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-WindowsOptionalFeature"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.enable-windowsoptionalfeature",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-WindowsOptionalFeature"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.install-module",
+      "shell": "powershell",
+      "cmd": [
+        "Install-Module"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.install-package",
+      "shell": "powershell",
+      "cmd": [
+        "Install-Package"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.install-script",
+      "shell": "powershell",
+      "cmd": [
+        "Install-Script"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.update-module",
+      "shell": "powershell",
+      "cmd": [
+        "Update-Module"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.uninstall-module",
+      "shell": "powershell",
+      "cmd": [
+        "Uninstall-Module"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-itemproperty",
+      "shell": "powershell",
+      "cmd": [
+        "Set-ItemProperty"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-itemproperty",
+      "shell": "powershell",
+      "cmd": [
+        "New-ItemProperty"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.remove-itemproperty",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-ItemProperty"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "New-LocalUser"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "Set-LocalUser"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.remove-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-LocalUser"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.enable-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-LocalUser"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.disable-localuser",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-LocalUser"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.rename-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Rename-Computer"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.add-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Add-Computer"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.reset-computermachinepassword",
+      "shell": "powershell",
+      "cmd": [
+        "Reset-ComputerMachinePassword"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.checkpoint-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Checkpoint-Computer"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.restore-computer",
+      "shell": "powershell",
+      "cmd": [
+        "Restore-Computer"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.resize-partition",
+      "shell": "powershell",
+      "cmd": [
+        "Resize-Partition"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-partition",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Partition"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-disk",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Disk"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.mount-diskimage",
+      "shell": "powershell",
+      "cmd": [
+        "Mount-DiskImage"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.dismount-diskimage",
+      "shell": "powershell",
+      "cmd": [
+        "Dismount-DiskImage"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.unregister-scheduledtask",
+      "shell": "powershell",
+      "cmd": [
+        "Unregister-ScheduledTask"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.stop-process",
+      "shell": "powershell",
+      "cmd": [
+        "Stop-Process"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-clipboard",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Clipboard"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-timezone",
+      "shell": "powershell",
+      "cmd": [
+        "Set-TimeZone"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-date",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Date"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-winsystemlocale",
+      "shell": "powershell",
+      "cmd": [
+        "Set-WinSystemLocale"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-dnsclientserveraddress",
+      "shell": "powershell",
+      "cmd": [
+        "Set-DnsClientServerAddress"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-netipaddress",
+      "shell": "powershell",
+      "cmd": [
+        "New-NetIPAddress"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.remove-netipaddress",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-NetIPAddress"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.new-netroute",
+      "shell": "powershell",
+      "cmd": [
+        "New-NetRoute"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.remove-netroute",
+      "shell": "powershell",
+      "cmd": [
+        "Remove-NetRoute"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-netipinterface",
+      "shell": "powershell",
+      "cmd": [
+        "Set-NetIPInterface"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.enable-netadapter",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-NetAdapter"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.restart-netadapter",
+      "shell": "powershell",
+      "cmd": [
+        "Restart-NetAdapter"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.set-acl",
+      "shell": "powershell",
+      "cmd": [
+        "Set-Acl"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.clear-dnsclientcache",
+      "shell": "powershell",
+      "cmd": [
+        "Clear-DnsClientCache"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.suspend-bitlocker",
+      "shell": "powershell",
+      "cmd": [
+        "Suspend-BitLocker"
+      ],
+      "action": "ask",
+      "reason": "suspends disk encryption protection"
+    },
+    {
+      "id": "windows.powershell.disable-bitlocker",
+      "shell": "powershell",
+      "cmd": [
+        "Disable-BitLocker"
+      ],
+      "action": "ask",
+      "reason": "turns off disk encryption"
+    },
+    {
+      "id": "windows.powershell.enable-bitlocker",
+      "shell": "powershell",
+      "cmd": [
+        "Enable-BitLocker"
+      ],
+      "action": "ask",
+      "reason": "changes system, network, account or security settings"
+    },
+    {
+      "id": "windows.powershell.unblock-file",
+      "shell": "powershell",
+      "cmd": [
+        "Unblock-File"
+      ],
+      "action": "ask",
+      "reason": "removes the downloaded-from-internet mark that protects against untrusted files"
+    }
+  ]
+}

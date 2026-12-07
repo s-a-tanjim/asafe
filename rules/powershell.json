@@ -10,12 +10,81 @@
       "reason": "Can destroy partition or volume data."
     },
     {
+      "id": "powershell.convertfrom-json",
+      "cmd": [
+        "ConvertFrom-Json"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-AsHashtable",
+        "-Depth",
+        "-NoEnumerate",
+        "-DateKind"
+      ]
+    },
+    {
+      "id": "powershell.convertto-json",
+      "cmd": [
+        "ConvertTo-Json"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Depth",
+        "-Compress",
+        "-AsArray",
+        "-EnumsAsStrings",
+        "-EscapeHandling"
+      ]
+    },
+    {
+      "id": "powershell.format-list",
+      "cmd": [
+        "Format-List"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-GroupBy",
+        "-Force"
+      ]
+    },
+    {
+      "id": "powershell.format-table",
+      "cmd": [
+        "Format-Table"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-AutoSize",
+        "-Wrap",
+        "-HideTableHeaders",
+        "-GroupBy",
+        "-RepeatHeader",
+        "-Force"
+      ]
+    },
+    {
       "id": "powershell.format-volume",
       "cmd": [
         "Format-Volume"
       ],
       "action": "deny",
       "reason": "Can destroy partition or volume data."
+    },
+    {
+      "id": "powershell.format-wide",
+      "cmd": [
+        "Format-Wide"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-AutoSize",
+        "-Column",
+        "-GroupBy",
+        "-Force"
+      ]
     },
     {
       "id": "powershell.get-childitem",
@@ -29,7 +98,16 @@
         "-Name",
         "-File",
         "-Directory",
-        "-Force"
+        "-Force",
+        "-Filter",
+        "-Include",
+        "-Exclude",
+        "-Recurse",
+        "-Depth",
+        "-Hidden",
+        "-ReadOnly",
+        "-System",
+        "-Attributes"
       ]
     },
     {
@@ -43,7 +121,18 @@
         "-LiteralPath",
         "-Raw",
         "-TotalCount",
-        "-Tail"
+        "-Tail",
+        "-Head",
+        "-First",
+        "-Last",
+        "-Encoding",
+        "-ReadCount",
+        "-Delimiter",
+        "-Filter",
+        "-Include",
+        "-Exclude",
+        "-AsByteStream",
+        "-Force"
       ]
     },
     {
@@ -59,8 +148,34 @@
       "cmd": [
         "Get-Date"
       ],
-      "max_args": 0,
-      "action": "allow"
+      "action": "allow",
+      "allowed_parameters": [
+        "-Date",
+        "-Year",
+        "-Month",
+        "-Day",
+        "-Hour",
+        "-Minute",
+        "-Second",
+        "-Millisecond",
+        "-DisplayHint",
+        "-Format",
+        "-UFormat",
+        "-AsUTC",
+        "-UnixTimeSeconds"
+      ]
+    },
+    {
+      "id": "powershell.get-filehash",
+      "cmd": [
+        "Get-FileHash"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Algorithm"
+      ]
     },
     {
       "id": "powershell.get-host",
@@ -71,12 +186,57 @@
       "action": "allow"
     },
     {
+      "id": "powershell.get-item",
+      "cmd": [
+        "Get-Item"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Filter",
+        "-Include",
+        "-Exclude",
+        "-Force"
+      ]
+    },
+    {
       "id": "powershell.get-location",
       "cmd": [
         "Get-Location"
       ],
       "action": "allow",
-      "allowed_parameters": []
+      "allowed_parameters": [
+        "-PSProvider",
+        "-PSDrive",
+        "-Stack",
+        "-StackName"
+      ]
+    },
+    {
+      "id": "powershell.get-member",
+      "cmd": [
+        "Get-Member"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-MemberType",
+        "-Static",
+        "-Force",
+        "-View"
+      ]
+    },
+    {
+      "id": "powershell.get-process",
+      "cmd": [
+        "Get-Process"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-Id"
+      ]
     },
     {
       "id": "powershell.get-random",
@@ -85,6 +245,21 @@
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "powershell.get-service",
+      "cmd": [
+        "Get-Service"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Name",
+        "-DisplayName",
+        "-Include",
+        "-Exclude",
+        "-DependentServices",
+        "-RequiredServices"
+      ]
     },
     {
       "id": "powershell.get-timezone",
@@ -103,12 +278,84 @@
       "action": "allow"
     },
     {
+      "id": "powershell.get-unique",
+      "cmd": [
+        "Get-Unique"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-AsString",
+        "-OnType",
+        "-CaseInsensitive"
+      ]
+    },
+    {
       "id": "powershell.get-uptime",
       "cmd": [
         "Get-Uptime"
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "powershell.group-object",
+      "cmd": [
+        "Group-Object"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-NoElement",
+        "-CaseSensitive",
+        "-Culture",
+        "-AsHashTable",
+        "-AsString"
+      ]
+    },
+    {
+      "id": "powershell.join-path",
+      "cmd": [
+        "Join-Path"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-ChildPath",
+        "-AdditionalChildPath",
+        "-Resolve"
+      ]
+    },
+    {
+      "id": "powershell.measure-object",
+      "cmd": [
+        "Measure-Object"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-Line",
+        "-Word",
+        "-Character",
+        "-Sum",
+        "-Average",
+        "-Maximum",
+        "-Minimum",
+        "-StandardDeviation",
+        "-AllStats",
+        "-IgnoreWhiteSpace"
+      ]
+    },
+    {
+      "id": "powershell.out-string",
+      "cmd": [
+        "Out-String"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Width",
+        "-Stream",
+        "-NoNewline"
+      ]
     },
     {
       "id": "powershell.remove-item.outside-project",
@@ -128,6 +375,19 @@
       "reason": "Can destroy partition or volume data."
     },
     {
+      "id": "powershell.resolve-path",
+      "cmd": [
+        "Resolve-Path"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Relative",
+        "-RelativeBasePath"
+      ]
+    },
+    {
       "id": "powershell.select-object",
       "cmd": [
         "Select-Object"
@@ -137,7 +397,92 @@
         "-First",
         "-Last",
         "-Skip",
-        "-Unique"
+        "-Unique",
+        "-Property",
+        "-ExpandProperty",
+        "-ExcludeProperty",
+        "-SkipLast",
+        "-Index",
+        "-CaseInsensitive"
+      ]
+    },
+    {
+      "id": "powershell.select-string",
+      "cmd": [
+        "Select-String"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Pattern",
+        "-SimpleMatch",
+        "-CaseSensitive",
+        "-NotMatch",
+        "-AllMatches",
+        "-List",
+        "-Quiet",
+        "-Context",
+        "-Encoding",
+        "-Raw",
+        "-NoEmphasis",
+        "-Include",
+        "-Exclude",
+        "-Culture"
+      ]
+    },
+    {
+      "id": "powershell.sort-object",
+      "cmd": [
+        "Sort-Object"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Property",
+        "-Descending",
+        "-Unique",
+        "-Top",
+        "-Bottom",
+        "-Stable",
+        "-CaseSensitive",
+        "-Culture"
+      ]
+    },
+    {
+      "id": "powershell.split-path",
+      "cmd": [
+        "Split-Path"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-Parent",
+        "-Leaf",
+        "-LeafBase",
+        "-Extension",
+        "-Qualifier",
+        "-NoQualifier",
+        "-IsAbsolute",
+        "-Resolve"
+      ]
+    },
+    {
+      "id": "powershell.test-path",
+      "cmd": [
+        "Test-Path"
+      ],
+      "action": "allow",
+      "allowed_parameters": [
+        "-Path",
+        "-LiteralPath",
+        "-PathType",
+        "-IsValid",
+        "-Filter",
+        "-Include",
+        "-Exclude",
+        "-OlderThan",
+        "-NewerThan"
       ]
     },
     {
@@ -146,7 +491,12 @@
         "Write-Host"
       ],
       "action": "allow",
-      "allowed_parameters": []
+      "allowed_parameters": [
+        "-NoNewline",
+        "-Separator",
+        "-ForegroundColor",
+        "-BackgroundColor"
+      ]
     },
     {
       "id": "powershell.write-output",
@@ -154,7 +504,9 @@
         "Write-Output"
       ],
       "action": "allow",
-      "allowed_parameters": []
+      "allowed_parameters": [
+        "-NoEnumerate"
+      ]
     }
   ],
   "review_commands": {

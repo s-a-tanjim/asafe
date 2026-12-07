@@ -20,6 +20,8 @@ SmbShare Storage UpdateServices VpnClient WebAdministration WindowsServerBackup
 """.split())
 ROOT = Path(__file__).resolve().parents[1] / "rules"
 SCOPES = ("shared", "bash", "powershell", "cmd")
+# Platform packs hold authored rules only. Their commands still count as known.
+PLATFORM_PACKS = ("linux", "macos", "windows")
 PLATFORMS = {"common", "linux", "osx", "windows"}
 TITLE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.+:-]*(?: [A-Za-z0-9][A-Za-z0-9_.+:-]*)*")
 CMD = set("assoc break call cd chdir cls color copy date del dir echo endlocal erase exit for ftype goto if md mkdir mklink move path pause popd prompt pushd rd rem ren rename rmdir set setlocal shift start time title type ver verify vol".split())
@@ -125,6 +127,9 @@ def main():
     pages, descriptions = read_pages(args.archive)
     packs = {scope: json.loads((ROOT / f"{scope}.json").read_text()) for scope in SCOPES}
     known = {scope: {tuple(rule["cmd"]) for rule in pack["rules"]} for scope, pack in packs.items()}
+    for name in PLATFORM_PACKS:
+        for rule in json.loads((ROOT / f"{name}.json").read_text())["rules"]:
+            known[rule.get("shell", "shared")].add(tuple(rule["cmd"]))
     catalog = {scope: defaultdict(list) for scope in SCOPES}
     for title, platforms in sorted(pages.items()):
         prefix = tuple(title.split())

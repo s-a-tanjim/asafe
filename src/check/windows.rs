@@ -196,7 +196,7 @@ fn literal(text: &str, shell: Dialect) -> Option<String> {
 fn computed_path(c: &mut Checker, text: &str) {
     let path = text.trim_matches(['"', '\'']).replace('\\', "/");
     if crate::paths::secret(std::path::Path::new(&path)) {
-        c.flag(
+        c.flag_file(
             Action::Deny,
             "computed argument contains a secret path".into(),
         );

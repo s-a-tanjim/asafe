@@ -1,5 +1,6 @@
+use crate::audit::AuditConfig;
 use crate::check::windows::command_name;
-use crate::check::{Action, Mode, Rule};
+use crate::check::{Action, Modes, Rule};
 use crate::shell::Dialect;
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -16,12 +17,47 @@ enum Base {
 #[serde(default, deny_unknown_fields)]
 struct PolicyFile {
     extends: Option<Base>,
-    mode: Mode,
+    mode: Modes,
+    audit: AuditConfig,
     on_deny_message: Option<String>,
     rw: Vec<String>,
     override_projects: Vec<PathBuf>,
     overrides: BTreeMap<String, Action>,
+    secrets: SecretChanges,
     rules: Vec<Rule>,
+}
+
+/// Changes to the secret name list. Each entry is a glob for one file or
+/// directory name, matched without case.
+#[derive(Deserialize, Default)]
+#[serde(default, deny_unknown_fields)]
+struct SecretChanges {
+    add: Vec<String>,
+    remove: Vec<String>,
+}
+
+impl SecretChanges {
+    /// Only the global policy and trusted projects can relax the list, by
+    /// removing a secret name or adding a `!` exception.
+    fn apply(&self, list: &mut Vec<String>, trusted: bool) -> Result<(), String> {
+        let allowed = |name: &String, adding: bool| trusted || name.starts_with('!') != adding;
+        for name in self.remove.iter().filter(|n| allowed(n, false)) {
+            let before = list.len();
+            list.retain(|p| !p.eq_ignore_ascii_case(name));
+            let builtin = crate::paths::BUILTIN_SECRETS
+                .iter()
+                .any(|p| p.eq_ignore_ascii_case(name));
+            if list.len() == before && !builtin {
+                return Err(format!("unknown secret pattern `{name}`"));
+            }
+        }
+        for name in self.add.iter().filter(|n| allowed(n, true)) {
+            if !list.iter().any(|p| p.eq_ignore_ascii_case(name)) {
+                list.push(name.clone());
+            }
+        }
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -29,11 +65,14 @@ struct PolicyFile {
 struct RulePack {
     shell: Option<Dialect>,
     rules: Vec<Rule>,
+    #[serde(default)]
     review_commands: BTreeMap<String, Vec<String>>,
 }
 
 const POWERSHELL: &str = include_str!("../rules/powershell.json");
-const PACKS: [(&str, Option<Dialect>, &str); 4] = [
+// Platform packs group rules by operating system. They have no file scope, so
+// each rule applies to every shell unless the rule names its own `shell`.
+const PACKS: [(&str, Option<Dialect>, &str); 7] = [
     ("shared", None, include_str!("../rules/shared.json")),
     (
         "bash",
@@ -42,11 +81,15 @@ const PACKS: [(&str, Option<Dialect>, &str); 4] = [
     ),
     ("powershell", Some(Dialect::PowerShell), POWERSHELL),
     ("cmd", Some(Dialect::Cmd), include_str!("../rules/cmd.json")),
+    ("linux", None, include_str!("../rules/linux.json")),
+    ("macos", None, include_str!("../rules/macos.json")),
+    ("windows", None, include_str!("../rules/windows.json")),
 ];
 
 #[derive(Default)]
 pub struct Config {
-    pub mode: Mode,
+    pub mode: Modes,
+    pub audit: AuditConfig,
     pub on_deny_message: Option<String>,
     pub rw: Vec<String>,
     rules: Vec<Rule>,
@@ -130,11 +173,28 @@ fn builtin_rules() -> Result<Vec<Rule>, String> {
             return Err(format!("incorrect scope in {scope}.json"));
         }
         for mut rule in pack.rules {
-            if rule.shell.is_some() || rule.id.is_none() {
+            let prefixed = rule
+                .id
+                .as_ref()
+                .is_some_and(|id| id.starts_with(&format!("{scope}.")));
+            if (shell.is_some() && rule.shell.is_some()) || !prefixed {
                 return Err(format!("expected file scope and rule ID in {scope}.json"));
             }
-            rule.shell = shell;
+            if shell.is_some() {
+                rule.shell = shell;
+            }
             validate(&rule)?;
+            // PowerShell resolves names such as `sc` and `cat` to cmdlets. An allow
+            // rule for the external program would otherwise approve the cmdlet.
+            let name = rule.cmd[0].to_ascii_lowercase();
+            if rule.action == Action::Allow
+                && matches!(rule.shell, None | Some(Dialect::PowerShell))
+                && command_name(Some(Dialect::PowerShell), &name) != name
+            {
+                return Err(format!(
+                    "{scope}.json: allow rule for `{name}` also matches a PowerShell alias"
+                ));
+            }
             rules.push(rule);
         }
         for (reason, commands) in pack.review_commands {
@@ -202,6 +262,9 @@ fn parse(path: &Path, text: &str) -> Result<PolicyFile, String> {
     for r in &file.rules {
         validate(r).map_err(|e| format!("{}: {e}", path.display()))?;
     }
+    for pattern in file.secrets.add.iter().chain(&file.secrets.remove) {
+        crate::paths::secret_glob(pattern).map_err(|e| format!("{}: {e}", path.display()))?;
+    }
     Ok(file)
 }
 
@@ -234,10 +297,16 @@ fn apply_overrides(
     Ok(())
 }
 
-fn merge(cfg: &mut Config, mut file: PolicyFile, trusted: bool) -> Result<(), String> {
+fn merge(
+    cfg: &mut Config,
+    secrets: &mut Vec<String>,
+    mut file: PolicyFile,
+    trusted: bool,
+) -> Result<(), String> {
     if file.extends.is_some() {
         return Err("extends is only supported in the global policy".into());
     }
+    file.secrets.apply(secrets, trusted)?;
     if trusted {
         // Compare against the inherited rules only. Multiple entries in the
         // same project file may intentionally have the same selector.
@@ -271,8 +340,17 @@ pub fn load(cwd: &Path) -> Result<Config, String> {
     };
     rules.extend(global.rules);
     apply_overrides(&mut rules, &global.overrides, true)?;
+    let mut secrets: Vec<String> = crate::paths::BUILTIN_SECRETS
+        .iter()
+        .map(|&p| p.to_owned())
+        .collect();
+    global
+        .secrets
+        .apply(&mut secrets, true)
+        .map_err(|e| format!("global rules: {e}"))?;
     let mut cfg = Config {
         mode: global.mode,
+        audit: global.audit,
         on_deny_message: global.on_deny_message,
         rw: global.rw,
         rules,
@@ -290,15 +368,16 @@ pub fn load(cwd: &Path) -> Result<Config, String> {
                 .override_projects
                 .iter()
                 .any(|p| p.is_absolute() && p.canonicalize().is_ok_and(|real| real == ancestor));
-            merge(&mut cfg, parse(&path, &text)?, trusted)
+            merge(&mut cfg, &mut secrets, parse(&path, &text)?, trusted)
                 .map_err(|e| format!("{}: {e}", path.display()))?;
         }
         if let Some(text) = read_optional(&legacy)? {
-            merge(&mut cfg, parse(&legacy, &text)?, false)
+            merge(&mut cfg, &mut secrets, parse(&legacy, &text)?, false)
                 .map_err(|e| format!("{}: {e}", legacy.display()))?;
         }
     }
     cfg.index()?;
+    crate::paths::install_secrets(crate::paths::Secrets::new(secrets)?);
     Ok(cfg)
 }
 

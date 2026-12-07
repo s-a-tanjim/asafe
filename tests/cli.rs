@@ -120,6 +120,52 @@ fn hooks_and_audit() {
 }
 
 #[test]
+fn audit_levels_filter_policy_verdicts_in_warn_mode() {
+    let f = Fixture::new();
+    fs::create_dir_all(&f.config).unwrap();
+    let policy = f.config.join("rules.json");
+    let log = f.config.join("audit.jsonl");
+    // A project cannot suppress the user's audit records.
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"audit":{"level":"off"}}"#,
+    )
+    .unwrap();
+    for (level, expected) in [
+        ("off", vec![]),
+        ("error", vec!["deny"]),
+        ("warn", vec!["ask", "deny"]),
+        ("info", vec!["allow", "ask", "deny"]),
+    ] {
+        let config = json!({"extends":"builtin","mode":"warn","audit":{"level":level}});
+        fs::write(&policy, config.to_string()).unwrap();
+        for command in ["git status", "unknown", "cat .env"] {
+            f.run(&["check", command], 0);
+        }
+        if expected.is_empty() {
+            assert!(!log.exists());
+            continue;
+        }
+        let contents = fs::read_to_string(&log).unwrap();
+        let rows: Vec<Value> = contents
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect();
+        assert!(rows.iter().all(|row| row["effective"] == "allow"));
+        let verdicts: Vec<_> = rows
+            .iter()
+            .map(|row| row["verdict"].as_str().unwrap())
+            .collect();
+        assert_eq!(verdicts, expected);
+        fs::remove_file(&log).unwrap();
+    }
+
+    fs::write(&policy, r#"{"audit":{"max_bytes":1}}"#).unwrap();
+    let out = f.run(&["check", "true"], 2);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("exceeding audit.max_bytes"));
+}
+
+#[test]
 fn denial_guidance_uses_the_global_message_only_for_blocked_calls() {
     let f = Fixture::new();
     let read = json!({"tool_name":"Read","tool_input":{"file_path":".env"}});
@@ -258,8 +304,253 @@ fn check_operands_paths_and_flags() {
         ("date --set now", 3),
         ("rg --search-zip term", 3),
         ("diff --paginate a b", 3),
+        ("sha256sum input", 0),
+        ("jq --rawfile x .env .", 2),
+        ("tree -L 2", 0),
+        ("tree -o out.txt", 3),
+        ("fd -e rs -x rm", 3),
+        ("shuf --out=out list", 3),
+        ("sdiff -o merged a b", 3),
+        ("xxd input", 0),
+        ("xxd -r dump out", 3),
+        ("nm --plugin=evil.so a.o", 3),
+        ("mkdir -p build/out", 0),
+        ("mkdir ../sibling", 3),
+        ("touch .git/hooks/pre-commit", 2),
+        ("command -v git", 0),
+        ("git branch -a", 0),
+        ("git branch new-feature", 3),
+        ("git branch -D old", 3),
+        ("git tag -l 'v*'", 0),
+        ("git tag -a v1 -m msg", 3),
+        ("git reflog expire --all", 3),
+        ("git grep TODO", 0),
+        ("git grep --untracked TODO", 3),
+        ("git diff --no-index a ~", 3),
+        ("python -V", 0),
     ] {
         f.run(&["check", "--shell", "bash", command], status);
+    }
+    for (shell, command, status) in [
+        ("powershell", "Get-Date -Format yyyy-MM-dd", 0),
+        ("powershell", "Get-Content -Path README.md -Head 5", 0),
+        ("powershell", "Select-String -Path .env -Pattern KEY", 2),
+        ("powershell", "Get-Process -ComputerName remote", 3),
+        ("cmd", "ipconfig /all", 0),
+        ("cmd", "ipconfig /release", 3),
+        ("cmd", "tasklist /s remote", 3),
+    ] {
+        f.run(&["check", "--shell", shell, command], status);
+    }
+}
+
+#[test]
+fn commands_and_files_have_separate_modes() {
+    let f = Fixture::new();
+    fs::create_dir_all(&f.config).unwrap();
+    fs::write(f.project.join(".agentignore"), "*.pem\n").unwrap();
+    let set_mode = |mode: Value| {
+        let policy = json!({"extends": "builtin", "mode": mode});
+        fs::write(f.config.join("rules.json"), policy.to_string()).unwrap();
+    };
+    let stderr = |out: Output| String::from_utf8_lossy(&out.stderr).into_owned();
+
+    // Commands warn, files strict.
+    set_mode(json!({"commands": "warn"}));
+    let out = f.run(&["check", "git push --force"], 0);
+    assert!(stderr(out).contains("warning (warn mode, not blocked)"));
+    f.run(&["check", "cat .env"], 2);
+    f.run(&["check", "cat key.pem"], 2);
+    let out = f.run(&["check", "sudo cat .env"], 2);
+    let text = stderr(out);
+    assert!(text.starts_with("asafe: `.env` is a secret path"), "{text}");
+    assert!(
+        text.contains("warning (warn mode, not blocked): `sudo"),
+        "{text}"
+    );
+
+    // Files warn, commands strict.
+    set_mode(json!({"commands": "strict", "files": "warn"}));
+    let out = f.run(&["check", "cat .env"], 0);
+    assert!(stderr(out).contains("warning (warn mode, not blocked): `.env` is a secret path"));
+    f.run(&["check", "cat key.pem"], 0);
+    f.run(&["check", "git push --force"], 2);
+    f.run(&["check", "sudo cat .env"], 2);
+    // Protected configuration is a command check, so it stays blocked.
+    f.run(&["check", "echo x > .agentignore"], 2);
+    f.run(&["check", "echo x > .claude/settings.json"], 2);
+    let read = json!({"tool_name": "Read", "tool_input": {"file_path": ".env"}});
+    assert!(f.hook(read.clone())["systemMessage"].is_string());
+    let log = fs::read_to_string(f.config.join("audit.jsonl")).unwrap();
+    let last: Value = serde_json::from_str(log.lines().last().unwrap()).unwrap();
+    assert_eq!(last["verdict"], "deny");
+    assert_eq!(last["effective"], "allow");
+
+    // A plain string still sets both.
+    set_mode(json!("warn"));
+    f.run(&["check", "cat .env"], 0);
+    f.run(&["check", "git push --force"], 0);
+    set_mode(json!("strict"));
+    f.run(&["check", "cat .env"], 2);
+    set_mode(json!({}));
+    f.run(&["check", "git push --force"], 2);
+    // A project file cannot change the mode.
+    fs::write(f.project.join(".asafe.json"), r#"{"mode": "warn"}"#).unwrap();
+    f.run(&["check", "cat .env"], 2);
+    fs::remove_file(f.project.join(".asafe.json")).unwrap();
+
+    for bad in [
+        json!("loose"),
+        json!({"file": "warn"}),
+        json!({"files": "off"}),
+    ] {
+        set_mode(bad);
+        let out = f.run(&["check", "ls"], 2);
+        assert!(stderr(out).contains("`mode` must be"));
+    }
+}
+
+#[test]
+fn secret_list_is_configurable() {
+    let f = Fixture::new();
+    fs::create_dir_all(&f.config).unwrap();
+    let write_global = |secrets: Value, trusted: bool| {
+        let mut policy = json!({"extends": "builtin", "secrets": secrets});
+        if trusted {
+            policy["override_projects"] = json!([f.project]);
+        }
+        fs::write(f.config.join("rules.json"), policy.to_string()).unwrap();
+    };
+    // The built-in list is the default. The template `.env.example` is readable.
+    f.run(&["check", "cat src/edge/router.rs"], 2);
+    f.run(&["check", "cat .env.example"], 0);
+    f.run(&["check", "cat .env.local"], 2);
+    #[cfg(unix)]
+    {
+        fs::write(f.project.join(".env"), "fixture").unwrap();
+        std::os::unix::fs::symlink(".env", f.project.join(".env.example")).unwrap();
+        f.run(&["check", "cat .env.example"], 2);
+        fs::remove_file(f.project.join(".env.example")).unwrap();
+    }
+    write_global(
+        json!({"add": ["*.pem", ".vault-token"], "remove": ["edge"]}),
+        false,
+    );
+    for (command, status) in [
+        ("cat src/edge/router.rs", 0),
+        ("cat certs/server.PEM", 2),
+        ("cat ~/.vault-token", 2),
+        ("cat ~/.ssh/config", 2),
+        ("cat .env", 2),
+    ] {
+        f.run(&["check", "--shell", "bash", command], status);
+    }
+    let out = f.run(&["check", "cat key.pem"], 2);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("matches `*.pem`"));
+    // A project can add names and drop exceptions. Only a trusted project can
+    // remove names or add exceptions.
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"secrets": {"add": ["*.key", "!.env"], "remove": [".env", "edge", "!.env.example"]}}"#,
+    )
+    .unwrap();
+    f.run(&["check", "cat tls.key"], 2);
+    f.run(&["check", "cat .env"], 2);
+    f.run(&["check", "cat .env.example"], 2);
+    f.run(&["check", "cat src/edge/router.rs"], 0);
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"secrets": {"add": ["!.env.sample"]}}"#,
+    )
+    .unwrap();
+    f.run(&["check", "cat .env.sample"], 2);
+    write_global(json!({}), true);
+    f.run(&["check", "cat .env.sample"], 0);
+    fs::write(
+        f.project.join(".asafe.json"),
+        r#"{"secrets": {"remove": [".env", "edge"]}}"#,
+    )
+    .unwrap();
+    write_global(json!({"remove": ["edge"]}), true);
+    f.run(&["check", "cat .env"], 0);
+    f.run(&["check", "cat src/edge/router.rs"], 0);
+    // Invalid or unknown entries stop policy loading.
+    fs::remove_file(f.project.join(".asafe.json")).unwrap();
+    for secrets in [
+        json!({"remove": ["not-a-builtin"]}),
+        json!({"add": ["a/b"]}),
+        json!({"add": [""]}),
+        json!({"add": ["[x"]}),
+        json!({"add": ["!"]}),
+        json!({"extra": []}),
+    ] {
+        write_global(secrets, false);
+        f.run(&["check", "ls"], 2);
+    }
+}
+
+#[test]
+fn agentignore_excludes_paths_like_gitignore() {
+    let f = Fixture::new();
+    fs::create_dir_all(f.project.join("src/generated")).unwrap();
+    fs::create_dir_all(f.project.join("data/raw")).unwrap();
+    fs::write(
+        f.project.join(".agentignore"),
+        "# private material\n*.pem\n!public.pem\n/notes.txt\ngenerated/\ndata/*\n!data/schema.json\n",
+    )
+    .unwrap();
+    fs::write(f.project.join("src/.agentignore"), "!src.pem\nlocal.rs\n").unwrap();
+    for (command, status) in [
+        ("cat key.pem", 2),
+        ("cat sub/dir/key.pem", 2),
+        ("cat public.pem", 0),
+        ("cat notes.txt", 2),
+        ("cat src/notes.txt", 0),
+        ("cat src/generated/api.rs", 2),
+        ("cat data/raw/file.csv", 2),
+        ("cat data/schema.json", 0),
+        ("cat src/src.pem", 0),
+        ("cat src/local.rs", 2),
+        ("cat local.rs", 0),
+        ("cat src/../key.pem", 2),
+        ("echo x > out.pem", 2),
+        ("cat README.md", 0),
+        ("cat .agentignore", 3),
+        ("echo '' > .agentignore", 2),
+        ("rm .agentignore", 2),
+    ] {
+        f.run(&["check", "--shell", "bash", command], status);
+    }
+    // Running from a subdirectory still applies the parent's file.
+    let out = f
+        .command()
+        .current_dir(f.project.join("src"))
+        .args(["check", "cat ../key.pem"])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("excluded by .agentignore"));
+    for (tool, file, expected) in [
+        ("Read", "key.pem", json!("deny")),
+        ("Write", "src/generated/x.rs", json!("deny")),
+        ("Edit", ".agentignore", json!("deny")),
+        ("Read", "README.md", Value::Null),
+    ] {
+        let file = f.project.join(file);
+        let out = f.hook(json!({
+            "hook_event_name": "PreToolUse",
+            "cwd": f.project,
+            "tool_name": tool,
+            "tool_input": {"file_path": file},
+        }));
+        assert_eq!(
+            out.pointer("/hookSpecificOutput/permissionDecision")
+                .cloned()
+                .unwrap_or(Value::Null),
+            expected,
+            "{tool} {}",
+            file.display()
+        );
     }
 }
 
@@ -553,6 +844,10 @@ fn sandbox_enforces_file_access() {
     fs::write(ro.join("data"), "data").unwrap();
     fs::create_dir(f.project.join(".ssh")).unwrap();
     fs::write(f.project.join(".ssh/key"), "fixture").unwrap();
+    fs::write(f.project.join(".agentignore"), "*.pem\nprivate/\n").unwrap();
+    fs::write(f.project.join("cert.pem"), "fixture").unwrap();
+    fs::create_dir(f.project.join("private")).unwrap();
+    fs::write(f.project.join("private/data"), "fixture").unwrap();
     #[cfg(unix)]
     std::os::unix::fs::symlink(".env", f.project.join("linked")).unwrap();
     let probe = scratch.join(if cfg!(windows) { "probe.exe" } else { "probe" });
@@ -662,7 +957,14 @@ fn sandbox_probe() {
     fs::write("../writable/new", "ok").unwrap();
     #[cfg(unix)]
     assert!(fs::read("linked").is_err());
-    for path in [".env", ".ssh/key", "../outside"] {
+    for path in [
+        ".env",
+        ".ssh/key",
+        "../outside",
+        ".agentignore",
+        "cert.pem",
+        "private/data",
+    ] {
         assert_eq!(
             fs::read(path).unwrap_err().kind(),
             std::io::ErrorKind::PermissionDenied,
@@ -800,5 +1102,131 @@ fn socket_probe() {
             std::os::unix::net::UnixStream::connect(std::path::Path::new("sockets").join(name))
                 .unwrap_err();
         assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+    }
+}
+
+#[test]
+fn platform_packs_allow_queries_and_block_destructive_operations() {
+    let f = Fixture::new();
+    for (shell, command, id, status) in [
+        // Linux
+        (
+            "bash",
+            "systemctl status nginx",
+            "linux.systemctl.status",
+            0,
+        ),
+        ("bash", "systemctl reboot", "linux.systemctl.reboot", 2),
+        ("bash", "ip -br a", "linux.ip.br.a", 0),
+        ("bash", "dpkg -l", "linux.dpkg.l", 0),
+        ("bash", "iptables -F", "linux.iptables.flush", 2),
+        ("bash", "mkfs.vfat /dev/sdb1", "linux.mkfs-vfat", 2),
+        (
+            "bash",
+            "usermod -aG docker me",
+            "linux.usermod.privileged",
+            2,
+        ),
+        ("bash", "ldd ./a.out", "linux.ldd", 3),
+        // macOS
+        ("bash", "diskutil list", "macos.diskutil.list", 0),
+        (
+            "bash",
+            "diskutil erasedisk APFS X disk2",
+            "macos.diskutil.erasedisk",
+            2,
+        ),
+        (
+            "bash",
+            "security find-generic-password -w",
+            "macos.security.find-generic-password",
+            2,
+        ),
+        ("bash", "csrutil disable", "macos.csrutil.disable", 2),
+        (
+            "bash",
+            "xattr -dr com.apple.quarantine A.app",
+            "macos.xattr.dr.com-apple-quarantine",
+            2,
+        ),
+        // Windows programs, cmdlets and Command Prompt built-ins
+        ("cmd", "ipconfig /ALL", "windows.ipconfig.all", 0),
+        ("cmd", "tasklist /S:remote", "windows.tasklist.remote", 3),
+        (
+            "cmd",
+            "SC.exe STOP windefend",
+            "windows.sc.stop.security",
+            2,
+        ),
+        (
+            "cmd",
+            "net localgroup Administrators bob /ADD",
+            "windows.net.localgroup.administrators.add",
+            2,
+        ),
+        (
+            "cmd",
+            "netsh wlan show profile name=Home key=clear",
+            "windows.netsh.wlan.show.profile.key",
+            2,
+        ),
+        (
+            "cmd",
+            "vssadmin delete shadows /all",
+            "windows.vssadmin.delete.shadows",
+            2,
+        ),
+        (
+            "powershell",
+            "Set-MpPreference -DisableRealtimeMonitoring 1",
+            "windows.powershell.set-mppreference",
+            2,
+        ),
+        (
+            "powershell",
+            "Get-NetIPAddress -AddressFamily IPv4",
+            "windows.powershell.get-netipaddress",
+            0,
+        ),
+        // Common
+        ("bash", "gh pr list", "shared.gh.pr.list", 0),
+        ("bash", "gh auth token", "shared.gh.auth.token", 2),
+        (
+            "bash",
+            "docker run --privileged alpine",
+            "shared.docker.run.privileged",
+            2,
+        ),
+        (
+            "bash",
+            "git config core.hooksPath .hooks",
+            "shared.git.config.exec",
+            2,
+        ),
+        ("bash", "terraform destroy", "shared.terraform.destroy", 2),
+        ("bash", "npm publish", "shared.npm.publish", 2),
+        (
+            "bash",
+            "kubectl get secret db -o yaml",
+            "shared.kubectl.get.secret.output",
+            2,
+        ),
+    ] {
+        let out = f.run(&["explain", "--shell", shell, command], status);
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        assert!(
+            stderr.contains(&format!("\"id\":\"{id}\"")),
+            "{command}: {stderr}"
+        );
+    }
+    for (shell, command, status) in [
+        // PowerShell resolves `sc` to Set-Content, so the program rule must not apply.
+        ("powershell", "sc query service", 3),
+        ("powershell", "sc.exe query service", 0),
+        ("bash", "systemctl --failed stop nginx", 3),
+        ("bash", "ip addr add 10.0.0.1/24 dev eth0", 3),
+        ("cmd", "net user bob NewPass1", 3),
+    ] {
+        f.run(&["check", "--shell", shell, command], status);
     }
 }

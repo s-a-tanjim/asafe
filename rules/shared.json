@@ -1,9 +1,591 @@
 {
   "rules": [
     {
+      "id": "shared.7z.h",
+      "cmd": [
+        "7z",
+        "h"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7z.i",
+      "cmd": [
+        "7z",
+        "i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7z.l",
+      "cmd": [
+        "7z",
+        "l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7z.t",
+      "cmd": [
+        "7z",
+        "t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7za.h",
+      "cmd": [
+        "7za",
+        "h"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7za.i",
+      "cmd": [
+        "7za",
+        "i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7za.l",
+      "cmd": [
+        "7za",
+        "l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7za.t",
+      "cmd": [
+        "7za",
+        "t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7zz.h",
+      "cmd": [
+        "7zz",
+        "h"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7zz.i",
+      "cmd": [
+        "7zz",
+        "i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7zz.l",
+      "cmd": [
+        "7zz",
+        "l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.7zz.t",
+      "cmd": [
+        "7zz",
+        "t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.age.d",
+      "cmd": [
+        "age",
+        "-d"
+      ],
+      "action": "ask",
+      "reason": "prints decrypted data"
+    },
+    {
+      "id": "shared.apropos",
+      "cmd": [
+        "apropos"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.arp.a",
+      "cmd": [
+        "arp",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.arp.an",
+      "cmd": [
+        "arp",
+        "-an"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.arp.change",
+      "cmd": [
+        "arp"
+      ],
+      "any_arg": [
+        "-d",
+        "-s",
+        "-f"
+      ],
+      "action": "ask",
+      "reason": "changes the ARP table"
+    },
+    {
+      "id": "shared.arp.g",
+      "cmd": [
+        "arp",
+        "-g"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.as.version-query",
+      "cmd": [
+        "as",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.atq",
+      "cmd": [
+        "atq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.autoconf.version-query",
+      "cmd": [
+        "autoconf",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.automake.version-query",
+      "cmd": [
+        "automake",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.autoreconf.version-query",
+      "cmd": [
+        "autoreconf",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.aws.cloudformation.delete-stack",
+      "cmd": [
+        "aws",
+        "cloudformation",
+        "delete-stack"
+      ],
+      "action": "deny",
+      "reason": "deletes a stack and its resources"
+    },
+    {
+      "id": "shared.aws.configure.export-credentials",
+      "cmd": [
+        "aws",
+        "configure",
+        "export-credentials"
+      ],
+      "action": "deny",
+      "reason": "prints credentials"
+    },
+    {
+      "id": "shared.aws.configure.get.flag",
+      "cmd": [
+        "aws",
+        "configure",
+        "get"
+      ],
+      "any_arg": [
+        "aws_secret_access_key",
+        "aws_session_token"
+      ],
+      "action": "deny",
+      "reason": "prints a stored credential"
+    },
+    {
+      "id": "shared.aws.configure.list",
+      "cmd": [
+        "aws",
+        "configure",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.aws.configure.list-profiles",
+      "cmd": [
+        "aws",
+        "configure",
+        "list-profiles"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.aws.dynamodb.delete-table",
+      "cmd": [
+        "aws",
+        "dynamodb",
+        "delete-table"
+      ],
+      "action": "deny",
+      "reason": "deletes a table and its data"
+    },
+    {
+      "id": "shared.aws.ec2.terminate-instances",
+      "cmd": [
+        "aws",
+        "ec2",
+        "terminate-instances"
+      ],
+      "action": "deny",
+      "reason": "permanently deletes instances"
+    },
+    {
+      "id": "shared.aws.ecr.get-login-password",
+      "cmd": [
+        "aws",
+        "ecr",
+        "get-login-password"
+      ],
+      "action": "deny",
+      "reason": "prints a registry password"
+    },
+    {
+      "id": "shared.aws.eks.delete-cluster",
+      "cmd": [
+        "aws",
+        "eks",
+        "delete-cluster"
+      ],
+      "action": "deny",
+      "reason": "deletes a Kubernetes cluster"
+    },
+    {
+      "id": "shared.aws.iam.create-access-key",
+      "cmd": [
+        "aws",
+        "iam",
+        "create-access-key"
+      ],
+      "action": "deny",
+      "reason": "creates and prints a new secret key"
+    },
+    {
+      "id": "shared.aws.kms.decrypt",
+      "cmd": [
+        "aws",
+        "kms",
+        "decrypt"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted data"
+    },
+    {
+      "id": "shared.aws.rds.delete-db-cluster",
+      "cmd": [
+        "aws",
+        "rds",
+        "delete-db-cluster"
+      ],
+      "action": "deny",
+      "reason": "deletes a database cluster"
+    },
+    {
+      "id": "shared.aws.rds.delete-db-instance",
+      "cmd": [
+        "aws",
+        "rds",
+        "delete-db-instance"
+      ],
+      "action": "deny",
+      "reason": "deletes a database"
+    },
+    {
+      "id": "shared.aws.s3.rb.flag",
+      "cmd": [
+        "aws",
+        "s3",
+        "rb"
+      ],
+      "any_arg": [
+        "--force"
+      ],
+      "action": "deny",
+      "reason": "deletes the bucket and its objects"
+    },
+    {
+      "id": "shared.aws.s3.rm.flag",
+      "cmd": [
+        "aws",
+        "s3",
+        "rm"
+      ],
+      "any_arg": [
+        "--recursive"
+      ],
+      "action": "deny",
+      "reason": "deletes every object under the prefix"
+    },
+    {
+      "id": "shared.aws.s3api.delete-bucket",
+      "cmd": [
+        "aws",
+        "s3api",
+        "delete-bucket"
+      ],
+      "action": "deny",
+      "reason": "deletes a bucket"
+    },
+    {
+      "id": "shared.aws.secretsmanager.get-secret-value",
+      "cmd": [
+        "aws",
+        "secretsmanager",
+        "get-secret-value"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.aws.ssm.get-parameter.flag",
+      "cmd": [
+        "aws",
+        "ssm",
+        "get-parameter"
+      ],
+      "any_arg": [
+        "--with-decryption"
+      ],
+      "action": "deny",
+      "reason": "prints a decrypted parameter"
+    },
+    {
+      "id": "shared.aws.ssm.get-parameters-by-path.flag",
+      "cmd": [
+        "aws",
+        "ssm",
+        "get-parameters-by-path"
+      ],
+      "any_arg": [
+        "--with-decryption"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted parameters"
+    },
+    {
+      "id": "shared.aws.ssm.get-parameters.flag",
+      "cmd": [
+        "aws",
+        "ssm",
+        "get-parameters"
+      ],
+      "any_arg": [
+        "--with-decryption"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted parameters"
+    },
+    {
+      "id": "shared.aws.sts.assume-role",
+      "cmd": [
+        "aws",
+        "sts",
+        "assume-role"
+      ],
+      "action": "deny",
+      "reason": "prints temporary credentials"
+    },
+    {
+      "id": "shared.aws.sts.get-session-token",
+      "cmd": [
+        "aws",
+        "sts",
+        "get-session-token"
+      ],
+      "action": "deny",
+      "reason": "prints temporary credentials"
+    },
+    {
+      "id": "shared.aws.version-query",
+      "cmd": [
+        "aws",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.az.account.get-access-token",
+      "cmd": [
+        "az",
+        "account",
+        "get-access-token"
+      ],
+      "action": "deny",
+      "reason": "prints an access token"
+    },
+    {
+      "id": "shared.az.account.list",
+      "cmd": [
+        "az",
+        "account",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.az.account.show",
+      "cmd": [
+        "az",
+        "account",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.az.ad.app.credential.reset",
+      "cmd": [
+        "az",
+        "ad",
+        "app",
+        "credential",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "creates and prints new credentials"
+    },
+    {
+      "id": "shared.az.ad.sp.credential.reset",
+      "cmd": [
+        "az",
+        "ad",
+        "sp",
+        "credential",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "creates and prints new credentials"
+    },
+    {
+      "id": "shared.az.aks.get-credentials",
+      "cmd": [
+        "az",
+        "aks",
+        "get-credentials"
+      ],
+      "action": "deny",
+      "reason": "writes cluster credentials"
+    },
+    {
+      "id": "shared.az.group.delete",
+      "cmd": [
+        "az",
+        "group",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes the resource group and everything in it"
+    },
+    {
+      "id": "shared.az.keyvault.secret.download",
+      "cmd": [
+        "az",
+        "keyvault",
+        "secret",
+        "download"
+      ],
+      "action": "deny",
+      "reason": "writes a stored secret to a file"
+    },
+    {
+      "id": "shared.az.keyvault.secret.show",
+      "cmd": [
+        "az",
+        "keyvault",
+        "secret",
+        "show"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.az.storage.account.keys.list",
+      "cmd": [
+        "az",
+        "storage",
+        "account",
+        "keys",
+        "list"
+      ],
+      "action": "deny",
+      "reason": "prints storage account keys"
+    },
+    {
+      "id": "shared.az.webapp.deployment.list-publishing-profiles",
+      "cmd": [
+        "az",
+        "webapp",
+        "deployment",
+        "list-publishing-profiles"
+      ],
+      "action": "deny",
+      "reason": "prints deployment credentials"
+    },
+    {
       "id": "shared.b3sum.version-query",
       "cmd": [
         "b3sum",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.bat.version-query",
+      "cmd": [
+        "bat",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.bison.version-query",
+      "cmd": [
+        "bison",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.black.version-query",
+      "cmd": [
+        "black",
         "--version"
       ],
       "max_args": 0,
@@ -18,9 +600,299 @@
       "reason": "Can overwrite data on a block device."
     },
     {
+      "id": "shared.brotli.version-query",
+      "cmd": [
+        "brotli",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.btop.version-query",
+      "cmd": [
+        "btop",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.buildah.version-query",
+      "cmd": [
+        "buildah",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.bun.publish",
+      "cmd": [
+        "bun",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.bw.export",
+      "cmd": [
+        "bw",
+        "export"
+      ],
+      "action": "deny",
+      "reason": "exports the whole vault"
+    },
+    {
+      "id": "shared.bw.get",
+      "cmd": [
+        "bw",
+        "get"
+      ],
+      "action": "deny",
+      "reason": "prints a stored item"
+    },
+    {
+      "id": "shared.bw.list.items",
+      "cmd": [
+        "bw",
+        "list",
+        "items"
+      ],
+      "action": "deny",
+      "reason": "prints stored items"
+    },
+    {
+      "id": "shared.bw.status",
+      "cmd": [
+        "bw",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.bzcat",
+      "cmd": [
+        "bzcat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.bzdiff",
+      "cmd": [
+        "bzdiff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.bzgrep",
+      "cmd": [
+        "bzgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.bzgrep.r",
+      "cmd": [
+        "bzgrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
+    },
+    {
+      "id": "shared.c++.version-query",
+      "cmd": [
+        "c++",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.cabal.version-query",
+      "cmd": [
+        "cabal",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.list",
+      "cmd": [
+        "cargo",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.locate-project",
+      "cmd": [
+        "cargo",
+        "locate-project"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.metadata.no-deps",
+      "cmd": [
+        "cargo",
+        "metadata",
+        "--no-deps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.publish",
+      "cmd": [
+        "cargo",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.cargo.tree.offline",
+      "cmd": [
+        "cargo",
+        "tree",
+        "--offline"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.verify-project",
+      "cmd": [
+        "cargo",
+        "verify-project"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.cargo.version",
       "cmd": [
         "cargo",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.cargo.yank",
+      "cmd": [
+        "cargo",
+        "yank"
+      ],
+      "action": "ask",
+      "reason": "marks a published version as unusable"
+    },
+    {
+      "id": "shared.cc.version-query",
+      "cmd": [
+        "cc",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ccache.version-query",
+      "cmd": [
+        "ccache",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.chamber.export",
+      "cmd": [
+        "chamber",
+        "export"
+      ],
+      "action": "deny",
+      "reason": "exports stored secrets"
+    },
+    {
+      "id": "shared.chamber.read",
+      "cmd": [
+        "chamber",
+        "read"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.chgrp.root",
+      "cmd": [
+        "chgrp"
+      ],
+      "any_arg": [
+        "/",
+        "/*",
+        "~",
+        "~/"
+      ],
+      "action": "deny",
+      "reason": "changes ownership or permissions of the root or home directory"
+    },
+    {
+      "id": "shared.chmod.root",
+      "cmd": [
+        "chmod"
+      ],
+      "any_arg": [
+        "/",
+        "/*",
+        "~",
+        "~/"
+      ],
+      "action": "deny",
+      "reason": "changes ownership or permissions of the root or home directory"
+    },
+    {
+      "id": "shared.chown.root",
+      "cmd": [
+        "chown"
+      ],
+      "any_arg": [
+        "/",
+        "/*",
+        "~",
+        "~/"
+      ],
+      "action": "deny",
+      "reason": "changes ownership or permissions of the root or home directory"
+    },
+    {
+      "id": "shared.clang++.version-query",
+      "cmd": [
+        "clang++",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.clang-format.version-query",
+      "cmd": [
+        "clang-format",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.clang-tidy.version-query",
+      "cmd": [
+        "clang-tidy",
         "--version"
       ],
       "max_args": 0,
@@ -36,9 +908,116 @@
       "action": "allow"
     },
     {
+      "id": "shared.clangd.version-query",
+      "cmd": [
+        "clangd",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.cmake.version",
       "cmd": [
         "cmake",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.conda.env.list",
+      "cmd": [
+        "conda",
+        "env",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.conda.info",
+      "cmd": [
+        "conda",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.conda.list",
+      "cmd": [
+        "conda",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.conda.version-query",
+      "cmd": [
+        "conda",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.corepack.version-query",
+      "cmd": [
+        "corepack",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.cpp.version-query",
+      "cmd": [
+        "cpp",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.crontab.l",
+      "cmd": [
+        "crontab",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.crontab.remove",
+      "cmd": [
+        "crontab"
+      ],
+      "any_arg": [
+        "-r"
+      ],
+      "action": "deny",
+      "reason": "removes every cron job without confirmation"
+    },
+    {
+      "id": "shared.crystal.version-query",
+      "cmd": [
+        "crystal",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.curl.version-query",
+      "cmd": [
+        "curl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.dart.version-query",
+      "cmd": [
+        "dart",
         "--version"
       ],
       "max_args": 0,
@@ -51,6 +1030,24 @@
       ],
       "action": "deny",
       "reason": "dd can overwrite devices"
+    },
+    {
+      "id": "shared.delta.version-query",
+      "cmd": [
+        "delta",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.deno.V",
+      "cmd": [
+        "deno",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
     },
     {
       "id": "shared.deno.version",
@@ -86,9 +1083,530 @@
       "reason": "recursive diff can read secret descendants"
     },
     {
+      "id": "shared.diff3.program",
+      "cmd": [
+        "diff3"
+      ],
+      "any_arg": [
+        "--diff-program"
+      ],
+      "action": "ask",
+      "reason": "diff3 runs an external program with this option"
+    },
+    {
+      "id": "shared.direnv.version",
+      "cmd": [
+        "direnv",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.doas",
+      "cmd": [
+        "doas"
+      ],
+      "action": "deny",
+      "reason": "runs a command as another user, usually root"
+    },
+    {
+      "id": "shared.docker.buildx.ls",
+      "cmd": [
+        "docker",
+        "buildx",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.buildx.version",
+      "cmd": [
+        "docker",
+        "buildx",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.compose.down.volumes",
+      "cmd": [
+        "docker",
+        "compose",
+        "down"
+      ],
+      "any_arg": [
+        "-v",
+        "--volumes"
+      ],
+      "action": "deny",
+      "reason": "deletes the project's volumes and the data in them"
+    },
+    {
+      "id": "shared.docker.compose.images",
+      "cmd": [
+        "docker",
+        "compose",
+        "images"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.compose.ls",
+      "cmd": [
+        "docker",
+        "compose",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.compose.ps",
+      "cmd": [
+        "docker",
+        "compose",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.compose.version",
+      "cmd": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.config.ls",
+      "cmd": [
+        "docker",
+        "config",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.container.create.privileged",
+      "cmd": [
+        "docker",
+        "container",
+        "create"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.docker.container.list",
+      "cmd": [
+        "docker",
+        "container",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.container.ls",
+      "cmd": [
+        "docker",
+        "container",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.container.ps",
+      "cmd": [
+        "docker",
+        "container",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.container.run.privileged",
+      "cmd": [
+        "docker",
+        "container",
+        "run"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.docker.context.list",
+      "cmd": [
+        "docker",
+        "context",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.context.ls",
+      "cmd": [
+        "docker",
+        "context",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.context.show",
+      "cmd": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.create.privileged",
+      "cmd": [
+        "docker",
+        "create"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.docker.exec.privileged",
+      "cmd": [
+        "docker",
+        "exec"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.docker.history",
+      "cmd": [
+        "docker",
+        "history"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.image.history",
+      "cmd": [
+        "docker",
+        "image",
+        "history"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.image.list",
+      "cmd": [
+        "docker",
+        "image",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.image.ls",
+      "cmd": [
+        "docker",
+        "image",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.images",
+      "cmd": [
+        "docker",
+        "images"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.info",
+      "cmd": [
+        "docker",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.login",
+      "cmd": [
+        "docker",
+        "login"
+      ],
+      "action": "ask",
+      "reason": "stores registry credentials"
+    },
+    {
+      "id": "shared.docker.network.list",
+      "cmd": [
+        "docker",
+        "network",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.network.ls",
+      "cmd": [
+        "docker",
+        "network",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.node.ls",
+      "cmd": [
+        "docker",
+        "node",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.plugin.ls",
+      "cmd": [
+        "docker",
+        "plugin",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.port",
+      "cmd": [
+        "docker",
+        "port"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.ps",
+      "cmd": [
+        "docker",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.push",
+      "cmd": [
+        "docker",
+        "push"
+      ],
+      "action": "ask",
+      "reason": "publishes an image to a registry"
+    },
+    {
+      "id": "shared.docker.run.privileged",
+      "cmd": [
+        "docker",
+        "run"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.docker.secret.ls",
+      "cmd": [
+        "docker",
+        "secret",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.service.ls",
+      "cmd": [
+        "docker",
+        "service",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.stack.ls",
+      "cmd": [
+        "docker",
+        "stack",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.stats.no-stream",
+      "cmd": [
+        "docker",
+        "stats",
+        "--no-stream"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.system.df",
+      "cmd": [
+        "docker",
+        "system",
+        "df"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.system.prune.volumes",
+      "cmd": [
+        "docker",
+        "system",
+        "prune"
+      ],
+      "any_arg": [
+        "--volumes"
+      ],
+      "action": "deny",
+      "reason": "deletes volumes and the data in them"
+    },
+    {
       "id": "shared.docker.version",
       "cmd": [
         "docker",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.version.subcommand",
+      "cmd": [
+        "docker",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.volume.list",
+      "cmd": [
+        "docker",
+        "volume",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.volume.ls",
+      "cmd": [
+        "docker",
+        "volume",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.docker.volume.prune",
+      "cmd": [
+        "docker",
+        "volume",
+        "prune"
+      ],
+      "action": "deny",
+      "reason": "deletes unused volumes and the data in them"
+    },
+    {
+      "id": "shared.doppler.run",
+      "cmd": [
+        "doppler",
+        "run"
+      ],
+      "action": "ask",
+      "reason": "runs a program with stored secrets in its environment"
+    },
+    {
+      "id": "shared.doppler.secrets",
+      "cmd": [
+        "doppler",
+        "secrets"
+      ],
+      "action": "deny",
+      "reason": "prints stored secrets"
+    },
+    {
+      "id": "shared.dotnet.info",
+      "cmd": [
+        "dotnet",
+        "--info"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.dotnet.list-runtimes",
+      "cmd": [
+        "dotnet",
+        "--list-runtimes"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.dotnet.list-sdks",
+      "cmd": [
+        "dotnet",
+        "--list-sdks"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.dotnet.nuget.locals.all.list",
+      "cmd": [
+        "dotnet",
+        "nuget",
+        "locals",
+        "all",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.dotnet.nuget.locals.list",
+      "cmd": [
+        "dotnet",
+        "nuget",
+        "locals",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.dotnet.nuget.push",
+      "cmd": [
+        "dotnet",
+        "nuget",
+        "push"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.dotnet.version",
+      "cmd": [
+        "dotnet",
         "--version"
       ],
       "max_args": 0,
@@ -106,6 +1624,65 @@
       "reason": "reads paths from another file"
     },
     {
+      "id": "shared.elixir.version-query",
+      "cmd": [
+        "elixir",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.emacs.version-query",
+      "cmd": [
+        "emacs",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.eslint.version-query",
+      "cmd": [
+        "eslint",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.exa.version-query",
+      "cmd": [
+        "exa",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.eza.version-query",
+      "cmd": [
+        "eza",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.fd.exec",
+      "cmd": [
+        "fd"
+      ],
+      "any_arg": [
+        "-x",
+        "--exec",
+        "-X",
+        "--exec-batch"
+      ],
+      "action": "ask",
+      "reason": "fd runs a command for its results with this option"
+    },
+    {
       "id": "shared.fd.version-query",
       "cmd": [
         "fd",
@@ -115,9 +1692,32 @@
       "action": "allow"
     },
     {
+      "id": "shared.fdfind.exec",
+      "cmd": [
+        "fdfind"
+      ],
+      "any_arg": [
+        "-x",
+        "--exec",
+        "-X",
+        "--exec-batch"
+      ],
+      "action": "ask",
+      "reason": "fd runs a command for its results with this option"
+    },
+    {
       "id": "shared.ffmpeg.version",
       "cmd": [
         "ffmpeg",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ffprobe.version",
+      "cmd": [
+        "ffprobe",
         "-version"
       ],
       "max_args": 0,
@@ -159,6 +1759,70 @@
       "reason": "find can delete files, write files or run commands with this option"
     },
     {
+      "id": "shared.fish.version-query",
+      "cmd": [
+        "fish",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.flex.version-query",
+      "cmd": [
+        "flex",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.flit.publish",
+      "cmd": [
+        "flit",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.fuser",
+      "cmd": [
+        "fuser"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.fuser.options",
+      "cmd": [
+        "fuser"
+      ],
+      "any_arg": [
+        "-k",
+        "--kill"
+      ],
+      "action": "ask",
+      "reason": "fuser kills processes with this option"
+    },
+    {
+      "id": "shared.fzf.version-query",
+      "cmd": [
+        "fzf",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.g++.version-query",
+      "cmd": [
+        "g++",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.gcc.version",
       "cmd": [
         "gcc",
@@ -168,12 +1832,752 @@
       "action": "allow"
     },
     {
+      "id": "shared.gcloud.auth.application-default.print-access-token",
+      "cmd": [
+        "gcloud",
+        "auth",
+        "application-default",
+        "print-access-token"
+      ],
+      "action": "deny",
+      "reason": "prints an access token"
+    },
+    {
+      "id": "shared.gcloud.auth.list",
+      "cmd": [
+        "gcloud",
+        "auth",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gcloud.auth.print-access-token",
+      "cmd": [
+        "gcloud",
+        "auth",
+        "print-access-token"
+      ],
+      "action": "deny",
+      "reason": "prints an access token"
+    },
+    {
+      "id": "shared.gcloud.auth.print-identity-token",
+      "cmd": [
+        "gcloud",
+        "auth",
+        "print-identity-token"
+      ],
+      "action": "deny",
+      "reason": "prints an identity token"
+    },
+    {
+      "id": "shared.gcloud.compute.instances.delete",
+      "cmd": [
+        "gcloud",
+        "compute",
+        "instances",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes instances"
+    },
+    {
+      "id": "shared.gcloud.config.get-value",
+      "cmd": [
+        "gcloud",
+        "config",
+        "get-value"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gcloud.config.list",
+      "cmd": [
+        "gcloud",
+        "config",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gcloud.container.clusters.delete",
+      "cmd": [
+        "gcloud",
+        "container",
+        "clusters",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes a Kubernetes cluster"
+    },
+    {
+      "id": "shared.gcloud.projects.delete",
+      "cmd": [
+        "gcloud",
+        "projects",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes the project and its resources"
+    },
+    {
+      "id": "shared.gcloud.secrets.versions.access",
+      "cmd": [
+        "gcloud",
+        "secrets",
+        "versions",
+        "access"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.gcloud.sql.instances.delete",
+      "cmd": [
+        "gcloud",
+        "sql",
+        "instances",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes a database instance"
+    },
+    {
+      "id": "shared.gcloud.storage.buckets.delete",
+      "cmd": [
+        "gcloud",
+        "storage",
+        "buckets",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes a bucket"
+    },
+    {
+      "id": "shared.gcloud.storage.rm.recursive",
+      "cmd": [
+        "gcloud",
+        "storage",
+        "rm"
+      ],
+      "any_arg": [
+        "-r",
+        "--recursive"
+      ],
+      "action": "deny",
+      "reason": "deletes every object under the prefix"
+    },
+    {
+      "id": "shared.gdb.version-query",
+      "cmd": [
+        "gdb",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.contents",
+      "cmd": [
+        "gem",
+        "contents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.env",
+      "cmd": [
+        "gem",
+        "env"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.list",
+      "cmd": [
+        "gem",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.push",
+      "cmd": [
+        "gem",
+        "push"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.gem.specification",
+      "cmd": [
+        "gem",
+        "specification"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.version-query",
+      "cmd": [
+        "gem",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gem.which",
+      "cmd": [
+        "gem",
+        "which"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.getconf",
+      "cmd": [
+        "getconf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gfortran.version-query",
+      "cmd": [
+        "gfortran",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.alias.list",
+      "cmd": [
+        "gh",
+        "alias",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.api",
+      "cmd": [
+        "gh",
+        "api"
+      ],
+      "action": "ask",
+      "reason": "can send any request to the GitHub API, including changes"
+    },
+    {
+      "id": "shared.gh.auth.status",
+      "cmd": [
+        "gh",
+        "auth",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.auth.status.token",
+      "cmd": [
+        "gh",
+        "auth",
+        "status"
+      ],
+      "any_arg": [
+        "-t",
+        "--show-token"
+      ],
+      "action": "deny",
+      "reason": "prints the GitHub access token"
+    },
+    {
+      "id": "shared.gh.auth.token",
+      "cmd": [
+        "gh",
+        "auth",
+        "token"
+      ],
+      "action": "deny",
+      "reason": "prints the GitHub access token"
+    },
+    {
+      "id": "shared.gh.cache.list",
+      "cmd": [
+        "gh",
+        "cache",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.codespace.list",
+      "cmd": [
+        "gh",
+        "codespace",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.config.get",
+      "cmd": [
+        "gh",
+        "config",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.config.list",
+      "cmd": [
+        "gh",
+        "config",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.extension.list",
+      "cmd": [
+        "gh",
+        "extension",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.gist.create",
+      "cmd": [
+        "gh",
+        "gist",
+        "create"
+      ],
+      "action": "ask",
+      "reason": "uploads files to a gist"
+    },
+    {
+      "id": "shared.gh.gist.create.public",
+      "cmd": [
+        "gh",
+        "gist",
+        "create"
+      ],
+      "any_arg": [
+        "--public",
+        "-p"
+      ],
+      "action": "deny",
+      "reason": "publishes files publicly"
+    },
+    {
+      "id": "shared.gh.gist.list",
+      "cmd": [
+        "gh",
+        "gist",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.gpg-key.list",
+      "cmd": [
+        "gh",
+        "gpg-key",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.issue.list",
+      "cmd": [
+        "gh",
+        "issue",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.issue.status",
+      "cmd": [
+        "gh",
+        "issue",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.issue.view",
+      "cmd": [
+        "gh",
+        "issue",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.label.list",
+      "cmd": [
+        "gh",
+        "label",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.org.list",
+      "cmd": [
+        "gh",
+        "org",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.pr.checks",
+      "cmd": [
+        "gh",
+        "pr",
+        "checks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.pr.diff",
+      "cmd": [
+        "gh",
+        "pr",
+        "diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.pr.list",
+      "cmd": [
+        "gh",
+        "pr",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.pr.merge.admin",
+      "cmd": [
+        "gh",
+        "pr",
+        "merge"
+      ],
+      "any_arg": [
+        "--admin"
+      ],
+      "action": "deny",
+      "reason": "bypasses branch protection"
+    },
+    {
+      "id": "shared.gh.pr.status",
+      "cmd": [
+        "gh",
+        "pr",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.pr.view",
+      "cmd": [
+        "gh",
+        "pr",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.project.list",
+      "cmd": [
+        "gh",
+        "project",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.release.delete",
+      "cmd": [
+        "gh",
+        "release",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "deletes a release"
+    },
+    {
+      "id": "shared.gh.release.list",
+      "cmd": [
+        "gh",
+        "release",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.release.view",
+      "cmd": [
+        "gh",
+        "release",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.repo.delete",
+      "cmd": [
+        "gh",
+        "repo",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes the repository"
+    },
+    {
+      "id": "shared.gh.repo.edit.visibility",
+      "cmd": [
+        "gh",
+        "repo",
+        "edit"
+      ],
+      "any_arg": [
+        "--visibility"
+      ],
+      "action": "deny",
+      "reason": "changes repository visibility"
+    },
+    {
+      "id": "shared.gh.repo.list",
+      "cmd": [
+        "gh",
+        "repo",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.repo.view",
+      "cmd": [
+        "gh",
+        "repo",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.ruleset.check",
+      "cmd": [
+        "gh",
+        "ruleset",
+        "check"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.ruleset.list",
+      "cmd": [
+        "gh",
+        "ruleset",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.ruleset.view",
+      "cmd": [
+        "gh",
+        "ruleset",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.run.list",
+      "cmd": [
+        "gh",
+        "run",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.run.view",
+      "cmd": [
+        "gh",
+        "run",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.run.watch",
+      "cmd": [
+        "gh",
+        "run",
+        "watch"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.search.code",
+      "cmd": [
+        "gh",
+        "search",
+        "code"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.search.commits",
+      "cmd": [
+        "gh",
+        "search",
+        "commits"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.search.issues",
+      "cmd": [
+        "gh",
+        "search",
+        "issues"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.search.prs",
+      "cmd": [
+        "gh",
+        "search",
+        "prs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.search.repos",
+      "cmd": [
+        "gh",
+        "search",
+        "repos"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.secret.list",
+      "cmd": [
+        "gh",
+        "secret",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.secret.set",
+      "cmd": [
+        "gh",
+        "secret",
+        "set"
+      ],
+      "action": "ask",
+      "reason": "changes repository secrets"
+    },
+    {
+      "id": "shared.gh.ssh-key.list",
+      "cmd": [
+        "gh",
+        "ssh-key",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.status",
+      "cmd": [
+        "gh",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.variable.list",
+      "cmd": [
+        "gh",
+        "variable",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.gh.version",
       "cmd": [
         "gh",
         "--version"
       ],
       "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.web",
+      "cmd": [
+        "gh"
+      ],
+      "any_arg": [
+        "-w",
+        "--web"
+      ],
+      "action": "ask",
+      "reason": "opens a web browser"
+    },
+    {
+      "id": "shared.gh.workflow.list",
+      "cmd": [
+        "gh",
+        "workflow",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gh.workflow.view",
+      "cmd": [
+        "gh",
+        "workflow",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ghc.version-query",
+      "cmd": [
+        "ghc",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.git-lfs.version-query",
+      "cmd": [
+        "git-lfs",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.bisect.log",
+      "cmd": [
+        "git",
+        "bisect",
+        "log"
+      ],
       "action": "allow"
     },
     {
@@ -210,10 +2614,388 @@
       "action": "allow"
     },
     {
+      "id": "shared.git.branch",
+      "cmd": [
+        "git",
+        "branch"
+      ],
+      "max_operands": 0,
+      "action": "allow",
+      "reason": "lists branches without an operand"
+    },
+    {
+      "id": "shared.git.branch.change",
+      "cmd": [
+        "git",
+        "branch"
+      ],
+      "any_arg": [
+        "-d",
+        "-D",
+        "--delete",
+        "-m",
+        "-M",
+        "--move",
+        "-c",
+        "-C",
+        "--copy",
+        "-f",
+        "--force",
+        "-u",
+        "--set-upstream-to",
+        "--set-upstream",
+        "--unset-upstream",
+        "--edit-description",
+        "-t",
+        "--track",
+        "--no-track",
+        "--create-reflog",
+        "--recurse-submodules"
+      ],
+      "action": "ask",
+      "reason": "this git branch option creates, changes or deletes a branch"
+    },
+    {
+      "id": "shared.git.branch.list",
+      "cmd": [
+        "git",
+        "branch",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.cat-file",
+      "cmd": [
+        "git",
+        "cat-file"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.cat-file.filters",
+      "cmd": [
+        "git",
+        "cat-file"
+      ],
+      "any_arg": [
+        "--filters"
+      ],
+      "action": "ask",
+      "reason": "git cat-file runs configured filter programs with this option"
+    },
+    {
+      "id": "shared.git.check-attr",
+      "cmd": [
+        "git",
+        "check-attr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.check-ignore",
+      "cmd": [
+        "git",
+        "check-ignore"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.check-ref-format",
+      "cmd": [
+        "git",
+        "check-ref-format"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.cherry",
+      "cmd": [
+        "git",
+        "cherry"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.clean.ignored",
+      "cmd": [
+        "git",
+        "clean"
+      ],
+      "any_arg": [
+        "-x",
+        "-X"
+      ],
+      "action": "ask",
+      "reason": "removes ignored files, which often include local configuration such as .env"
+    },
+    {
+      "id": "shared.git.column",
+      "cmd": [
+        "git",
+        "column"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.config.exec",
+      "cmd": [
+        "git",
+        "config"
+      ],
+      "any_arg": [
+        "core.hooksPath",
+        "core.hookspath",
+        "core.fsmonitor",
+        "core.sshCommand",
+        "core.sshcommand",
+        "core.pager",
+        "core.editor",
+        "core.askPass",
+        "core.askpass",
+        "core.gitProxy",
+        "core.gitproxy",
+        "diff.external",
+        "sequence.editor",
+        "gpg.program",
+        "gpg.ssh.program",
+        "credential.helper",
+        "uploadpack.packObjectsHook",
+        "uploadpack.packobjectshook",
+        "protocol.ext.allow",
+        "pager.log",
+        "pager.diff",
+        "pager.show",
+        "web.browser",
+        "browser.cmd"
+      ],
+      "action": "deny",
+      "reason": "this setting makes Git run an arbitrary program"
+    },
+    {
+      "id": "shared.git.config.scope",
+      "cmd": [
+        "git",
+        "config"
+      ],
+      "any_arg": [
+        "--global",
+        "--system",
+        "--file",
+        "-f"
+      ],
+      "action": "ask",
+      "reason": "changes configuration outside the repository"
+    },
+    {
+      "id": "shared.git.count-objects",
+      "cmd": [
+        "git",
+        "count-objects"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.describe",
+      "cmd": [
+        "git",
+        "describe"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.git.diff",
       "cmd": [
         "git",
         "diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.diff-files",
+      "cmd": [
+        "git",
+        "diff-files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.diff-index",
+      "cmd": [
+        "git",
+        "diff-index"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.diff-tree.......",
+      "cmd": [
+        "git",
+        "diff-tree"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.difftool.tool-help",
+      "cmd": [
+        "git",
+        "difftool",
+        "--tool-help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.filter-branch",
+      "cmd": [
+        "git",
+        "filter-branch"
+      ],
+      "action": "ask",
+      "reason": "rewrites every matching commit in history"
+    },
+    {
+      "id": "shared.git.filter-repo",
+      "cmd": [
+        "git",
+        "filter-repo"
+      ],
+      "action": "ask",
+      "reason": "rewrites repository history"
+    },
+    {
+      "id": "shared.git.for-each-ref",
+      "cmd": [
+        "git",
+        "for-each-ref"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.fsck",
+      "cmd": [
+        "git",
+        "fsck"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.fsck.lost-found",
+      "cmd": [
+        "git",
+        "fsck"
+      ],
+      "any_arg": [
+        "--lost-found"
+      ],
+      "action": "ask",
+      "reason": "git fsck writes into .git/lost-found with this option"
+    },
+    {
+      "id": "shared.git.gc.prune",
+      "cmd": [
+        "git",
+        "gc"
+      ],
+      "any_arg": [
+        "--prune=now",
+        "--prune",
+        "--aggressive"
+      ],
+      "action": "ask",
+      "reason": "permanently removes unreachable commits"
+    },
+    {
+      "id": "shared.git.get-tar-commit-id",
+      "cmd": [
+        "git",
+        "get-tar-commit-id"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.grep",
+      "cmd": [
+        "git",
+        "grep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.grep.untracked",
+      "cmd": [
+        "git",
+        "grep"
+      ],
+      "any_arg": [
+        "--untracked"
+      ],
+      "action": "ask",
+      "reason": "searching untracked files can read secret files in the work tree"
+    },
+    {
+      "id": "shared.git.hash-object",
+      "cmd": [
+        "git",
+        "hash-object"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.hash-object.write",
+      "cmd": [
+        "git",
+        "hash-object"
+      ],
+      "any_arg": [
+        "-w"
+      ],
+      "action": "ask",
+      "reason": "writes an object into the repository"
+    },
+    {
+      "id": "shared.git.interpret-trailers",
+      "cmd": [
+        "git",
+        "interpret-trailers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.interpret-trailers.in-place",
+      "cmd": [
+        "git",
+        "interpret-trailers"
+      ],
+      "any_arg": [
+        "--in-place"
+      ],
+      "action": "ask",
+      "reason": "rewrites the message file"
+    },
+    {
+      "id": "shared.git.lfs.ls-files",
+      "cmd": [
+        "git",
+        "lfs",
+        "ls-files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.lfs.status",
+      "cmd": [
+        "git",
+        "lfs",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.lfs.version",
+      "cmd": [
+        "git",
+        "lfs",
+        "version"
       ],
       "action": "allow"
     },
@@ -234,6 +3016,89 @@
       "action": "allow"
     },
     {
+      "id": "shared.git.ls-tree",
+      "cmd": [
+        "git",
+        "ls-tree"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.merge-base",
+      "cmd": [
+        "git",
+        "merge-base"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.mergetool.tool-help",
+      "cmd": [
+        "git",
+        "mergetool",
+        "--tool-help"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.name-rev",
+      "cmd": [
+        "git",
+        "name-rev"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.no-index",
+      "cmd": [
+        "git"
+      ],
+      "any_arg": [
+        "--no-index"
+      ],
+      "action": "ask",
+      "reason": "--no-index reads paths outside the repository, including whole directories"
+    },
+    {
+      "id": "shared.git.notes.list",
+      "cmd": [
+        "git",
+        "notes",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.notes.show",
+      "cmd": [
+        "git",
+        "notes",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.patch-id",
+      "cmd": [
+        "git",
+        "patch-id"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.push.delete",
+      "cmd": [
+        "git",
+        "push"
+      ],
+      "any_arg": [
+        "-d",
+        "--delete"
+      ],
+      "action": "ask",
+      "reason": "deletes remote branches or tags"
+    },
+    {
       "id": "shared.git.push.force",
       "cmd": [
         "git",
@@ -248,6 +3113,117 @@
       "reason": "force push rewrites remote history; push without --force"
     },
     {
+      "id": "shared.git.push.mirror",
+      "cmd": [
+        "git",
+        "push"
+      ],
+      "any_arg": [
+        "--mirror",
+        "--prune"
+      ],
+      "action": "deny",
+      "reason": "overwrites or deletes remote refs to match the local repository"
+    },
+    {
+      "id": "shared.git.range-diff",
+      "cmd": [
+        "git",
+        "range-diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.reflog.......",
+      "cmd": [
+        "git",
+        "reflog"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.reflog.change",
+      "cmd": [
+        "git",
+        "reflog"
+      ],
+      "any_arg": [
+        "expire",
+        "delete",
+        "drop"
+      ],
+      "action": "ask",
+      "reason": "this git reflog subcommand removes reflog entries"
+    },
+    {
+      "id": "shared.git.remote",
+      "cmd": [
+        "git",
+        "remote"
+      ],
+      "max_args": 0,
+      "action": "allow",
+      "reason": "lists remote names only"
+    },
+    {
+      "id": "shared.git.replace.l",
+      "cmd": [
+        "git",
+        "replace",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.replace.list",
+      "cmd": [
+        "git",
+        "replace",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.rerere.diff",
+      "cmd": [
+        "git",
+        "rerere",
+        "diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.rerere.status",
+      "cmd": [
+        "git",
+        "rerere",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.reset.hard",
+      "cmd": [
+        "git",
+        "reset"
+      ],
+      "any_arg": [
+        "--hard",
+        "--merge",
+        "--keep"
+      ],
+      "action": "ask",
+      "reason": "discards uncommitted changes"
+    },
+    {
+      "id": "shared.git.rev-list",
+      "cmd": [
+        "git",
+        "rev-list"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.git.rev-parse",
       "cmd": [
         "git",
@@ -256,9 +3232,73 @@
       "action": "allow"
     },
     {
+      "id": "shared.git.shortlog",
+      "cmd": [
+        "git",
+        "shortlog"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.git.show",
       "cmd": [
         "git",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.show-branch",
+      "cmd": [
+        "git",
+        "show-branch"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.show-ref",
+      "cmd": [
+        "git",
+        "show-ref"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.sparse-checkout.list",
+      "cmd": [
+        "git",
+        "sparse-checkout",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.stash.drop",
+      "cmd": [
+        "git",
+        "stash"
+      ],
+      "any_arg": [
+        "clear",
+        "drop"
+      ],
+      "action": "ask",
+      "reason": "permanently drops stashed changes"
+    },
+    {
+      "id": "shared.git.stash.list",
+      "cmd": [
+        "git",
+        "stash",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.stash.show",
+      "cmd": [
+        "git",
+        "stash",
         "show"
       ],
       "action": "allow"
@@ -272,10 +3312,399 @@
       "action": "allow"
     },
     {
+      "id": "shared.git.stripspace",
+      "cmd": [
+        "git",
+        "stripspace"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.submodule.status",
+      "cmd": [
+        "git",
+        "submodule",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.symbolic-ref",
+      "cmd": [
+        "git",
+        "symbolic-ref"
+      ],
+      "max_operands": 1,
+      "action": "allow",
+      "reason": "reads a symbolic ref; a second operand changes it"
+    },
+    {
+      "id": "shared.git.symbolic-ref.delete",
+      "cmd": [
+        "git",
+        "symbolic-ref"
+      ],
+      "any_arg": [
+        "-d",
+        "--delete"
+      ],
+      "action": "ask",
+      "reason": "deletes a symbolic ref"
+    },
+    {
+      "id": "shared.git.tag",
+      "cmd": [
+        "git",
+        "tag"
+      ],
+      "max_operands": 0,
+      "action": "allow",
+      "reason": "lists tags without an operand"
+    },
+    {
+      "id": "shared.git.tag.change",
+      "cmd": [
+        "git",
+        "tag"
+      ],
+      "any_arg": [
+        "-a",
+        "--annotate",
+        "-s",
+        "--sign",
+        "-u",
+        "--local-user",
+        "-f",
+        "--force",
+        "-d",
+        "--delete",
+        "-m",
+        "--message",
+        "-F",
+        "--file",
+        "-e",
+        "--edit",
+        "--create-reflog",
+        "--trailer"
+      ],
+      "action": "ask",
+      "reason": "this git tag option creates, changes or deletes a tag"
+    },
+    {
+      "id": "shared.git.tag.l",
+      "cmd": [
+        "git",
+        "tag",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.tag.list",
+      "cmd": [
+        "git",
+        "tag",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.update-ref",
+      "cmd": [
+        "git",
+        "update-ref"
+      ],
+      "action": "ask",
+      "reason": "changes refs directly and bypasses safety checks"
+    },
+    {
+      "id": "shared.git.verify-pack",
+      "cmd": [
+        "git",
+        "verify-pack"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.git.version",
       "cmd": [
         "git",
         "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.whatchanged.......",
+      "cmd": [
+        "git",
+        "whatchanged"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.git.worktree.list",
+      "cmd": [
+        "git",
+        "worktree",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.auth.status",
+      "cmd": [
+        "glab",
+        "auth",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.auth.status.token",
+      "cmd": [
+        "glab",
+        "auth",
+        "status"
+      ],
+      "any_arg": [
+        "-t",
+        "--show-token"
+      ],
+      "action": "deny",
+      "reason": "prints the GitLab access token"
+    },
+    {
+      "id": "shared.glab.ci.list",
+      "cmd": [
+        "glab",
+        "ci",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.ci.status",
+      "cmd": [
+        "glab",
+        "ci",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.ci.view",
+      "cmd": [
+        "glab",
+        "ci",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.issue.list",
+      "cmd": [
+        "glab",
+        "issue",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.issue.view",
+      "cmd": [
+        "glab",
+        "issue",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.mr.diff",
+      "cmd": [
+        "glab",
+        "mr",
+        "diff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.mr.list",
+      "cmd": [
+        "glab",
+        "mr",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.mr.view",
+      "cmd": [
+        "glab",
+        "mr",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.glab.repo.delete",
+      "cmd": [
+        "glab",
+        "repo",
+        "delete"
+      ],
+      "action": "deny",
+      "reason": "deletes the repository"
+    },
+    {
+      "id": "shared.glab.repo.view",
+      "cmd": [
+        "glab",
+        "repo",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gleam.version-query",
+      "cmd": [
+        "gleam",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gopass.cat",
+      "cmd": [
+        "gopass",
+        "cat"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.gopass.show",
+      "cmd": [
+        "gopass",
+        "show"
+      ],
+      "action": "deny",
+      "reason": "prints a stored password"
+    },
+    {
+      "id": "shared.gpg.K",
+      "cmd": [
+        "gpg",
+        "-K"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.check-sigs",
+      "cmd": [
+        "gpg",
+        "--check-sigs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.decrypt",
+      "cmd": [
+        "gpg"
+      ],
+      "any_arg": [
+        "-d",
+        "--decrypt"
+      ],
+      "action": "ask",
+      "reason": "prints decrypted data"
+    },
+    {
+      "id": "shared.gpg.delete-secret",
+      "cmd": [
+        "gpg"
+      ],
+      "any_arg": [
+        "--delete-secret-keys",
+        "--delete-secret-and-public-keys"
+      ],
+      "action": "deny",
+      "reason": "deletes private keys"
+    },
+    {
+      "id": "shared.gpg.export-secret",
+      "cmd": [
+        "gpg"
+      ],
+      "any_arg": [
+        "--export-secret-keys",
+        "--export-secret-subkeys"
+      ],
+      "action": "deny",
+      "reason": "exports private keys"
+    },
+    {
+      "id": "shared.gpg.fingerprint",
+      "cmd": [
+        "gpg",
+        "--fingerprint"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.k",
+      "cmd": [
+        "gpg",
+        "-k"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.list-keys",
+      "cmd": [
+        "gpg",
+        "--list-keys"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.list-public-keys",
+      "cmd": [
+        "gpg",
+        "--list-public-keys"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.list-secret-keys",
+      "cmd": [
+        "gpg",
+        "--list-secret-keys"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.list-sigs",
+      "cmd": [
+        "gpg",
+        "--list-sigs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.verify",
+      "cmd": [
+        "gpg",
+        "--verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.gpg.version-query",
+      "cmd": [
+        "gpg",
+        "--version"
       ],
       "max_args": 0,
       "action": "allow"
@@ -295,6 +3724,35 @@
       "reason": "recursive search can read secret descendants"
     },
     {
+      "id": "shared.groovy.version-query",
+      "cmd": [
+        "groovy",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.gsutil.rm.recursive",
+      "cmd": [
+        "gsutil",
+        "rm"
+      ],
+      "any_arg": [
+        "-r",
+        "-R"
+      ],
+      "action": "deny",
+      "reason": "deletes every object under the prefix"
+    },
+    {
+      "id": "shared.gzcat",
+      "cmd": [
+        "gzcat"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.gzip.version-query",
       "cmd": [
         "gzip",
@@ -304,6 +3762,163 @@
       "action": "allow"
     },
     {
+      "id": "shared.halt",
+      "cmd": [
+        "halt"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "shared.hatch.publish",
+      "cmd": [
+        "hatch",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.helm.env",
+      "cmd": [
+        "helm",
+        "env"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.helm.plugin.list",
+      "cmd": [
+        "helm",
+        "plugin",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.helm.push",
+      "cmd": [
+        "helm",
+        "push"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.helm.repo.list",
+      "cmd": [
+        "helm",
+        "repo",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.helm.search.repo",
+      "cmd": [
+        "helm",
+        "search",
+        "repo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.helm.version",
+      "cmd": [
+        "helm",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.htop.version-query",
+      "cmd": [
+        "htop",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.hyperfine.version-query",
+      "cmd": [
+        "hyperfine",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.infisical.secrets",
+      "cmd": [
+        "infisical",
+        "secrets"
+      ],
+      "action": "deny",
+      "reason": "prints stored secrets"
+    },
+    {
+      "id": "shared.iostat",
+      "cmd": [
+        "iostat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ipcs",
+      "cmd": [
+        "ipcs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.java.version-legacy",
+      "cmd": [
+        "java",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.java.version-query",
+      "cmd": [
+        "java",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.javac.version-legacy",
+      "cmd": [
+        "javac",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.javac.version-query",
+      "cmd": [
+        "javac",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.jf.rt.upload",
+      "cmd": [
+        "jf",
+        "rt",
+        "upload"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
       "id": "shared.jq.version",
       "cmd": [
         "jq",
@@ -311,6 +3926,523 @@
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "shared.julia.version-query",
+      "cmd": [
+        "julia",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.k9s.version",
+      "cmd": [
+        "k9s",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.keepassxc-cli.export",
+      "cmd": [
+        "keepassxc-cli",
+        "export"
+      ],
+      "action": "deny",
+      "reason": "exports the whole database"
+    },
+    {
+      "id": "shared.keepassxc-cli.show",
+      "cmd": [
+        "keepassxc-cli",
+        "show"
+      ],
+      "action": "deny",
+      "reason": "prints a stored entry"
+    },
+    {
+      "id": "shared.kill.15.1",
+      "cmd": [
+        "kill",
+        "-15",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.9.1",
+      "cmd": [
+        "kill",
+        "-9",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.KILL.1",
+      "cmd": [
+        "kill",
+        "-KILL",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.SIGKILL.1",
+      "cmd": [
+        "kill",
+        "-SIGKILL",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.SIGTERM.1",
+      "cmd": [
+        "kill",
+        "-SIGTERM",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.TERM.1",
+      "cmd": [
+        "kill",
+        "-TERM",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kill.x.1",
+      "cmd": [
+        "kill",
+        "--",
+        "-1"
+      ],
+      "action": "deny",
+      "reason": "signals every process the user owns"
+    },
+    {
+      "id": "shared.kind.get.clusters",
+      "cmd": [
+        "kind",
+        "get",
+        "clusters"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kind.version",
+      "cmd": [
+        "kind",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.klist",
+      "cmd": [
+        "klist"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.klist.keys",
+      "cmd": [
+        "klist"
+      ],
+      "any_arg": [
+        "-K"
+      ],
+      "action": "deny",
+      "reason": "prints Kerberos keys"
+    },
+    {
+      "id": "shared.klist.purge",
+      "cmd": [
+        "klist"
+      ],
+      "any_arg": [
+        "purge",
+        "purge_bind",
+        "add_bind"
+      ],
+      "action": "ask",
+      "reason": "removes Kerberos tickets"
+    },
+    {
+      "id": "shared.kubectl.config.current-context",
+      "cmd": [
+        "kubectl",
+        "config",
+        "current-context"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.config.get-clusters",
+      "cmd": [
+        "kubectl",
+        "config",
+        "get-clusters"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.config.get-contexts",
+      "cmd": [
+        "kubectl",
+        "config",
+        "get-contexts"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.config.get-users",
+      "cmd": [
+        "kubectl",
+        "config",
+        "get-users"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.config.view",
+      "cmd": [
+        "kubectl",
+        "config",
+        "view"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.config.view.raw",
+      "cmd": [
+        "kubectl",
+        "config",
+        "view"
+      ],
+      "any_arg": [
+        "--raw"
+      ],
+      "action": "deny",
+      "reason": "prints cluster credentials"
+    },
+    {
+      "id": "shared.kubectl.delete.all",
+      "cmd": [
+        "kubectl",
+        "delete"
+      ],
+      "any_arg": [
+        "--all",
+        "-A",
+        "--all-namespaces"
+      ],
+      "action": "deny",
+      "reason": "deletes every matching resource"
+    },
+    {
+      "id": "shared.kubectl.delete.namespace",
+      "cmd": [
+        "kubectl",
+        "delete",
+        "namespace"
+      ],
+      "action": "deny",
+      "reason": "deletes the namespace and every resource in it"
+    },
+    {
+      "id": "shared.kubectl.delete.namespaces",
+      "cmd": [
+        "kubectl",
+        "delete",
+        "namespaces"
+      ],
+      "action": "deny",
+      "reason": "deletes the namespace and every resource in it"
+    },
+    {
+      "id": "shared.kubectl.delete.ns",
+      "cmd": [
+        "kubectl",
+        "delete",
+        "ns"
+      ],
+      "action": "deny",
+      "reason": "deletes the namespace and every resource in it"
+    },
+    {
+      "id": "shared.kubectl.get.secret.output",
+      "cmd": [
+        "kubectl",
+        "get",
+        "secret"
+      ],
+      "any_arg": [
+        "-o",
+        "--output"
+      ],
+      "action": "deny",
+      "reason": "prints Kubernetes secrets"
+    },
+    {
+      "id": "shared.kubectl.get.secrets.output",
+      "cmd": [
+        "kubectl",
+        "get",
+        "secrets"
+      ],
+      "any_arg": [
+        "-o",
+        "--output"
+      ],
+      "action": "deny",
+      "reason": "prints Kubernetes secrets"
+    },
+    {
+      "id": "shared.kubectl.version.client",
+      "cmd": [
+        "kubectl",
+        "version",
+        "--client"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.version.client.o.json",
+      "cmd": [
+        "kubectl",
+        "version",
+        "--client",
+        "-o",
+        "json"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.kubectl.version.client.output-json",
+      "cmd": [
+        "kubectl",
+        "version",
+        "--client",
+        "--output=json"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ld.version-query",
+      "cmd": [
+        "ld",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.less.version-query",
+      "cmd": [
+        "less",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.libtool.version-query",
+      "cmd": [
+        "libtool",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.lldb.version-query",
+      "cmd": [
+        "lldb",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.lpass.export",
+      "cmd": [
+        "lpass",
+        "export"
+      ],
+      "action": "deny",
+      "reason": "exports the whole vault"
+    },
+    {
+      "id": "shared.lpass.show",
+      "cmd": [
+        "lpass",
+        "show"
+      ],
+      "action": "deny",
+      "reason": "prints a stored password"
+    },
+    {
+      "id": "shared.lsd.version-query",
+      "cmd": [
+        "lsd",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.lsof",
+      "cmd": [
+        "lsof"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.lua.v",
+      "cmd": [
+        "lua",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.luajit.v",
+      "cmd": [
+        "luajit",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.lz4.version-query",
+      "cmd": [
+        "lz4",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.lz4cat",
+      "cmd": [
+        "lz4cat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.lzcat",
+      "cmd": [
+        "lzcat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.m4.version-query",
+      "cmd": [
+        "m4",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.magick.version",
+      "cmd": [
+        "magick",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.make.version-query",
+      "cmd": [
+        "make",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.mamba.env.list",
+      "cmd": [
+        "mamba",
+        "env",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.mamba.list",
+      "cmd": [
+        "mamba",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.mamba.version-query",
+      "cmd": [
+        "mamba",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.meson.version-query",
+      "cmd": [
+        "meson",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.minikube.status",
+      "cmd": [
+        "minikube",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.minikube.version",
+      "cmd": [
+        "minikube",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.mkdir.outside-project",
+      "cmd": [
+        "mkdir"
+      ],
+      "outside_project": true,
+      "action": "ask",
+      "reason": "creates a directory outside the project"
     },
     {
       "id": "shared.mkfs",
@@ -353,6 +4485,121 @@
       "reason": "Can overwrite data on a block device."
     },
     {
+      "id": "shared.mongosh.version-query",
+      "cmd": [
+        "mongosh",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.mono.version-query",
+      "cmd": [
+        "mono",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.mypy.version-query",
+      "cmd": [
+        "mypy",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.mysql.version-query",
+      "cmd": [
+        "mysql",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.nano.version-query",
+      "cmd": [
+        "nano",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.nasm.v",
+      "cmd": [
+        "nasm",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.nc.exec",
+      "cmd": [
+        "nc"
+      ],
+      "any_arg": [
+        "-e",
+        "-c",
+        "--exec",
+        "--sh-exec",
+        "--lua-exec"
+      ],
+      "action": "deny",
+      "reason": "connects a shell or program to a network socket"
+    },
+    {
+      "id": "shared.ncat.exec",
+      "cmd": [
+        "ncat"
+      ],
+      "any_arg": [
+        "-e",
+        "-c",
+        "--exec",
+        "--sh-exec",
+        "--lua-exec"
+      ],
+      "action": "deny",
+      "reason": "connects a shell or program to a network socket"
+    },
+    {
+      "id": "shared.netcat.exec",
+      "cmd": [
+        "netcat"
+      ],
+      "any_arg": [
+        "-e",
+        "-c",
+        "--exec",
+        "--sh-exec",
+        "--lua-exec"
+      ],
+      "action": "deny",
+      "reason": "connects a shell or program to a network socket"
+    },
+    {
+      "id": "shared.netstat",
+      "cmd": [
+        "netstat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.nim.version-query",
+      "cmd": [
+        "nim",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.ninja.version",
       "cmd": [
         "ninja",
@@ -362,9 +4609,1237 @@
       "action": "allow"
     },
     {
+      "id": "shared.nm.plugin",
+      "cmd": [
+        "nm"
+      ],
+      "any_arg": [
+        "--plugin"
+      ],
+      "action": "ask",
+      "reason": "nm loads a plugin library with this option"
+    },
+    {
+      "id": "shared.node.v",
+      "cmd": [
+        "node",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.node.version",
       "cmd": [
         "node",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.config.list",
+      "cmd": [
+        "npm",
+        "config",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.deprecate",
+      "cmd": [
+        "npm",
+        "deprecate"
+      ],
+      "action": "ask",
+      "reason": "marks a published package as deprecated"
+    },
+    {
+      "id": "shared.npm.explain",
+      "cmd": [
+        "npm",
+        "explain"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.fund",
+      "cmd": [
+        "npm",
+        "fund"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.la",
+      "cmd": [
+        "npm",
+        "la"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.list",
+      "cmd": [
+        "npm",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.ll",
+      "cmd": [
+        "npm",
+        "ll"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.ls",
+      "cmd": [
+        "npm",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.pkg.get",
+      "cmd": [
+        "npm",
+        "pkg",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.prefix",
+      "cmd": [
+        "npm",
+        "prefix"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.publish",
+      "cmd": [
+        "npm",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.npm.query",
+      "cmd": [
+        "npm",
+        "query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.root",
+      "cmd": [
+        "npm",
+        "root"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.run",
+      "cmd": [
+        "npm",
+        "run"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.run-script",
+      "cmd": [
+        "npm",
+        "run-script"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.token",
+      "cmd": [
+        "npm",
+        "token"
+      ],
+      "action": "ask",
+      "reason": "creates, lists or revokes registry tokens"
+    },
+    {
+      "id": "shared.npm.unpublish",
+      "cmd": [
+        "npm",
+        "unpublish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.npm.v",
+      "cmd": [
+        "npm",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.version-query",
+      "cmd": [
+        "npm",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.npm.why",
+      "cmd": [
+        "npm",
+        "why"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.npx.version-query",
+      "cmd": [
+        "npx",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.nu.version-query",
+      "cmd": [
+        "nu",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.nuget.push",
+      "cmd": [
+        "nuget",
+        "push"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.nvim.version-query",
+      "cmd": [
+        "nvim",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ocaml.version",
+      "cmd": [
+        "ocaml",
+        "-version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.op.document.get",
+      "cmd": [
+        "op",
+        "document",
+        "get"
+      ],
+      "action": "deny",
+      "reason": "prints a stored document"
+    },
+    {
+      "id": "shared.op.inject",
+      "cmd": [
+        "op",
+        "inject"
+      ],
+      "action": "deny",
+      "reason": "writes stored secrets into a template"
+    },
+    {
+      "id": "shared.op.item.get",
+      "cmd": [
+        "op",
+        "item",
+        "get"
+      ],
+      "action": "deny",
+      "reason": "prints a stored item"
+    },
+    {
+      "id": "shared.op.read",
+      "cmd": [
+        "op",
+        "read"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.op.run",
+      "cmd": [
+        "op",
+        "run"
+      ],
+      "action": "ask",
+      "reason": "runs a program with stored secrets in its environment"
+    },
+    {
+      "id": "shared.op.whoami",
+      "cmd": [
+        "op",
+        "whoami"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.opam.version",
+      "cmd": [
+        "opam",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.asn1parse",
+      "cmd": [
+        "openssl",
+        "asn1parse"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.asn1parse.write",
+      "cmd": [
+        "openssl",
+        "asn1parse"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.ciphers",
+      "cmd": [
+        "openssl",
+        "ciphers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.crl",
+      "cmd": [
+        "openssl",
+        "crl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.crl.write",
+      "cmd": [
+        "openssl",
+        "crl"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.dgst",
+      "cmd": [
+        "openssl",
+        "dgst"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.dgst.write",
+      "cmd": [
+        "openssl",
+        "dgst"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.errstr",
+      "cmd": [
+        "openssl",
+        "errstr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.list",
+      "cmd": [
+        "openssl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.pkcs7",
+      "cmd": [
+        "openssl",
+        "pkcs7"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.pkcs7.write",
+      "cmd": [
+        "openssl",
+        "pkcs7"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.rand",
+      "cmd": [
+        "openssl",
+        "rand"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.rand.write",
+      "cmd": [
+        "openssl",
+        "rand"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.req",
+      "cmd": [
+        "openssl",
+        "req"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.req.write",
+      "cmd": [
+        "openssl",
+        "req"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.verify",
+      "cmd": [
+        "openssl",
+        "verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.verify.write",
+      "cmd": [
+        "openssl",
+        "verify"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.openssl.version",
+      "cmd": [
+        "openssl",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.x509",
+      "cmd": [
+        "openssl",
+        "x509"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.openssl.x509.write",
+      "cmd": [
+        "openssl",
+        "x509"
+      ],
+      "any_arg": [
+        "-out",
+        "-keyout",
+        "-signkey",
+        "-sign",
+        "-new",
+        "-newkey",
+        "-x509",
+        "-CAkey",
+        "-passout",
+        "-engine",
+        "-provider",
+        "-provider-path"
+      ],
+      "action": "ask",
+      "reason": "this openssl option writes files, signs data or loads code"
+    },
+    {
+      "id": "shared.pandoc.version-query",
+      "cmd": [
+        "pandoc",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pass",
+      "cmd": [
+        "pass"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pass.clip",
+      "cmd": [
+        "pass"
+      ],
+      "any_arg": [
+        "-c",
+        "--clip"
+      ],
+      "action": "deny",
+      "reason": "copies a password to the clipboard"
+    },
+    {
+      "id": "shared.pass.show",
+      "cmd": [
+        "pass",
+        "show"
+      ],
+      "action": "deny",
+      "reason": "prints a stored password"
+    },
+    {
+      "id": "shared.perl.version-query",
+      "cmd": [
+        "perl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pgrep",
+      "cmd": [
+        "pgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pgrep.options",
+      "cmd": [
+        "pgrep"
+      ],
+      "any_arg": [
+        "-a",
+        "--list-full"
+      ],
+      "action": "ask",
+      "reason": "shows full command lines, which can contain credentials"
+    },
+    {
+      "id": "shared.php.version-query",
+      "cmd": [
+        "php",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.cache.dir",
+      "cmd": [
+        "pip",
+        "cache",
+        "dir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.cache.info",
+      "cmd": [
+        "pip",
+        "cache",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.cache.list",
+      "cmd": [
+        "pip",
+        "cache",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.check",
+      "cmd": [
+        "pip",
+        "check"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.debug",
+      "cmd": [
+        "pip",
+        "debug"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.freeze",
+      "cmd": [
+        "pip",
+        "freeze"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.inspect",
+      "cmd": [
+        "pip",
+        "inspect"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.list",
+      "cmd": [
+        "pip",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.show",
+      "cmd": [
+        "pip",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip.version-query",
+      "cmd": [
+        "pip",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.cache.dir",
+      "cmd": [
+        "pip3",
+        "cache",
+        "dir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.cache.info",
+      "cmd": [
+        "pip3",
+        "cache",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.cache.list",
+      "cmd": [
+        "pip3",
+        "cache",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.check",
+      "cmd": [
+        "pip3",
+        "check"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.debug",
+      "cmd": [
+        "pip3",
+        "debug"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.freeze",
+      "cmd": [
+        "pip3",
+        "freeze"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.inspect",
+      "cmd": [
+        "pip3",
+        "inspect"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.list",
+      "cmd": [
+        "pip3",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.show",
+      "cmd": [
+        "pip3",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pip3.version-query",
+      "cmd": [
+        "pip3",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pipx.list",
+      "cmd": [
+        "pipx",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pipx.version-query",
+      "cmd": [
+        "pipx",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pkexec",
+      "cmd": [
+        "pkexec"
+      ],
+      "action": "deny",
+      "reason": "runs a command as another user, usually root"
+    },
+    {
+      "id": "shared.pkg-config.version-query",
+      "cmd": [
+        "pkg-config",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pkgconf.version-query",
+      "cmd": [
+        "pkgconf",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pnpm.publish",
+      "cmd": [
+        "pnpm",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.podman.compose.down.volumes",
+      "cmd": [
+        "podman",
+        "compose",
+        "down"
+      ],
+      "any_arg": [
+        "-v",
+        "--volumes"
+      ],
+      "action": "deny",
+      "reason": "deletes the project's volumes and the data in them"
+    },
+    {
+      "id": "shared.podman.compose.ps",
+      "cmd": [
+        "podman",
+        "compose",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.container.create.privileged",
+      "cmd": [
+        "podman",
+        "container",
+        "create"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.podman.container.list",
+      "cmd": [
+        "podman",
+        "container",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.container.ls",
+      "cmd": [
+        "podman",
+        "container",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.container.run.privileged",
+      "cmd": [
+        "podman",
+        "container",
+        "run"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.podman.create.privileged",
+      "cmd": [
+        "podman",
+        "create"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.podman.exec.privileged",
+      "cmd": [
+        "podman",
+        "exec"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.podman.history",
+      "cmd": [
+        "podman",
+        "history"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.image.list",
+      "cmd": [
+        "podman",
+        "image",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.image.ls",
+      "cmd": [
+        "podman",
+        "image",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.images",
+      "cmd": [
+        "podman",
+        "images"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.info",
+      "cmd": [
+        "podman",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.login",
+      "cmd": [
+        "podman",
+        "login"
+      ],
+      "action": "ask",
+      "reason": "stores registry credentials"
+    },
+    {
+      "id": "shared.podman.machine.info",
+      "cmd": [
+        "podman",
+        "machine",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.machine.list",
+      "cmd": [
+        "podman",
+        "machine",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.network.ls",
+      "cmd": [
+        "podman",
+        "network",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.pod.list",
+      "cmd": [
+        "podman",
+        "pod",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.pod.ls",
+      "cmd": [
+        "podman",
+        "pod",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.pod.ps",
+      "cmd": [
+        "podman",
+        "pod",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.port",
+      "cmd": [
+        "podman",
+        "port"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.ps",
+      "cmd": [
+        "podman",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.push",
+      "cmd": [
+        "podman",
+        "push"
+      ],
+      "action": "ask",
+      "reason": "publishes an image to a registry"
+    },
+    {
+      "id": "shared.podman.run.privileged",
+      "cmd": [
+        "podman",
+        "run"
+      ],
+      "any_arg": [
+        "--privileged"
+      ],
+      "action": "deny",
+      "reason": "a privileged container has full control of the host"
+    },
+    {
+      "id": "shared.podman.secret.ls",
+      "cmd": [
+        "podman",
+        "secret",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.stats.no-stream",
+      "cmd": [
+        "podman",
+        "stats",
+        "--no-stream"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.system.df",
+      "cmd": [
+        "podman",
+        "system",
+        "df"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.system.prune.volumes",
+      "cmd": [
+        "podman",
+        "system",
+        "prune"
+      ],
+      "any_arg": [
+        "--volumes"
+      ],
+      "action": "deny",
+      "reason": "deletes volumes and the data in them"
+    },
+    {
+      "id": "shared.podman.system.reset",
+      "cmd": [
+        "podman",
+        "system",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "removes every container, image and volume"
+    },
+    {
+      "id": "shared.podman.version",
+      "cmd": [
+        "podman",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.version-query",
+      "cmd": [
+        "podman",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.volume.ls",
+      "cmd": [
+        "podman",
+        "volume",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.podman.volume.prune",
+      "cmd": [
+        "podman",
+        "volume",
+        "prune"
+      ],
+      "action": "deny",
+      "reason": "deletes unused volumes and the data in them"
+    },
+    {
+      "id": "shared.poetry.publish",
+      "cmd": [
+        "poetry",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.poweroff",
+      "cmd": [
+        "poweroff"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "shared.pre-commit.version-query",
+      "cmd": [
+        "pre-commit",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.prettier.version-query",
+      "cmd": [
+        "prettier",
         "--version"
       ],
       "max_args": 0,
@@ -382,9 +5857,163 @@
       "reason": "printf can assign shell variables"
     },
     {
+      "id": "shared.psql.version-query",
+      "cmd": [
+        "psql",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pulumi.destroy",
+      "cmd": [
+        "pulumi",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "destroys the managed infrastructure"
+    },
+    {
+      "id": "shared.pulumi.stack.rm",
+      "cmd": [
+        "pulumi",
+        "stack",
+        "rm"
+      ],
+      "action": "deny",
+      "reason": "deletes the stack"
+    },
+    {
+      "id": "shared.pulumi.up.yes",
+      "cmd": [
+        "pulumi",
+        "up"
+      ],
+      "any_arg": [
+        "--yes",
+        "-y",
+        "--skip-preview"
+      ],
+      "action": "deny",
+      "reason": "applies changes without review"
+    },
+    {
+      "id": "shared.pyenv.version",
+      "cmd": [
+        "pyenv",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pyenv.versions",
+      "cmd": [
+        "pyenv",
+        "versions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.pypy3.version-query",
+      "cmd": [
+        "pypy3",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.pyright.version-query",
+      "cmd": [
+        "pyright",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.python.v",
+      "cmd": [
+        "python",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.python.version-query",
+      "cmd": [
+        "python",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.python3.v",
+      "cmd": [
+        "python3",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.python3.version",
       "cmd": [
         "python3",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.r.version-query",
+      "cmd": [
+        "R",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.rbenv.version",
+      "cmd": [
+        "rbenv",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.rbenv.versions",
+      "cmd": [
+        "rbenv",
+        "versions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.rclone.version-query",
+      "cmd": [
+        "rclone",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.reboot",
+      "cmd": [
+        "reboot"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "shared.redis-cli.version-query",
+      "cmd": [
+        "redis-cli",
         "--version"
       ],
       "max_args": 0,
@@ -442,9 +6071,45 @@
       "reason": "refusing to delete the root or home directory"
     },
     {
+      "id": "shared.rscript.version-query",
+      "cmd": [
+        "Rscript",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.rsync.version-query",
+      "cmd": [
+        "rsync",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ruby.version-query",
+      "cmd": [
+        "ruby",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.ruff.version",
       "cmd": [
         "ruff",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.rust-analyzer.version-query",
+      "cmd": [
+        "rust-analyzer",
         "--version"
       ],
       "max_args": 0,
@@ -460,6 +6125,60 @@
       "action": "allow"
     },
     {
+      "id": "shared.rustfmt.version-query",
+      "cmd": [
+        "rustfmt",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.rustup.component.list",
+      "cmd": [
+        "rustup",
+        "component",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.rustup.target.list",
+      "cmd": [
+        "rustup",
+        "target",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.rustup.toolchain.list",
+      "cmd": [
+        "rustup",
+        "toolchain",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.sccache.version-query",
+      "cmd": [
+        "sccache",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.screen.v",
+      "cmd": [
+        "screen",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
       "id": "shared.sd.version-query",
       "cmd": [
         "sd",
@@ -467,6 +6186,19 @@
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "shared.sdiff.output",
+      "cmd": [
+        "sdiff"
+      ],
+      "any_arg": [
+        "-o",
+        "--output",
+        "--diff-program"
+      ],
+      "action": "ask",
+      "reason": "this sdiff option writes a merged file or runs an external program"
     },
     {
       "id": "shared.shellcheck.version-query",
@@ -485,6 +6217,48 @@
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "shared.shuf.output",
+      "cmd": [
+        "shuf"
+      ],
+      "any_arg": [
+        "-o",
+        "--output"
+      ],
+      "action": "ask",
+      "reason": "shuf writes its result to a file with this option"
+    },
+    {
+      "id": "shared.shutdown",
+      "cmd": [
+        "shutdown"
+      ],
+      "action": "deny",
+      "reason": "shuts down or restarts the computer"
+    },
+    {
+      "id": "shared.skopeo.version-query",
+      "cmd": [
+        "skopeo",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.sops.decrypt",
+      "cmd": [
+        "sops"
+      ],
+      "any_arg": [
+        "-d",
+        "--decrypt",
+        "decrypt"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted secrets"
     },
     {
       "id": "shared.sort.file-list",
@@ -513,12 +6287,176 @@
       "reason": "this sort option writes a file or runs an external program"
     },
     {
+      "id": "shared.sqlite3.version-query",
+      "cmd": [
+        "sqlite3",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.ssh-add.L",
+      "cmd": [
+        "ssh-add",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ssh-add.l",
+      "cmd": [
+        "ssh-add",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ssh-add.remove",
+      "cmd": [
+        "ssh-add"
+      ],
+      "any_arg": [
+        "-D",
+        "-d",
+        "-x",
+        "-X"
+      ],
+      "action": "ask",
+      "reason": "removes or locks the identities in the SSH agent"
+    },
+    {
+      "id": "shared.ssh-keygen.l",
+      "cmd": [
+        "ssh-keygen",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ssh.G",
+      "cmd": [
+        "ssh",
+        "-G"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.ssh.G.config",
+      "cmd": [
+        "ssh",
+        "-G"
+      ],
+      "any_arg": [
+        "-F",
+        "-o"
+      ],
+      "action": "ask",
+      "reason": "a custom configuration can run commands through Match exec"
+    },
+    {
+      "id": "shared.ssh.V",
+      "cmd": [
+        "ssh",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.stack.version-query",
+      "cmd": [
+        "stack",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.starship.version-query",
+      "cmd": [
+        "starship",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.su",
+      "cmd": [
+        "su"
+      ],
+      "action": "deny",
+      "reason": "runs a command as another user, usually root"
+    },
+    {
       "id": "shared.sudo",
       "cmd": [
         "sudo"
       ],
       "action": "deny",
       "reason": "do not escalate privileges"
+    },
+    {
+      "id": "shared.sudoedit",
+      "cmd": [
+        "sudoedit"
+      ],
+      "action": "deny",
+      "reason": "runs a command as another user, usually root"
+    },
+    {
+      "id": "shared.svn.version-query",
+      "cmd": [
+        "svn",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.swift.package-registry.publish",
+      "cmd": [
+        "swift",
+        "package-registry",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.swift.version-query",
+      "cmd": [
+        "swift",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.swiftc.version-query",
+      "cmd": [
+        "swiftc",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.sysctl.a",
+      "cmd": [
+        "sysctl",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.sysctl.all",
+      "cmd": [
+        "sysctl",
+        "--all"
+      ],
+      "action": "allow"
     },
     {
       "id": "shared.tar.version",
@@ -530,9 +6468,334 @@
       "action": "allow"
     },
     {
+      "id": "shared.terraform.apply.auto",
+      "cmd": [
+        "terraform",
+        "apply"
+      ],
+      "any_arg": [
+        "-auto-approve",
+        "-destroy"
+      ],
+      "action": "deny",
+      "reason": "applies changes without review"
+    },
+    {
+      "id": "shared.terraform.destroy",
+      "cmd": [
+        "terraform",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "destroys the managed infrastructure"
+    },
+    {
+      "id": "shared.terraform.fmt.check",
+      "cmd": [
+        "terraform",
+        "fmt",
+        "-check"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.terraform.force-unlock",
+      "cmd": [
+        "terraform",
+        "force-unlock"
+      ],
+      "action": "ask",
+      "reason": "removes a state lock another run may hold"
+    },
+    {
+      "id": "shared.terraform.state.rm",
+      "cmd": [
+        "terraform",
+        "state",
+        "rm"
+      ],
+      "action": "ask",
+      "reason": "removes resources from state"
+    },
+    {
+      "id": "shared.terraform.workspace.list",
+      "cmd": [
+        "terraform",
+        "workspace",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.terraform.workspace.show",
+      "cmd": [
+        "terraform",
+        "workspace",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.tmux.V",
+      "cmd": [
+        "tmux",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.tofu.apply.auto",
+      "cmd": [
+        "tofu",
+        "apply"
+      ],
+      "any_arg": [
+        "-auto-approve",
+        "-destroy"
+      ],
+      "action": "deny",
+      "reason": "applies changes without review"
+    },
+    {
+      "id": "shared.tofu.destroy",
+      "cmd": [
+        "tofu",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "destroys the managed infrastructure"
+    },
+    {
+      "id": "shared.tofu.fmt.check",
+      "cmd": [
+        "tofu",
+        "fmt",
+        "-check"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.tofu.force-unlock",
+      "cmd": [
+        "tofu",
+        "force-unlock"
+      ],
+      "action": "ask",
+      "reason": "removes a state lock another run may hold"
+    },
+    {
+      "id": "shared.tofu.state.rm",
+      "cmd": [
+        "tofu",
+        "state",
+        "rm"
+      ],
+      "action": "ask",
+      "reason": "removes resources from state"
+    },
+    {
+      "id": "shared.tofu.workspace.list",
+      "cmd": [
+        "tofu",
+        "workspace",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.tofu.workspace.show",
+      "cmd": [
+        "tofu",
+        "workspace",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.tokei.version-query",
+      "cmd": [
+        "tokei",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.touch.outside-project",
+      "cmd": [
+        "touch"
+      ],
+      "outside_project": true,
+      "action": "ask",
+      "reason": "creates or modifies a file outside the project"
+    },
+    {
+      "id": "shared.tree.output",
+      "cmd": [
+        "tree"
+      ],
+      "any_arg": [
+        "-o",
+        "-R"
+      ],
+      "action": "ask",
+      "reason": "this tree option writes an output file or an HTML index into each directory"
+    },
+    {
+      "id": "shared.tree.version-query",
+      "cmd": [
+        "tree",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.truncate.outside-project",
+      "cmd": [
+        "truncate"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "can empty files outside the project"
+    },
+    {
+      "id": "shared.tsc.version-query",
+      "cmd": [
+        "tsc",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.twine.upload",
+      "cmd": [
+        "twine",
+        "upload"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.unzip.Z",
+      "cmd": [
+        "unzip",
+        "-Z"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.unzip.l",
+      "cmd": [
+        "unzip",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.unzip.t",
+      "cmd": [
+        "unzip",
+        "-t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.unzip.v",
+      "cmd": [
+        "unzip",
+        "-v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.uv.publish",
+      "cmd": [
+        "uv",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.uv.tool.list",
+      "cmd": [
+        "uv",
+        "tool",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.uv.version",
       "cmd": [
         "uv",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.valgrind.version-query",
+      "cmd": [
+        "valgrind",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.vault.kv.get",
+      "cmd": [
+        "vault",
+        "kv",
+        "get"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.vault.read",
+      "cmd": [
+        "vault",
+        "read"
+      ],
+      "action": "deny",
+      "reason": "prints a stored secret"
+    },
+    {
+      "id": "shared.vault.status",
+      "cmd": [
+        "vault",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.vault.token.create",
+      "cmd": [
+        "vault",
+        "token",
+        "create"
+      ],
+      "action": "deny",
+      "reason": "creates and prints a new token"
+    },
+    {
+      "id": "shared.vim.version-query",
+      "cmd": [
+        "vim",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.virtualenv.version-query",
+      "cmd": [
+        "virtualenv",
         "--version"
       ],
       "max_args": 0,
@@ -548,6 +6811,38 @@
       ],
       "action": "ask",
       "reason": "reads paths from another file"
+    },
+    {
+      "id": "shared.wget.version-query",
+      "cmd": [
+        "wget",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.wget2.version-query",
+      "cmd": [
+        "wget2",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.whatis",
+      "cmd": [
+        "whatis"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.who",
+      "cmd": [
+        "who"
+      ],
+      "action": "allow"
     },
     {
       "id": "shared.whoami",
@@ -580,6 +6875,178 @@
       "action": "allow"
     },
     {
+      "id": "shared.xzcat",
+      "cmd": [
+        "xzcat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.xzdiff",
+      "cmd": [
+        "xzdiff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.xzgrep",
+      "cmd": [
+        "xzgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.xzgrep.r",
+      "cmd": [
+        "xzgrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
+    },
+    {
+      "id": "shared.yarn.npm.publish",
+      "cmd": [
+        "yarn",
+        "npm",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.yarn.publish",
+      "cmd": [
+        "yarn",
+        "publish"
+      ],
+      "action": "deny",
+      "reason": "publishes a package to a registry, which cannot be fully undone"
+    },
+    {
+      "id": "shared.yasm.version-query",
+      "cmd": [
+        "yasm",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.yq.version-query",
+      "cmd": [
+        "yq",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.zcat",
+      "cmd": [
+        "zcat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zcmp",
+      "cmd": [
+        "zcmp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zdiff",
+      "cmd": [
+        "zdiff"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zegrep",
+      "cmd": [
+        "zegrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zegrep.r",
+      "cmd": [
+        "zegrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
+    },
+    {
+      "id": "shared.zfgrep",
+      "cmd": [
+        "zfgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zfgrep.r",
+      "cmd": [
+        "zfgrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
+    },
+    {
+      "id": "shared.zgrep",
+      "cmd": [
+        "zgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zgrep.r",
+      "cmd": [
+        "zgrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
+    },
+    {
+      "id": "shared.zig.version",
+      "cmd": [
+        "zig",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "shared.zipinfo",
+      "cmd": [
+        "zipinfo"
+      ],
+      "action": "allow"
+    },
+    {
       "id": "shared.zstd.version-query",
       "cmd": [
         "zstd",
@@ -587,6 +7054,34 @@
       ],
       "max_args": 0,
       "action": "allow"
+    },
+    {
+      "id": "shared.zstdcat",
+      "cmd": [
+        "zstdcat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zstdgrep",
+      "cmd": [
+        "zstdgrep"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "shared.zstdgrep.r",
+      "cmd": [
+        "zstdgrep"
+      ],
+      "any_arg": [
+        "-r",
+        "-R",
+        "--recursive",
+        "--dereference-recursive"
+      ],
+      "action": "ask",
+      "reason": "recursive search can read secret descendants"
     }
   ],
   "review_commands": {

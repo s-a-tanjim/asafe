@@ -1,9 +1,11 @@
 {
   "extends": "builtin",
-  "mode": "strict",
+  "mode": { "commands": "strict", "files": "strict" },
+  "audit": { "max_bytes": 10485760, "level": "info" },
   "on_deny_message": null,
   "rw": [],
   "override_projects": [],
   "overrides": {},
+  "secrets": { "add": [], "remove": [] },
   "rules": []
 }

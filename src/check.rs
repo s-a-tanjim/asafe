@@ -16,12 +16,77 @@ pub enum Action {
     Deny,
 }
 
-#[derive(Deserialize, Default, Clone, Copy, PartialEq)]
+#[derive(Deserialize, Default, Clone, Copy, PartialEq, Debug)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
     #[default]
     Strict,
     Warn,
+}
+
+/// The mode for each kind of check. `"mode": "warn"` sets both, and
+/// `"mode": {"commands": "warn"}` sets one, leaving the other strict.
+#[derive(Deserialize, Default, Clone, Copy, PartialEq, Debug)]
+#[serde(from = "ModeSetting")]
+pub struct Modes {
+    pub commands: Mode,
+    pub files: Mode,
+}
+
+impl Modes {
+    pub fn of(&self, kind: Kind) -> Mode {
+        match kind {
+            Kind::Command => self.commands,
+            Kind::File => self.files,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(
+    untagged,
+    expecting = "`mode` must be \"strict\", \"warn\" or an object with `commands` and `files`"
+)]
+enum ModeSetting {
+    Both(Mode),
+    Split(SplitModes),
+}
+
+#[derive(Deserialize)]
+#[serde(default, deny_unknown_fields)]
+struct SplitModes {
+    commands: Mode,
+    files: Mode,
+}
+
+impl Default for SplitModes {
+    fn default() -> Self {
+        Self {
+            commands: Mode::Strict,
+            files: Mode::Strict,
+        }
+    }
+}
+
+impl From<ModeSetting> for Modes {
+    fn from(setting: ModeSetting) -> Self {
+        match setting {
+            ModeSetting::Both(mode) => Self {
+                commands: mode,
+                files: mode,
+            },
+            ModeSetting::Split(SplitModes { commands, files }) => Self { commands, files },
+        }
+    }
+}
+
+/// What a finding is about. File access covers secret paths and
+/// `.agentignore`; every other check, including protected configuration,
+/// is a command check.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Kind {
+    Command,
+    File,
 }
 
 #[derive(Deserialize, serde::Serialize)]
@@ -133,8 +198,11 @@ impl Rule {
                                 && arg.rsplit_once('.').is_some_and(|(base, ext)| {
                                     ext.eq_ignore_ascii_case("exe") && base.eq_ignore_ascii_case(c)
                                 }))
-                    } else if matches!(self.shell, Some(Dialect::PowerShell | Dialect::Cmd))
-                        && c.starts_with(['-', '/'])
+                    } else if (matches!(self.shell, Some(Dialect::PowerShell | Dialect::Cmd))
+                        && c.starts_with(['-', '/']))
+                        // Windows programs ignore case in subcommands and `/` switches.
+                        // Dash options keep their case: `-v` and `-V` can differ.
+                        || (windows && !c.starts_with('-'))
                     {
                         arg.eq_ignore_ascii_case(c)
                     } else {
@@ -178,6 +246,15 @@ impl Rule {
                     let parameter = arg.split(':').next().unwrap_or(arg);
                     (matches!(self.shell, Some(Dialect::Cmd | Dialect::PowerShell))
                         && arg.eq_ignore_ascii_case(flag))
+                        // A restrictive rule also catches `/S`, `/s:host` and `/Add`
+                        // when a Windows shell runs the program.
+                        || (windows
+                            && self.action != Action::Allow
+                            && (arg.eq_ignore_ascii_case(flag)
+                                || (flag.starts_with('/')
+                                    && arg
+                                        .split_once(':')
+                                        .is_some_and(|(name, _)| name.eq_ignore_ascii_case(flag)))))
                         || (self.action != Action::Allow
                             && self.shell == Some(Dialect::PowerShell)
                             && parameter.starts_with('-')
@@ -209,8 +286,12 @@ pub struct Checker<'a> {
     cwd_known: bool,
     depth: u8,
     pub matched: Vec<&'a Rule>,
+    /// The strictest verdict from every check.
     pub action: Action,
-    pub reasons: Vec<String>,
+    /// The strictest verdict from each kind of check.
+    pub command_action: Action,
+    pub file_action: Action,
+    pub reasons: Vec<(Kind, String)>,
 }
 
 impl<'a> Checker<'a> {
@@ -222,14 +303,30 @@ impl<'a> Checker<'a> {
             depth: 0,
             matched: vec![],
             action: Action::Allow,
+            command_action: Action::Allow,
+            file_action: Action::Allow,
             reasons: vec![],
         }
     }
 
     pub fn flag(&mut self, action: Action, why: String) {
+        self.flag_as(Kind::Command, action, why);
+    }
+
+    /// Record a finding about access to a secret or excluded file.
+    pub fn flag_file(&mut self, action: Action, why: String) {
+        self.flag_as(Kind::File, action, why);
+    }
+
+    fn flag_as(&mut self, kind: Kind, action: Action, why: String) {
         self.action = self.action.max(action);
-        if !self.reasons.contains(&why) {
-            self.reasons.push(why);
+        let slot = match kind {
+            Kind::Command => &mut self.command_action,
+            Kind::File => &mut self.file_action,
+        };
+        *slot = (*slot).max(action);
+        if !self.reasons.iter().any(|(_, r)| *r == why) {
+            self.reasons.push((kind, why));
         }
     }
 
@@ -392,7 +489,9 @@ impl<'a> Checker<'a> {
                         &path,
                         matches!(
                             name.as_str(),
-                            "rm" | "remove-item"
+                            "rm" | "mkdir"
+                                | "touch"
+                                | "remove-item"
                                 | "del"
                                 | "erase"
                                 | "rd"
@@ -546,16 +645,40 @@ impl<'a> Checker<'a> {
     }
 
     pub fn check_path(&mut self, p: &str, write: bool) {
+        // File access findings do not end the check: in warn mode for files,
+        // the command checks below must still apply to the same path.
         let literal = paths::expand(&self.cwd, p);
-        if paths::secret(&literal) {
-            return self.flag(Action::Deny, format!("`{p}` is a secret path"));
+        if let Some(name) = paths::secret_match(&literal) {
+            self.flag_file(
+                Action::Deny,
+                format!("`{p}` is a secret path (matches `{name}`)"),
+            );
         }
         let Ok(abs) = self.resolve(p) else {
             return self.flag(Action::Ask, format!("cannot resolve path `{p}`"));
         };
-        if paths::secret(&abs) {
-            self.flag(Action::Deny, format!("`{p}` is a secret path"));
-        } else if protected(&abs) || protected(&literal) {
+        if let Some(name) = paths::secret_match(&abs) {
+            self.flag_file(
+                Action::Deny,
+                format!("`{p}` is a secret path (matches `{name}`)"),
+            );
+        }
+        match [&abs, &literal]
+            .into_iter()
+            .map(|path| paths::agent_ignored(path))
+            .collect::<std::io::Result<Vec<_>>>()
+        {
+            Ok(found) if found.contains(&true) => self.flag_file(
+                Action::Deny,
+                format!("`{p}` is excluded by {}", paths::AGENTIGNORE),
+            ),
+            Ok(_) => {}
+            Err(e) => self.flag_file(
+                Action::Ask,
+                format!("cannot read exclusions for `{p}`: {e}"),
+            ),
+        }
+        if protected(&abs) || protected(&literal) {
             self.flag(
                 if write { Action::Deny } else { Action::Ask },
                 format!("`{p}` is protected configuration"),
@@ -571,7 +694,7 @@ impl<'a> Checker<'a> {
     }
 }
 
-/// Files the agent must not rewrite: asafe's own rules and the harness hook settings.
+/// Files the agent must not rewrite: asafe's own rules, `.agentignore` and the harness hook settings.
 pub fn protected(p: &Path) -> bool {
     let file = p
         .file_name()
@@ -592,8 +715,10 @@ pub fn protected(p: &Path) -> bool {
             })
             .collect()
     });
-    matches!(file.as_str(), ".asafe.json" | ".safe.json")
-        || roots.iter().any(|d| p.starts_with(d))
+    matches!(
+        file.as_str(),
+        ".asafe.json" | ".safe.json" | paths::AGENTIGNORE
+    ) || roots.iter().any(|d| p.starts_with(d))
         || component(".asafe")
         || crate::config::legacy_dirs()
             .iter()

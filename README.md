@@ -164,14 +164,21 @@ The hook appends this text to the reason whenever it returns `deny`, including w
 
 The global rules file is `~/.asafe/rules.json` on Linux and macOS, or `%APPDATA%\asafe\rules.json` on Windows. If the file is missing, run `asafe init` from any directory to create it.
 
-Set the top-level `mode` in that file to choose how the checker handles commands everywhere, including outside a project. The default, `"strict"`, enforces the policy verdict. With `"warn"`, the checker allows commands that would trigger an ask or deny and records the original verdict in the audit log. To switch modes, edit just the `mode` field. A minimal global file for warn mode looks like this.
+Set the top-level `mode` in that file to choose how the checker handles each kind of check everywhere, including outside a project. The default, `"strict"`, enforces the policy verdict. With `"warn"`, the checker allows the action, shows a warning and records the original verdict in the audit log. `mode` has two parts:
+
+- `commands` covers command rules, shell syntax, protected configuration and other path checks.
+- `files` covers access to secret paths and paths excluded by `.agentignore`.
+
+This global file only warns about commands but still blocks secret and excluded files.
 
 ```json
 {
   "extends": "builtin",
-  "mode": "warn"
+  "mode": { "commands": "warn", "files": "strict" }
 }
 ```
+
+A part you leave out stays `"strict"`. A single value such as `"mode": "warn"` sets both parts. When one action breaks both kinds of rule, only the strict part decides the verdict. For example, with the setting above, `sudo cat .env` is still denied because of `.env`. The sandbox ignores `mode` and always withholds secret and excluded files.
 
 To customize a built-in rule, use the ID that `asafe explain` prints.
 
@@ -185,6 +192,51 @@ To customize a built-in rule, use the ID that `asafe explain` prints.
 ```
 
 A project can tighten the policy with its own `.asafe.json`. Unknown commands always ask.
+
+### Secret files
+
+asafe denies any path with a part named like a credential store, such as `.ssh`, `.aws`, `.env`, `.env.*` or a browser profile folder. The template `.env.example` stays readable. The sandbox withholds the same paths. Use `secrets` in the global rules file to change the list. Each entry is a file or directory name, matched without case, and can use `*`, `?` and `[...]`. An entry starting with `!` is an exception, as in `.gitignore`.
+
+```json
+{
+  "extends": "builtin",
+  "secrets": {
+    "add": ["*.pem", ".vault-token", "!.env.sample"],
+    "remove": ["edge"]
+  }
+}
+```
+
+`asafe check` names the entry that matched, for example ``secret path (matches `edge`)``. A project's `.asafe.json` can add names or remove exceptions. Removing names and adding exceptions work only in the global file and in projects listed in `override_projects`.
+
+### Exclude files with `.agentignore`
+
+List files the agent must not touch in a `.agentignore` file. It uses the same syntax and matching rules as `.gitignore`, including nested files, `!` negation, `**`, anchoring with `/` and directory-only patterns.
+
+```gitignore
+*.pem
+/customer-data/
+!customer-data/schema.json
+```
+
+The checker denies reads and writes of matching paths, and `asafe run` keeps them out of the sandbox. The agent cannot edit `.agentignore` itself.
+
+### Audit log
+
+Edit `audit` in your global rules file to choose the maximum size in bytes and which policy verdicts to record. These are the defaults.
+
+```json
+"audit": { "max_bytes": 10485760, "level": "info" }
+```
+
+| Level | Verdicts recorded |
+|---|---|
+| `info` | Allow, ask, and deny |
+| `warn` | Ask and deny |
+| `error` | Deny |
+| `off` | None |
+
+Before a new record would exceed the limit, asafe saves the previous records in `audit.jsonl.1` and starts `audit.jsonl` again. It keeps one archive. The default allows up to 10 MiB per file. Levels use the original policy verdict, including in warn mode.
 
 ## Sandbox
 

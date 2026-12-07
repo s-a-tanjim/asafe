@@ -51,7 +51,10 @@ pub fn run(
 }
 
 pub(super) fn private_path(path: &Path) -> bool {
-    crate::paths::secret(path) || crate::check::protected(path)
+    crate::paths::secret(path)
+        || crate::check::protected(path)
+        // An unreadable exclusion file withholds the path rather than exposing it.
+        || crate::paths::agent_ignored(path).unwrap_or(true)
 }
 
 /// A hook running inside the sandbox needs its policy and a writable log.
@@ -61,8 +64,16 @@ fn explicit_policy_file(path: &Path, writable: bool) -> bool {
         return false;
     }
     if writable {
-        let log = crate::config::config_dir().join("audit.jsonl");
-        return !log.is_symlink() && log.canonicalize().is_ok_and(|p| p == path);
+        let dir = crate::config::config_dir();
+        return [crate::audit::ACTIVE, crate::audit::ARCHIVE]
+            .iter()
+            .any(|name| {
+                let log = dir.join(name);
+                !log.is_symlink() && log.canonicalize().is_ok_and(|p| p == path)
+            })
+            && std::fs::File::open(path)
+                .and_then(|f| crate::paths::single_link(&f))
+                .unwrap_or(false);
     }
     crate::check::protected(path)
 }
@@ -90,19 +101,7 @@ fn user_grants(root: &Path, grants: &mut Vec<PathBuf>) -> std::io::Result<bool> 
         }
         #[cfg(windows)]
         {
-            use std::os::windows::io::AsRawHandle;
-            use windows_sys::Win32::Storage::FileSystem::{
-                BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle,
-            };
-            if !meta.is_file() {
-                return Ok(false);
-            }
-            let file = std::fs::File::open(root)?;
-            let mut info = BY_HANDLE_FILE_INFORMATION::default();
-            if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            return Ok(info.nNumberOfLinks == 1);
+            return Ok(meta.is_file() && crate::paths::single_link(&std::fs::File::open(root)?)?);
         }
     }
     let mut children = Vec::new();

@@ -1,0 +1,9107 @@
+{
+  "rules": [
+    {
+      "id": "linux.systemctl.version-query",
+      "cmd": [
+        "systemctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.version-query",
+      "cmd": [
+        "loginctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostnamectl.version-query",
+      "cmd": [
+        "hostnamectl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.version-query",
+      "cmd": [
+        "timedatectl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.version-query",
+      "cmd": [
+        "localectl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.networkctl.version-query",
+      "cmd": [
+        "networkctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.resolvectl.version-query",
+      "cmd": [
+        "resolvectl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.busctl.version-query",
+      "cmd": [
+        "busctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.coredumpctl.version-query",
+      "cmd": [
+        "coredumpctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.version-query",
+      "cmd": [
+        "systemd-analyze",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.udevadm.version-query",
+      "cmd": [
+        "udevadm",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.bootctl.version-query",
+      "cmd": [
+        "bootctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.machinectl.version-query",
+      "cmd": [
+        "machinectl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.mount.version-query",
+      "cmd": [
+        "mount",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.umount.version-query",
+      "cmd": [
+        "umount",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.version-query",
+      "cmd": [
+        "losetup",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.fdisk.version-query",
+      "cmd": [
+        "fdisk",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.version-query",
+      "cmd": [
+        "sfdisk",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.wipefs.version-query",
+      "cmd": [
+        "wipefs",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.swapon.version-query",
+      "cmd": [
+        "swapon",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.chrt.version-query",
+      "cmd": [
+        "chrt",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ionice.version-query",
+      "cmd": [
+        "ionice",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.taskset.version-query",
+      "cmd": [
+        "taskset",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.renice.version-query",
+      "cmd": [
+        "renice",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmesg.version-query",
+      "cmd": [
+        "dmesg",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.logger.version-query",
+      "cmd": [
+        "logger",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hexdump.version-query",
+      "cmd": [
+        "hexdump",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.flock.version-query",
+      "cmd": [
+        "flock",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.getopt.version-query",
+      "cmd": [
+        "getopt",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ipcs.version-query",
+      "cmd": [
+        "ipcs",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.free.version-query",
+      "cmd": [
+        "free",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.vmstat.version-query",
+      "cmd": [
+        "vmstat",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.pgrep.version-query",
+      "cmd": [
+        "pgrep",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.pkill.version-query",
+      "cmd": [
+        "pkill",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.slabtop.version-query",
+      "cmd": [
+        "slabtop",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.sysctl.version-query",
+      "cmd": [
+        "sysctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.watch.version-query",
+      "cmd": [
+        "watch",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ps.version-query",
+      "cmd": [
+        "ps",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.version-query",
+      "cmd": [
+        "apt",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-get.version-query",
+      "cmd": [
+        "apt-get",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.version-query",
+      "cmd": [
+        "apt-cache",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.version-query",
+      "cmd": [
+        "dpkg",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.version-query",
+      "cmd": [
+        "dpkg-deb",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.version-query",
+      "cmd": [
+        "rpm",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.version-query",
+      "cmd": [
+        "pacman",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.zypper.version-query",
+      "cmd": [
+        "zypper",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.version-query",
+      "cmd": [
+        "apk",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.version-query",
+      "cmd": [
+        "snap",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.version-query",
+      "cmd": [
+        "flatpak",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix.version-query",
+      "cmd": [
+        "nix",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.version-query",
+      "cmd": [
+        "iptables",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.version-query",
+      "cmd": [
+        "ip6tables",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.version-query",
+      "cmd": [
+        "nft",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ufw.version-query",
+      "cmd": [
+        "ufw",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.version-query",
+      "cmd": [
+        "firewall-cmd",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.version-query",
+      "cmd": [
+        "nmcli",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.version-query",
+      "cmd": [
+        "ethtool",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.version-query",
+      "cmd": [
+        "mdadm",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.cryptsetup.version-query",
+      "cmd": [
+        "cryptsetup",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.parted.version-query",
+      "cmd": [
+        "parted",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.strace.version-query",
+      "cmd": [
+        "strace",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ltrace.version-query",
+      "cmd": [
+        "ltrace",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.perf.version-query",
+      "cmd": [
+        "perf",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-open.version-query",
+      "cmd": [
+        "xdg-open",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-mime.version-query",
+      "cmd": [
+        "xdg-mime",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.setfacl.version-query",
+      "cmd": [
+        "setfacl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.version-query",
+      "cmd": [
+        "smartctl",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.version-query",
+      "cmd": [
+        "btrfs",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.iw.version-query",
+      "cmd": [
+        "iw",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.route.version-query",
+      "cmd": [
+        "route",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.arp.version-query",
+      "cmd": [
+        "arp",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.killall.version-query",
+      "cmd": [
+        "killall",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.version-query",
+      "cmd": [
+        "upower",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.version-query",
+      "cmd": [
+        "xrandr",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.apparmor_parser.version-query",
+      "cmd": [
+        "apparmor_parser",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.kmod.version-query",
+      "cmd": [
+        "kmod",
+        "--version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.V",
+      "cmd": [
+        "ip",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.tc.V",
+      "cmd": [
+        "tc",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.bridge.V",
+      "cmd": [
+        "bridge",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.V",
+      "cmd": [
+        "hdparm",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.e2fsck.V",
+      "cmd": [
+        "e2fsck",
+        "-V"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.version",
+      "cmd": [
+        "nvme",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.zfs.version",
+      "cmd": [
+        "zfs",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.version",
+      "cmd": [
+        "zpool",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.lvm.version",
+      "cmd": [
+        "lvm",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.version",
+      "cmd": [
+        "dmsetup",
+        "version"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl",
+      "cmd": [
+        "systemctl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.failed",
+      "cmd": [
+        "systemctl",
+        "--failed"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user",
+      "cmd": [
+        "systemctl",
+        "--user"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.status",
+      "cmd": [
+        "systemctl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.show",
+      "cmd": [
+        "systemctl",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.cat",
+      "cmd": [
+        "systemctl",
+        "cat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.is-active",
+      "cmd": [
+        "systemctl",
+        "is-active"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.is-enabled",
+      "cmd": [
+        "systemctl",
+        "is-enabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.is-failed",
+      "cmd": [
+        "systemctl",
+        "is-failed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.is-system-running",
+      "cmd": [
+        "systemctl",
+        "is-system-running"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-units",
+      "cmd": [
+        "systemctl",
+        "list-units"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-unit-files",
+      "cmd": [
+        "systemctl",
+        "list-unit-files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-sockets",
+      "cmd": [
+        "systemctl",
+        "list-sockets"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-timers",
+      "cmd": [
+        "systemctl",
+        "list-timers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-jobs",
+      "cmd": [
+        "systemctl",
+        "list-jobs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-dependencies",
+      "cmd": [
+        "systemctl",
+        "list-dependencies"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-automounts",
+      "cmd": [
+        "systemctl",
+        "list-automounts"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-paths",
+      "cmd": [
+        "systemctl",
+        "list-paths"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.list-machines",
+      "cmd": [
+        "systemctl",
+        "list-machines"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.get-default",
+      "cmd": [
+        "systemctl",
+        "get-default"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.status",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.show",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.cat",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "cat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.is-active",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "is-active"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.is-enabled",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "is-enabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.is-failed",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "is-failed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.is-system-running",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "is-system-running"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-units",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-units"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-unit-files",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-unit-files"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-sockets",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-sockets"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-timers",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-timers"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-jobs",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-jobs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-dependencies",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-dependencies"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-automounts",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-automounts"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-paths",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-paths"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.list-machines",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "list-machines"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.user.get-default",
+      "cmd": [
+        "systemctl",
+        "--user",
+        "get-default"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemctl.poweroff",
+      "cmd": [
+        "systemctl",
+        "poweroff"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.reboot",
+      "cmd": [
+        "systemctl",
+        "reboot"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.halt",
+      "cmd": [
+        "systemctl",
+        "halt"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.kexec",
+      "cmd": [
+        "systemctl",
+        "kexec"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.suspend",
+      "cmd": [
+        "systemctl",
+        "suspend"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.hibernate",
+      "cmd": [
+        "systemctl",
+        "hibernate"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.hybrid-sleep",
+      "cmd": [
+        "systemctl",
+        "hybrid-sleep"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.suspend-then-hibernate",
+      "cmd": [
+        "systemctl",
+        "suspend-then-hibernate"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.soft-reboot",
+      "cmd": [
+        "systemctl",
+        "soft-reboot"
+      ],
+      "action": "deny",
+      "reason": "stops, restarts or suspends the machine the agent runs on"
+    },
+    {
+      "id": "linux.systemctl.rescue",
+      "cmd": [
+        "systemctl",
+        "rescue"
+      ],
+      "action": "deny",
+      "reason": "switches the system to another target and stops running services"
+    },
+    {
+      "id": "linux.systemctl.emergency",
+      "cmd": [
+        "systemctl",
+        "emergency"
+      ],
+      "action": "deny",
+      "reason": "switches the system to another target and stops running services"
+    },
+    {
+      "id": "linux.systemctl.default",
+      "cmd": [
+        "systemctl",
+        "default"
+      ],
+      "action": "deny",
+      "reason": "switches the system to another target and stops running services"
+    },
+    {
+      "id": "linux.systemctl.isolate",
+      "cmd": [
+        "systemctl",
+        "isolate"
+      ],
+      "action": "deny",
+      "reason": "switches the system to another target and stops running services"
+    },
+    {
+      "id": "linux.systemctl.remote",
+      "cmd": [
+        "systemctl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.loginctl.remote",
+      "cmd": [
+        "loginctl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.hostnamectl.remote",
+      "cmd": [
+        "hostnamectl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.timedatectl.remote",
+      "cmd": [
+        "timedatectl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.localectl.remote",
+      "cmd": [
+        "localectl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.machinectl.remote",
+      "cmd": [
+        "machinectl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.busctl.remote",
+      "cmd": [
+        "busctl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.systemd-analyze.remote",
+      "cmd": [
+        "systemd-analyze"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.coredumpctl.remote",
+      "cmd": [
+        "coredumpctl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.journalctl",
+      "cmd": [
+        "journalctl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.journalctl.options",
+      "cmd": [
+        "journalctl"
+      ],
+      "any_arg": [
+        "--vacuum-size",
+        "--vacuum-time",
+        "--vacuum-files",
+        "--rotate",
+        "--flush",
+        "--sync",
+        "--relinquish-var",
+        "--smart-relinquish-var",
+        "--setup-keys",
+        "--update-catalog",
+        "--cursor-file"
+      ],
+      "action": "ask",
+      "reason": "this journalctl option deletes, rotates or writes journal files"
+    },
+    {
+      "id": "linux.journalctl.remote",
+      "cmd": [
+        "journalctl"
+      ],
+      "any_arg": [
+        "-H",
+        "--host",
+        "-M",
+        "--machine"
+      ],
+      "action": "ask",
+      "reason": "this option runs the command against another host, container or machine"
+    },
+    {
+      "id": "linux.loginctl",
+      "cmd": [
+        "loginctl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.list-sessions",
+      "cmd": [
+        "loginctl",
+        "list-sessions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.list-users",
+      "cmd": [
+        "loginctl",
+        "list-users"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.list-seats",
+      "cmd": [
+        "loginctl",
+        "list-seats"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.show-session",
+      "cmd": [
+        "loginctl",
+        "show-session"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.show-user",
+      "cmd": [
+        "loginctl",
+        "show-user"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.show-seat",
+      "cmd": [
+        "loginctl",
+        "show-seat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.session-status",
+      "cmd": [
+        "loginctl",
+        "session-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.user-status",
+      "cmd": [
+        "loginctl",
+        "user-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.loginctl.seat-status",
+      "cmd": [
+        "loginctl",
+        "seat-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostnamectl",
+      "cmd": [
+        "hostnamectl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostnamectl.status",
+      "cmd": [
+        "hostnamectl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl",
+      "cmd": [
+        "timedatectl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.status",
+      "cmd": [
+        "timedatectl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.show",
+      "cmd": [
+        "timedatectl",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.list-timezones",
+      "cmd": [
+        "timedatectl",
+        "list-timezones"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.timesync-status",
+      "cmd": [
+        "timedatectl",
+        "timesync-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.timedatectl.show-timesync",
+      "cmd": [
+        "timedatectl",
+        "show-timesync"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl",
+      "cmd": [
+        "localectl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.status",
+      "cmd": [
+        "localectl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-locales",
+      "cmd": [
+        "localectl",
+        "list-locales"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-keymaps",
+      "cmd": [
+        "localectl",
+        "list-keymaps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-x11-keymap-models",
+      "cmd": [
+        "localectl",
+        "list-x11-keymap-models"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-x11-keymap-layouts",
+      "cmd": [
+        "localectl",
+        "list-x11-keymap-layouts"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-x11-keymap-variants",
+      "cmd": [
+        "localectl",
+        "list-x11-keymap-variants"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.localectl.list-x11-keymap-options",
+      "cmd": [
+        "localectl",
+        "list-x11-keymap-options"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.networkctl",
+      "cmd": [
+        "networkctl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.networkctl.list",
+      "cmd": [
+        "networkctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.networkctl.status",
+      "cmd": [
+        "networkctl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.networkctl.lldp",
+      "cmd": [
+        "networkctl",
+        "lldp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.resolvectl",
+      "cmd": [
+        "resolvectl"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.resolvectl.status",
+      "cmd": [
+        "resolvectl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.resolvectl.statistics",
+      "cmd": [
+        "resolvectl",
+        "statistics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.busctl.list",
+      "cmd": [
+        "busctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.busctl.status",
+      "cmd": [
+        "busctl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.coredumpctl.list",
+      "cmd": [
+        "coredumpctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.coredumpctl.info",
+      "cmd": [
+        "coredumpctl",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.coredumpctl.options",
+      "cmd": [
+        "coredumpctl"
+      ],
+      "any_arg": [
+        "-o",
+        "--output",
+        "--debugger",
+        "-A",
+        "--debugger-arguments"
+      ],
+      "action": "ask",
+      "reason": "this coredumpctl option writes a core file or starts a debugger"
+    },
+    {
+      "id": "linux.systemd-analyze.time",
+      "cmd": [
+        "systemd-analyze",
+        "time"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.blame",
+      "cmd": [
+        "systemd-analyze",
+        "blame"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.critical-chain",
+      "cmd": [
+        "systemd-analyze",
+        "critical-chain"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.calendar",
+      "cmd": [
+        "systemd-analyze",
+        "calendar"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.timestamp",
+      "cmd": [
+        "systemd-analyze",
+        "timestamp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.timespan",
+      "cmd": [
+        "systemd-analyze",
+        "timespan"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.cat-config",
+      "cmd": [
+        "systemd-analyze",
+        "cat-config"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.unit-paths",
+      "cmd": [
+        "systemd-analyze",
+        "unit-paths"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.security",
+      "cmd": [
+        "systemd-analyze",
+        "security"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.syscall-filter",
+      "cmd": [
+        "systemd-analyze",
+        "syscall-filter"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.exit-status",
+      "cmd": [
+        "systemd-analyze",
+        "exit-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.capability",
+      "cmd": [
+        "systemd-analyze",
+        "capability"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.plot",
+      "cmd": [
+        "systemd-analyze",
+        "plot"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.dot",
+      "cmd": [
+        "systemd-analyze",
+        "dot"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.inspect-elf",
+      "cmd": [
+        "systemd-analyze",
+        "inspect-elf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.log-level",
+      "cmd": [
+        "systemd-analyze",
+        "log-level"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.log-target",
+      "cmd": [
+        "systemd-analyze",
+        "log-target"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-analyze.service-watchdogs",
+      "cmd": [
+        "systemd-analyze",
+        "service-watchdogs"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.udevadm.info",
+      "cmd": [
+        "udevadm",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.udevadm.info.cleanup",
+      "cmd": [
+        "udevadm",
+        "info"
+      ],
+      "any_arg": [
+        "--cleanup-db",
+        "-c"
+      ],
+      "action": "ask",
+      "reason": "udevadm deletes its device database with this option"
+    },
+    {
+      "id": "linux.udevadm.monitor",
+      "cmd": [
+        "udevadm",
+        "monitor"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.machinectl.list",
+      "cmd": [
+        "machinectl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.machinectl.list-images",
+      "cmd": [
+        "machinectl",
+        "list-images"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.machinectl.status",
+      "cmd": [
+        "machinectl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bootctl.status",
+      "cmd": [
+        "bootctl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bootctl.list",
+      "cmd": [
+        "bootctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bootctl.is-installed",
+      "cmd": [
+        "bootctl",
+        "is-installed"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-detect-virt",
+      "cmd": [
+        "systemd-detect-virt"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-cgls",
+      "cmd": [
+        "systemd-cgls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-path",
+      "cmd": [
+        "systemd-path"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-escape",
+      "cmd": [
+        "systemd-escape"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-creds.list",
+      "cmd": [
+        "systemd-creds",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-creds.has-tpm2",
+      "cmd": [
+        "systemd-creds",
+        "has-tpm2"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.systemd-creds.decrypt",
+      "cmd": [
+        "systemd-creds",
+        "decrypt"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted service credentials"
+    },
+    {
+      "id": "linux.systemd-creds.cat",
+      "cmd": [
+        "systemd-creds",
+        "cat"
+      ],
+      "action": "deny",
+      "reason": "prints decrypted service credentials"
+    },
+    {
+      "id": "linux.run0",
+      "cmd": [
+        "run0"
+      ],
+      "action": "deny",
+      "reason": "runs a command as another user, usually root"
+    },
+    {
+      "id": "linux.ip.address",
+      "cmd": [
+        "ip",
+        "address"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.address.show",
+      "cmd": [
+        "ip",
+        "address",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.addr",
+      "cmd": [
+        "ip",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.addr.show",
+      "cmd": [
+        "ip",
+        "addr",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.a",
+      "cmd": [
+        "ip",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.a.show",
+      "cmd": [
+        "ip",
+        "a",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.link",
+      "cmd": [
+        "ip",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.link.show",
+      "cmd": [
+        "ip",
+        "link",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.l",
+      "cmd": [
+        "ip",
+        "l"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.l.show",
+      "cmd": [
+        "ip",
+        "l",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.route",
+      "cmd": [
+        "ip",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.route.show",
+      "cmd": [
+        "ip",
+        "route",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.r",
+      "cmd": [
+        "ip",
+        "r"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.r.show",
+      "cmd": [
+        "ip",
+        "r",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.neighbour",
+      "cmd": [
+        "ip",
+        "neighbour"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.neighbour.show",
+      "cmd": [
+        "ip",
+        "neighbour",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.neigh",
+      "cmd": [
+        "ip",
+        "neigh"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.neigh.show",
+      "cmd": [
+        "ip",
+        "neigh",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.n",
+      "cmd": [
+        "ip",
+        "n"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.n.show",
+      "cmd": [
+        "ip",
+        "n",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.rule",
+      "cmd": [
+        "ip",
+        "rule"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.rule.show",
+      "cmd": [
+        "ip",
+        "rule",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.maddress",
+      "cmd": [
+        "ip",
+        "maddress"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.maddress.show",
+      "cmd": [
+        "ip",
+        "maddress",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.maddr",
+      "cmd": [
+        "ip",
+        "maddr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.maddr.show",
+      "cmd": [
+        "ip",
+        "maddr",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.netns",
+      "cmd": [
+        "ip",
+        "netns"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.netns.show",
+      "cmd": [
+        "ip",
+        "netns",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.tunnel",
+      "cmd": [
+        "ip",
+        "tunnel"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.tunnel.show",
+      "cmd": [
+        "ip",
+        "tunnel",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.tuntap",
+      "cmd": [
+        "ip",
+        "tuntap"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.tuntap.show",
+      "cmd": [
+        "ip",
+        "tuntap",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.nexthop",
+      "cmd": [
+        "ip",
+        "nexthop"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.nexthop.show",
+      "cmd": [
+        "ip",
+        "nexthop",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.mroute",
+      "cmd": [
+        "ip",
+        "mroute"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.mroute.show",
+      "cmd": [
+        "ip",
+        "mroute",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.netconf",
+      "cmd": [
+        "ip",
+        "netconf"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.netconf.show",
+      "cmd": [
+        "ip",
+        "netconf",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.ntable",
+      "cmd": [
+        "ip",
+        "ntable"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.ntable.show",
+      "cmd": [
+        "ip",
+        "ntable",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.token",
+      "cmd": [
+        "ip",
+        "token"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.token.show",
+      "cmd": [
+        "ip",
+        "token",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.vrf",
+      "cmd": [
+        "ip",
+        "vrf"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.vrf.show",
+      "cmd": [
+        "ip",
+        "vrf",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.netns.list",
+      "cmd": [
+        "ip",
+        "netns",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.route.list",
+      "cmd": [
+        "ip",
+        "route",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.addr",
+      "cmd": [
+        "ip",
+        "-br",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.a",
+      "cmd": [
+        "ip",
+        "-br",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.link",
+      "cmd": [
+        "ip",
+        "-br",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.route",
+      "cmd": [
+        "ip",
+        "-br",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.4.addr",
+      "cmd": [
+        "ip",
+        "-4",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.4.a",
+      "cmd": [
+        "ip",
+        "-4",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.4.link",
+      "cmd": [
+        "ip",
+        "-4",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.4.route",
+      "cmd": [
+        "ip",
+        "-4",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.6.addr",
+      "cmd": [
+        "ip",
+        "-6",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.6.a",
+      "cmd": [
+        "ip",
+        "-6",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.6.link",
+      "cmd": [
+        "ip",
+        "-6",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.6.route",
+      "cmd": [
+        "ip",
+        "-6",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.c.addr",
+      "cmd": [
+        "ip",
+        "-c",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.c.a",
+      "cmd": [
+        "ip",
+        "-c",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.c.link",
+      "cmd": [
+        "ip",
+        "-c",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.c.route",
+      "cmd": [
+        "ip",
+        "-c",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.j.addr",
+      "cmd": [
+        "ip",
+        "-j",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.j.a",
+      "cmd": [
+        "ip",
+        "-j",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.j.link",
+      "cmd": [
+        "ip",
+        "-j",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.j.route",
+      "cmd": [
+        "ip",
+        "-j",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.s.addr",
+      "cmd": [
+        "ip",
+        "-s",
+        "addr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.s.a",
+      "cmd": [
+        "ip",
+        "-s",
+        "a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.s.link",
+      "cmd": [
+        "ip",
+        "-s",
+        "link"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.s.route",
+      "cmd": [
+        "ip",
+        "-s",
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.addr.show",
+      "cmd": [
+        "ip",
+        "-br",
+        "addr",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.br.link.show",
+      "cmd": [
+        "ip",
+        "-br",
+        "link",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.route.get",
+      "cmd": [
+        "ip",
+        "route",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip.monitor",
+      "cmd": [
+        "ip",
+        "monitor"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ss",
+      "cmd": [
+        "ss"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ss.options",
+      "cmd": [
+        "ss"
+      ],
+      "any_arg": [
+        "-K",
+        "--kill",
+        "-D",
+        "--diag"
+      ],
+      "action": "ask",
+      "reason": "ss closes sockets or writes raw diagnostics to a file with this option"
+    },
+    {
+      "id": "linux.ethtool",
+      "cmd": [
+        "ethtool"
+      ],
+      "max_args": 1,
+      "action": "allow",
+      "reason": "one interface name only"
+    },
+    {
+      "id": "linux.ethtool.i",
+      "cmd": [
+        "ethtool",
+        "-i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.S",
+      "cmd": [
+        "ethtool",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.k",
+      "cmd": [
+        "ethtool",
+        "-k"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.g",
+      "cmd": [
+        "ethtool",
+        "-g"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.a",
+      "cmd": [
+        "ethtool",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.c",
+      "cmd": [
+        "ethtool",
+        "-c"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.l",
+      "cmd": [
+        "ethtool",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.m",
+      "cmd": [
+        "ethtool",
+        "-m"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.T",
+      "cmd": [
+        "ethtool",
+        "-T"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.P",
+      "cmd": [
+        "ethtool",
+        "-P"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.d",
+      "cmd": [
+        "ethtool",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.e",
+      "cmd": [
+        "ethtool",
+        "-e"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.n",
+      "cmd": [
+        "ethtool",
+        "-n"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.u",
+      "cmd": [
+        "ethtool",
+        "-u"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.x",
+      "cmd": [
+        "ethtool",
+        "-x"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.driver",
+      "cmd": [
+        "ethtool",
+        "--driver"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.statistics",
+      "cmd": [
+        "ethtool",
+        "--statistics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-features",
+      "cmd": [
+        "ethtool",
+        "--show-features"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-offload",
+      "cmd": [
+        "ethtool",
+        "--show-offload"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-ring",
+      "cmd": [
+        "ethtool",
+        "--show-ring"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-pause",
+      "cmd": [
+        "ethtool",
+        "--show-pause"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-coalesce",
+      "cmd": [
+        "ethtool",
+        "--show-coalesce"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-channels",
+      "cmd": [
+        "ethtool",
+        "--show-channels"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-eee",
+      "cmd": [
+        "ethtool",
+        "--show-eee"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-fec",
+      "cmd": [
+        "ethtool",
+        "--show-fec"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-priv-flags",
+      "cmd": [
+        "ethtool",
+        "--show-priv-flags"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-time-stamping",
+      "cmd": [
+        "ethtool",
+        "--show-time-stamping"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-permaddr",
+      "cmd": [
+        "ethtool",
+        "--show-permaddr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.module-info",
+      "cmd": [
+        "ethtool",
+        "--module-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.register-dump",
+      "cmd": [
+        "ethtool",
+        "--register-dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.eeprom-dump",
+      "cmd": [
+        "ethtool",
+        "--eeprom-dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-ntuple",
+      "cmd": [
+        "ethtool",
+        "--show-ntuple"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-rxfh-indir",
+      "cmd": [
+        "ethtool",
+        "--show-rxfh-indir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-rxfh",
+      "cmd": [
+        "ethtool",
+        "--show-rxfh"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.show-tunnels",
+      "cmd": [
+        "ethtool",
+        "--show-tunnels"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ethtool.phy-statistics",
+      "cmd": [
+        "ethtool",
+        "--phy-statistics"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iw.dev",
+      "cmd": [
+        "iw",
+        "dev"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.iw.list",
+      "cmd": [
+        "iw",
+        "list"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.iw.phy",
+      "cmd": [
+        "iw",
+        "phy"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.iw.reg.get",
+      "cmd": [
+        "iw",
+        "reg",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli",
+      "cmd": [
+        "nmcli"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.general",
+      "cmd": [
+        "nmcli",
+        "general"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.g",
+      "cmd": [
+        "nmcli",
+        "g"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.general.hostname",
+      "cmd": [
+        "nmcli",
+        "general",
+        "hostname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.device",
+      "cmd": [
+        "nmcli",
+        "device"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.d",
+      "cmd": [
+        "nmcli",
+        "d"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.dev",
+      "cmd": [
+        "nmcli",
+        "dev"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.connection",
+      "cmd": [
+        "nmcli",
+        "connection"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.con",
+      "cmd": [
+        "nmcli",
+        "con"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.c",
+      "cmd": [
+        "nmcli",
+        "c"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.radio",
+      "cmd": [
+        "nmcli",
+        "radio"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.radio.all",
+      "cmd": [
+        "nmcli",
+        "radio",
+        "all"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.radio.wifi",
+      "cmd": [
+        "nmcli",
+        "radio",
+        "wifi"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.networking",
+      "cmd": [
+        "nmcli",
+        "networking"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.general.status",
+      "cmd": [
+        "nmcli",
+        "general",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.g.status",
+      "cmd": [
+        "nmcli",
+        "g",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.general.permissions",
+      "cmd": [
+        "nmcli",
+        "general",
+        "permissions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.device.status",
+      "cmd": [
+        "nmcli",
+        "device",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.dev.status",
+      "cmd": [
+        "nmcli",
+        "dev",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.d.status",
+      "cmd": [
+        "nmcli",
+        "d",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.device.show",
+      "cmd": [
+        "nmcli",
+        "device",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.dev.show",
+      "cmd": [
+        "nmcli",
+        "dev",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.device.wifi.list",
+      "cmd": [
+        "nmcli",
+        "device",
+        "wifi",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.dev.wifi.list",
+      "cmd": [
+        "nmcli",
+        "dev",
+        "wifi",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.d.wifi.list",
+      "cmd": [
+        "nmcli",
+        "d",
+        "wifi",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.connection.show",
+      "cmd": [
+        "nmcli",
+        "connection",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.con.show",
+      "cmd": [
+        "nmcli",
+        "con",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.c.show",
+      "cmd": [
+        "nmcli",
+        "c",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.monitor",
+      "cmd": [
+        "nmcli",
+        "monitor"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.device.monitor",
+      "cmd": [
+        "nmcli",
+        "device",
+        "monitor"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.networking.connectivity",
+      "cmd": [
+        "nmcli",
+        "networking",
+        "connectivity"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nmcli.secrets",
+      "cmd": [
+        "nmcli"
+      ],
+      "any_arg": [
+        "-s",
+        "--show-secrets"
+      ],
+      "action": "ask",
+      "reason": "nmcli prints stored network passwords with this option"
+    },
+    {
+      "id": "linux.nmcli.device.wifi.show-password",
+      "cmd": [
+        "nmcli",
+        "device",
+        "wifi",
+        "show-password"
+      ],
+      "action": "deny",
+      "reason": "prints the stored Wi-Fi password"
+    },
+    {
+      "id": "linux.nmcli.dev.wifi.show-password",
+      "cmd": [
+        "nmcli",
+        "dev",
+        "wifi",
+        "show-password"
+      ],
+      "action": "deny",
+      "reason": "prints the stored Wi-Fi password"
+    },
+    {
+      "id": "linux.nmcli.d.wifi.show-password",
+      "cmd": [
+        "nmcli",
+        "d",
+        "wifi",
+        "show-password"
+      ],
+      "action": "deny",
+      "reason": "prints the stored Wi-Fi password"
+    },
+    {
+      "id": "linux.nmcli.networking.off",
+      "cmd": [
+        "nmcli",
+        "networking",
+        "off"
+      ],
+      "action": "deny",
+      "reason": "disconnects the machine from every network"
+    },
+    {
+      "id": "linux.nmcli.radio.all.off",
+      "cmd": [
+        "nmcli",
+        "radio",
+        "all",
+        "off"
+      ],
+      "action": "deny",
+      "reason": "turns off every wireless radio"
+    },
+    {
+      "id": "linux.route",
+      "cmd": [
+        "route"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.route.n",
+      "cmd": [
+        "route",
+        "-n"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.arp.n",
+      "cmd": [
+        "arp",
+        "-n"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ifconfig",
+      "cmd": [
+        "ifconfig"
+      ],
+      "max_args": 1,
+      "action": "allow",
+      "reason": "shows one interface; more arguments change its configuration"
+    },
+    {
+      "id": "linux.iptables.L",
+      "cmd": [
+        "iptables",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.S",
+      "cmd": [
+        "iptables",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.list",
+      "cmd": [
+        "iptables",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.list-rules",
+      "cmd": [
+        "iptables",
+        "--list-rules"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.nL",
+      "cmd": [
+        "iptables",
+        "-nL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.vL",
+      "cmd": [
+        "iptables",
+        "-vL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.vnL",
+      "cmd": [
+        "iptables",
+        "-vnL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.nvL",
+      "cmd": [
+        "iptables",
+        "-nvL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.filter.L",
+      "cmd": [
+        "iptables",
+        "-t",
+        "filter",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.filter.S",
+      "cmd": [
+        "iptables",
+        "-t",
+        "filter",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.nat.L",
+      "cmd": [
+        "iptables",
+        "-t",
+        "nat",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.nat.S",
+      "cmd": [
+        "iptables",
+        "-t",
+        "nat",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.mangle.L",
+      "cmd": [
+        "iptables",
+        "-t",
+        "mangle",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.mangle.S",
+      "cmd": [
+        "iptables",
+        "-t",
+        "mangle",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.raw.L",
+      "cmd": [
+        "iptables",
+        "-t",
+        "raw",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.raw.S",
+      "cmd": [
+        "iptables",
+        "-t",
+        "raw",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.security.L",
+      "cmd": [
+        "iptables",
+        "-t",
+        "security",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.t.security.S",
+      "cmd": [
+        "iptables",
+        "-t",
+        "security",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables.change",
+      "cmd": [
+        "iptables"
+      ],
+      "any_arg": [
+        "-A",
+        "-D",
+        "-I",
+        "-R",
+        "-Z",
+        "-N",
+        "-P",
+        "-E",
+        "--append",
+        "--delete",
+        "--insert",
+        "--replace",
+        "--zero",
+        "--new-chain",
+        "--policy",
+        "--rename-chain"
+      ],
+      "action": "ask",
+      "reason": "this option changes firewall rules"
+    },
+    {
+      "id": "linux.iptables.flush",
+      "cmd": [
+        "iptables"
+      ],
+      "any_arg": [
+        "-F",
+        "--flush",
+        "-X",
+        "--delete-chain"
+      ],
+      "action": "deny",
+      "reason": "flushing or deleting chains removes firewall protection"
+    },
+    {
+      "id": "linux.iptables-save",
+      "cmd": [
+        "iptables-save"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.iptables-save.options",
+      "cmd": [
+        "iptables-save"
+      ],
+      "any_arg": [
+        "-f",
+        "--file"
+      ],
+      "action": "ask",
+      "reason": "writes the rules to a file with this option"
+    },
+    {
+      "id": "linux.ip6tables.L",
+      "cmd": [
+        "ip6tables",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.S",
+      "cmd": [
+        "ip6tables",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.list",
+      "cmd": [
+        "ip6tables",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.list-rules",
+      "cmd": [
+        "ip6tables",
+        "--list-rules"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.nL",
+      "cmd": [
+        "ip6tables",
+        "-nL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.vL",
+      "cmd": [
+        "ip6tables",
+        "-vL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.vnL",
+      "cmd": [
+        "ip6tables",
+        "-vnL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.nvL",
+      "cmd": [
+        "ip6tables",
+        "-nvL"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.filter.L",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "filter",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.filter.S",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "filter",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.nat.L",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "nat",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.nat.S",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "nat",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.mangle.L",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "mangle",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.mangle.S",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "mangle",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.raw.L",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "raw",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.raw.S",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "raw",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.security.L",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "security",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.t.security.S",
+      "cmd": [
+        "ip6tables",
+        "-t",
+        "security",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables.change",
+      "cmd": [
+        "ip6tables"
+      ],
+      "any_arg": [
+        "-A",
+        "-D",
+        "-I",
+        "-R",
+        "-Z",
+        "-N",
+        "-P",
+        "-E",
+        "--append",
+        "--delete",
+        "--insert",
+        "--replace",
+        "--zero",
+        "--new-chain",
+        "--policy",
+        "--rename-chain"
+      ],
+      "action": "ask",
+      "reason": "this option changes firewall rules"
+    },
+    {
+      "id": "linux.ip6tables.flush",
+      "cmd": [
+        "ip6tables"
+      ],
+      "any_arg": [
+        "-F",
+        "--flush",
+        "-X",
+        "--delete-chain"
+      ],
+      "action": "deny",
+      "reason": "flushing or deleting chains removes firewall protection"
+    },
+    {
+      "id": "linux.ip6tables-save",
+      "cmd": [
+        "ip6tables-save"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ip6tables-save.options",
+      "cmd": [
+        "ip6tables-save"
+      ],
+      "any_arg": [
+        "-f",
+        "--file"
+      ],
+      "action": "ask",
+      "reason": "writes the rules to a file with this option"
+    },
+    {
+      "id": "linux.nft.list",
+      "cmd": [
+        "nft",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.a.list",
+      "cmd": [
+        "nft",
+        "-a",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.s.list",
+      "cmd": [
+        "nft",
+        "-s",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.j.list",
+      "cmd": [
+        "nft",
+        "-j",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.n.list",
+      "cmd": [
+        "nft",
+        "-n",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.nn.list",
+      "cmd": [
+        "nft",
+        "-nn",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nft.change",
+      "cmd": [
+        "nft"
+      ],
+      "any_arg": [
+        ";",
+        "flush",
+        "delete",
+        "add",
+        "insert",
+        "replace",
+        "create",
+        "destroy",
+        "reset",
+        "rename",
+        "-f",
+        "--file",
+        "-i",
+        "--interactive"
+      ],
+      "action": "ask",
+      "reason": "this nft command or option changes the ruleset or reads commands from a file"
+    },
+    {
+      "id": "linux.nft.flush.ruleset",
+      "cmd": [
+        "nft",
+        "flush",
+        "ruleset"
+      ],
+      "action": "deny",
+      "reason": "removes every firewall rule"
+    },
+    {
+      "id": "linux.ufw.status",
+      "cmd": [
+        "ufw",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ufw.show",
+      "cmd": [
+        "ufw",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ufw.app.list",
+      "cmd": [
+        "ufw",
+        "app",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ufw.app.info",
+      "cmd": [
+        "ufw",
+        "app",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ufw.disable",
+      "cmd": [
+        "ufw",
+        "disable"
+      ],
+      "action": "deny",
+      "reason": "turns off the firewall"
+    },
+    {
+      "id": "linux.ufw.reset",
+      "cmd": [
+        "ufw",
+        "reset"
+      ],
+      "action": "deny",
+      "reason": "removes every firewall rule"
+    },
+    {
+      "id": "linux.firewall-cmd.state",
+      "cmd": [
+        "firewall-cmd",
+        "--state"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-active-zones",
+      "cmd": [
+        "firewall-cmd",
+        "--get-active-zones"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-default-zone",
+      "cmd": [
+        "firewall-cmd",
+        "--get-default-zone"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-zones",
+      "cmd": [
+        "firewall-cmd",
+        "--get-zones"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-services",
+      "cmd": [
+        "firewall-cmd",
+        "--get-services"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-icmptypes",
+      "cmd": [
+        "firewall-cmd",
+        "--get-icmptypes"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-zone-of-interface",
+      "cmd": [
+        "firewall-cmd",
+        "--get-zone-of-interface"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-zone-of-source",
+      "cmd": [
+        "firewall-cmd",
+        "--get-zone-of-source"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-all",
+      "cmd": [
+        "firewall-cmd",
+        "--list-all"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-all-zones",
+      "cmd": [
+        "firewall-cmd",
+        "--list-all-zones"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-services",
+      "cmd": [
+        "firewall-cmd",
+        "--list-services"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-ports",
+      "cmd": [
+        "firewall-cmd",
+        "--list-ports"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-interfaces",
+      "cmd": [
+        "firewall-cmd",
+        "--list-interfaces"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-sources",
+      "cmd": [
+        "firewall-cmd",
+        "--list-sources"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-rich-rules",
+      "cmd": [
+        "firewall-cmd",
+        "--list-rich-rules"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-forward-ports",
+      "cmd": [
+        "firewall-cmd",
+        "--list-forward-ports"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-protocols",
+      "cmd": [
+        "firewall-cmd",
+        "--list-protocols"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.query-service",
+      "cmd": [
+        "firewall-cmd",
+        "--query-service"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.query-port",
+      "cmd": [
+        "firewall-cmd",
+        "--query-port"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.query-masquerade",
+      "cmd": [
+        "firewall-cmd",
+        "--query-masquerade"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.info-zone",
+      "cmd": [
+        "firewall-cmd",
+        "--info-zone"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.info-service",
+      "cmd": [
+        "firewall-cmd",
+        "--info-service"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.get-log-denied",
+      "cmd": [
+        "firewall-cmd",
+        "--get-log-denied"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.list-all-policies",
+      "cmd": [
+        "firewall-cmd",
+        "--list-all-policies"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.firewall-cmd.change",
+      "cmd": [
+        "firewall-cmd"
+      ],
+      "any_arg": [
+        "--add-service",
+        "--add-port",
+        "--remove-service",
+        "--remove-port",
+        "--add-rich-rule",
+        "--remove-rich-rule",
+        "--set-default-zone",
+        "--add-interface",
+        "--remove-interface",
+        "--change-interface",
+        "--add-source",
+        "--remove-source",
+        "--add-masquerade",
+        "--remove-masquerade",
+        "--add-forward-port",
+        "--remove-forward-port",
+        "--new-zone",
+        "--delete-zone",
+        "--runtime-to-permanent",
+        "--reload",
+        "--complete-reload",
+        "--set-log-denied",
+        "--add-protocol",
+        "--remove-protocol",
+        "--panic-off"
+      ],
+      "action": "ask",
+      "reason": "this option changes the firewall configuration"
+    },
+    {
+      "id": "linux.firewall-cmd.panic",
+      "cmd": [
+        "firewall-cmd"
+      ],
+      "any_arg": [
+        "--panic-on"
+      ],
+      "action": "deny",
+      "reason": "blocks all network traffic"
+    },
+    {
+      "id": "linux.getent.passwd",
+      "cmd": [
+        "getent",
+        "passwd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.group",
+      "cmd": [
+        "getent",
+        "group"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.services",
+      "cmd": [
+        "getent",
+        "services"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.protocols",
+      "cmd": [
+        "getent",
+        "protocols"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.networks",
+      "cmd": [
+        "getent",
+        "networks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.rpc",
+      "cmd": [
+        "getent",
+        "rpc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.shells",
+      "cmd": [
+        "getent",
+        "shells"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getent.shadow",
+      "cmd": [
+        "getent",
+        "shadow"
+      ],
+      "action": "deny",
+      "reason": "prints password hashes"
+    },
+    {
+      "id": "linux.getent.gshadow",
+      "cmd": [
+        "getent",
+        "gshadow"
+      ],
+      "action": "deny",
+      "reason": "prints group password hashes"
+    },
+    {
+      "id": "linux.hostname.I",
+      "cmd": [
+        "hostname",
+        "-I"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.i",
+      "cmd": [
+        "hostname",
+        "-i"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.f",
+      "cmd": [
+        "hostname",
+        "-f"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.s",
+      "cmd": [
+        "hostname",
+        "-s"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.d",
+      "cmd": [
+        "hostname",
+        "-d"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.A",
+      "cmd": [
+        "hostname",
+        "-A"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.a",
+      "cmd": [
+        "hostname",
+        "-a"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.fqdn",
+      "cmd": [
+        "hostname",
+        "--fqdn"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.long",
+      "cmd": [
+        "hostname",
+        "--long"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.short",
+      "cmd": [
+        "hostname",
+        "--short"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.domain",
+      "cmd": [
+        "hostname",
+        "--domain"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.all-ip-addresses",
+      "cmd": [
+        "hostname",
+        "--all-ip-addresses"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.all-fqdns",
+      "cmd": [
+        "hostname",
+        "--all-fqdns"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.ip-address",
+      "cmd": [
+        "hostname",
+        "--ip-address"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostname.alias",
+      "cmd": [
+        "hostname",
+        "--alias"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.domainname",
+      "cmd": [
+        "domainname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nisdomainname",
+      "cmd": [
+        "nisdomainname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.ypdomainname",
+      "cmd": [
+        "ypdomainname"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.dnsdomainname",
+      "cmd": [
+        "dnsdomainname"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsb_release",
+      "cmd": [
+        "lsb_release"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hostid",
+      "cmd": [
+        "hostid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.users",
+      "cmd": [
+        "users"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pinky",
+      "cmd": [
+        "pinky"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lastb",
+      "cmd": [
+        "lastb"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lslogins",
+      "cmd": [
+        "lslogins"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getfacl",
+      "cmd": [
+        "getfacl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.namei",
+      "cmd": [
+        "namei"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.findmnt",
+      "cmd": [
+        "findmnt"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mountpoint",
+      "cmd": [
+        "mountpoint"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsattr",
+      "cmd": [
+        "lsattr"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getcap",
+      "cmd": [
+        "getcap"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getpcaps",
+      "cmd": [
+        "getpcaps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsmod",
+      "cmd": [
+        "lsmod"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.modinfo",
+      "cmd": [
+        "modinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lspci",
+      "cmd": [
+        "lspci"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsusb",
+      "cmd": [
+        "lsusb"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsscsi",
+      "cmd": [
+        "lsscsi"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsipc",
+      "cmd": [
+        "lsipc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lslocks",
+      "cmd": [
+        "lslocks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsns",
+      "cmd": [
+        "lsns"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsirq",
+      "cmd": [
+        "lsirq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsmem",
+      "cmd": [
+        "lsmem"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lsfd",
+      "cmd": [
+        "lsfd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pidof",
+      "cmd": [
+        "pidof"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pmap",
+      "cmd": [
+        "pmap"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pwdx",
+      "cmd": [
+        "pwdx"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mpstat",
+      "cmd": [
+        "mpstat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.numastat",
+      "cmd": [
+        "numastat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.acpi",
+      "cmd": [
+        "acpi"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.glxinfo",
+      "cmd": [
+        "glxinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.clinfo",
+      "cmd": [
+        "clinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.vainfo",
+      "cmd": [
+        "vainfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.vdpauinfo",
+      "cmd": [
+        "vdpauinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdpyinfo",
+      "cmd": [
+        "xdpyinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.wayland-info",
+      "cmd": [
+        "wayland-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getenforce",
+      "cmd": [
+        "getenforce"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sestatus",
+      "cmd": [
+        "sestatus"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.getsebool",
+      "cmd": [
+        "getsebool"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.matchpathcon",
+      "cmd": [
+        "matchpathcon"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.aa-status",
+      "cmd": [
+        "aa-status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apparmor_status",
+      "cmd": [
+        "apparmor_status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.aa-enabled",
+      "cmd": [
+        "aa-enabled"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dumpe2fs",
+      "cmd": [
+        "dumpe2fs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xfs_info",
+      "cmd": [
+        "xfs_info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm2cpio",
+      "cmd": [
+        "rpm2cpio"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-query",
+      "cmd": [
+        "dpkg-query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.expac",
+      "cmd": [
+        "expac"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactree",
+      "cmd": [
+        "pactree"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.uuidgen",
+      "cmd": [
+        "uuidgen"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.look",
+      "cmd": [
+        "look"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.last",
+      "cmd": [
+        "last"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lastlog",
+      "cmd": [
+        "lastlog"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lastlog.options",
+      "cmd": [
+        "lastlog"
+      ],
+      "any_arg": [
+        "-C",
+        "--clear",
+        "-S",
+        "--set"
+      ],
+      "action": "ask",
+      "reason": "lastlog changes login records with this option"
+    },
+    {
+      "id": "linux.utmpdump",
+      "cmd": [
+        "utmpdump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.utmpdump.options",
+      "cmd": [
+        "utmpdump"
+      ],
+      "any_arg": [
+        "-o",
+        "--output"
+      ],
+      "action": "ask",
+      "reason": "writes the converted records to a file with this option"
+    },
+    {
+      "id": "linux.mount",
+      "cmd": [
+        "mount"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.mount.l",
+      "cmd": [
+        "mount",
+        "-l"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.blkid",
+      "cmd": [
+        "blkid"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.blkid.options",
+      "cmd": [
+        "blkid"
+      ],
+      "any_arg": [
+        "-g",
+        "--garbage-collect",
+        "-c",
+        "--cache-file"
+      ],
+      "action": "ask",
+      "reason": "blkid rewrites its cache file with this option"
+    },
+    {
+      "id": "linux.swapon.show",
+      "cmd": [
+        "swapon",
+        "--show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.swapon.s",
+      "cmd": [
+        "swapon",
+        "-s"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.swapon.summary",
+      "cmd": [
+        "swapon",
+        "--summary"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup",
+      "cmd": [
+        "losetup"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.l",
+      "cmd": [
+        "losetup",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.list",
+      "cmd": [
+        "losetup",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.a",
+      "cmd": [
+        "losetup",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.all",
+      "cmd": [
+        "losetup",
+        "--all"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.j",
+      "cmd": [
+        "losetup",
+        "-j"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.losetup.associated",
+      "cmd": [
+        "losetup",
+        "--associated"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.chage.l",
+      "cmd": [
+        "chage",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.chage.list",
+      "cmd": [
+        "chage",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.faillock",
+      "cmd": [
+        "faillock"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.faillock.options",
+      "cmd": [
+        "faillock"
+      ],
+      "any_arg": [
+        "--reset"
+      ],
+      "action": "ask",
+      "reason": "clears failed login records"
+    },
+    {
+      "id": "linux.capsh.print",
+      "cmd": [
+        "capsh",
+        "--print"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pstree",
+      "cmd": [
+        "pstree"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pstree.options",
+      "cmd": [
+        "pstree"
+      ],
+      "any_arg": [
+        "-a",
+        "--arguments"
+      ],
+      "action": "ask",
+      "reason": "shows full command lines, which can contain credentials"
+    },
+    {
+      "id": "linux.pidstat",
+      "cmd": [
+        "pidstat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pidstat.options",
+      "cmd": [
+        "pidstat"
+      ],
+      "any_arg": [
+        "-e"
+      ],
+      "action": "ask",
+      "reason": "pidstat runs a program with this option"
+    },
+    {
+      "id": "linux.sar",
+      "cmd": [
+        "sar"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sar.options",
+      "cmd": [
+        "sar"
+      ],
+      "any_arg": [
+        "-o"
+      ],
+      "action": "ask",
+      "reason": "sar writes its samples to a file with this option"
+    },
+    {
+      "id": "linux.numactl.hardware",
+      "cmd": [
+        "numactl",
+        "--hardware"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.numactl.H",
+      "cmd": [
+        "numactl",
+        "-H"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.numactl.show",
+      "cmd": [
+        "numactl",
+        "--show"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.numactl.s",
+      "cmd": [
+        "numactl",
+        "-s"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.tuned-adm.active",
+      "cmd": [
+        "tuned-adm",
+        "active"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.tuned-adm.list",
+      "cmd": [
+        "tuned-adm",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.tuned-adm.recommend",
+      "cmd": [
+        "tuned-adm",
+        "recommend"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cpupower.frequency-info",
+      "cmd": [
+        "cpupower",
+        "frequency-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cpupower.idle-info",
+      "cmd": [
+        "cpupower",
+        "idle-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cpupower.info",
+      "cmd": [
+        "cpupower",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.perf.list",
+      "cmd": [
+        "perf",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.chrt.p",
+      "cmd": [
+        "chrt",
+        "-p"
+      ],
+      "max_args": 1,
+      "action": "allow",
+      "reason": "shows the current setting for one process"
+    },
+    {
+      "id": "linux.taskset.p",
+      "cmd": [
+        "taskset",
+        "-p"
+      ],
+      "max_args": 1,
+      "action": "allow",
+      "reason": "shows the current setting for one process"
+    },
+    {
+      "id": "linux.ionice.p",
+      "cmd": [
+        "ionice",
+        "-p"
+      ],
+      "max_args": 1,
+      "action": "allow",
+      "reason": "shows the current setting for one process"
+    },
+    {
+      "id": "linux.lshw",
+      "cmd": [
+        "lshw"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lshw.options",
+      "cmd": [
+        "lshw"
+      ],
+      "any_arg": [
+        "-dump"
+      ],
+      "action": "ask",
+      "reason": "lshw writes a database file with this option"
+    },
+    {
+      "id": "linux.dmidecode",
+      "cmd": [
+        "dmidecode"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmidecode.options",
+      "cmd": [
+        "dmidecode"
+      ],
+      "any_arg": [
+        "--dump-bin"
+      ],
+      "action": "ask",
+      "reason": "dmidecode writes a binary dump with this option"
+    },
+    {
+      "id": "linux.hwinfo",
+      "cmd": [
+        "hwinfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hwinfo.options",
+      "cmd": [
+        "hwinfo"
+      ],
+      "any_arg": [
+        "--log",
+        "--save-config"
+      ],
+      "action": "ask",
+      "reason": "hwinfo writes files with this option"
+    },
+    {
+      "id": "linux.sensors",
+      "cmd": [
+        "sensors"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sensors.options",
+      "cmd": [
+        "sensors"
+      ],
+      "any_arg": [
+        "-s",
+        "--set"
+      ],
+      "action": "ask",
+      "reason": "sensors writes chip settings with this option"
+    },
+    {
+      "id": "linux.upower.d",
+      "cmd": [
+        "upower",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.dump",
+      "cmd": [
+        "upower",
+        "--dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.e",
+      "cmd": [
+        "upower",
+        "-e"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.enumerate",
+      "cmd": [
+        "upower",
+        "--enumerate"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.i",
+      "cmd": [
+        "upower",
+        "-i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.upower.show-info",
+      "cmd": [
+        "upower",
+        "--show-info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvidia-smi",
+      "cmd": [
+        "nvidia-smi"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvidia-smi.L",
+      "cmd": [
+        "nvidia-smi",
+        "-L"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvidia-smi.q",
+      "cmd": [
+        "nvidia-smi",
+        "-q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvidia-smi.options",
+      "cmd": [
+        "nvidia-smi"
+      ],
+      "any_arg": [
+        "-pm",
+        "-e",
+        "-p",
+        "-c",
+        "-r",
+        "-ac",
+        "-rac",
+        "-pl",
+        "-lgc",
+        "-rgc",
+        "-lmc",
+        "-rmc",
+        "-mig",
+        "-am",
+        "-caa",
+        "-f",
+        "--persistence-mode",
+        "--ecc-config",
+        "--reset-ecc-errors",
+        "--compute-mode",
+        "--gpu-reset",
+        "--applications-clocks",
+        "--reset-applications-clocks",
+        "--power-limit",
+        "--lock-gpu-clocks",
+        "--reset-gpu-clocks",
+        "--lock-memory-clocks",
+        "--reset-memory-clocks",
+        "--multi-instance-gpu",
+        "--gom",
+        "--filename"
+      ],
+      "action": "ask",
+      "reason": "this nvidia-smi option changes GPU settings or writes a file"
+    },
+    {
+      "id": "linux.vulkaninfo",
+      "cmd": [
+        "vulkaninfo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.vulkaninfo.options",
+      "cmd": [
+        "vulkaninfo"
+      ],
+      "any_arg": [
+        "-j",
+        "--json",
+        "--html",
+        "-o",
+        "--output"
+      ],
+      "action": "ask",
+      "reason": "vulkaninfo writes a report file with this option"
+    },
+    {
+      "id": "linux.xrandr.listmonitors",
+      "cmd": [
+        "xrandr",
+        "--listmonitors"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.listactivemonitors",
+      "cmd": [
+        "xrandr",
+        "--listactivemonitors"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.listproviders",
+      "cmd": [
+        "xrandr",
+        "--listproviders"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.q",
+      "cmd": [
+        "xrandr",
+        "-q"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.query",
+      "cmd": [
+        "xrandr",
+        "--query"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.current",
+      "cmd": [
+        "xrandr",
+        "--current"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.prop",
+      "cmd": [
+        "xrandr",
+        "--prop"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr.properties",
+      "cmd": [
+        "xrandr",
+        "--properties"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xrandr",
+      "cmd": [
+        "xrandr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xset.q",
+      "cmd": [
+        "xset",
+        "q"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.wlr-randr",
+      "cmd": [
+        "wlr-randr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.setxkbmap.query",
+      "cmd": [
+        "setxkbmap",
+        "-query"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.xinput.list",
+      "cmd": [
+        "xinput",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xinput.list-props",
+      "cmd": [
+        "xinput",
+        "list-props"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-mime.query.default",
+      "cmd": [
+        "xdg-mime",
+        "query",
+        "default"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-mime.query.filetype",
+      "cmd": [
+        "xdg-mime",
+        "query",
+        "filetype"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-settings.get",
+      "cmd": [
+        "xdg-settings",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.xdg-user-dir",
+      "cmd": [
+        "xdg-user-dir"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.get",
+      "cmd": [
+        "gsettings",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.list-schemas",
+      "cmd": [
+        "gsettings",
+        "list-schemas"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.list-keys",
+      "cmd": [
+        "gsettings",
+        "list-keys"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.list-recursively",
+      "cmd": [
+        "gsettings",
+        "list-recursively"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.list-children",
+      "cmd": [
+        "gsettings",
+        "list-children"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.range",
+      "cmd": [
+        "gsettings",
+        "range"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.describe",
+      "cmd": [
+        "gsettings",
+        "describe"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.gsettings.writable",
+      "cmd": [
+        "gsettings",
+        "writable"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dconf.read",
+      "cmd": [
+        "dconf",
+        "read"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dconf.list",
+      "cmd": [
+        "dconf",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dconf.dump",
+      "cmd": [
+        "dconf",
+        "dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dconf.reset.f.x",
+      "cmd": [
+        "dconf",
+        "reset",
+        "-f",
+        "/"
+      ],
+      "action": "deny",
+      "reason": "resets every desktop setting"
+    },
+    {
+      "id": "linux.fc-list",
+      "cmd": [
+        "fc-list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.fc-match",
+      "cmd": [
+        "fc-match"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactl.info",
+      "cmd": [
+        "pactl",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactl.list",
+      "cmd": [
+        "pactl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactl.stat",
+      "cmd": [
+        "pactl",
+        "stat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactl.get-default-sink",
+      "cmd": [
+        "pactl",
+        "get-default-sink"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pactl.get-default-source",
+      "cmd": [
+        "pactl",
+        "get-default-source"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.wpctl.status",
+      "cmd": [
+        "wpctl",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.wpctl.inspect",
+      "cmd": [
+        "wpctl",
+        "inspect"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.aplay.l",
+      "cmd": [
+        "aplay",
+        "-l"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.aplay.L",
+      "cmd": [
+        "aplay",
+        "-L"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.arecord.l",
+      "cmd": [
+        "arecord",
+        "-l"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.arecord.L",
+      "cmd": [
+        "arecord",
+        "-L"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.bluetoothctl.show",
+      "cmd": [
+        "bluetoothctl",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bluetoothctl.devices",
+      "cmd": [
+        "bluetoothctl",
+        "devices"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bluetoothctl.list",
+      "cmd": [
+        "bluetoothctl",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bluetoothctl.info",
+      "cmd": [
+        "bluetoothctl",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.bluetoothctl.paired-devices",
+      "cmd": [
+        "bluetoothctl",
+        "paired-devices"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rfkill",
+      "cmd": [
+        "rfkill"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.rfkill.list",
+      "cmd": [
+        "rfkill",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rfkill.block.all",
+      "cmd": [
+        "rfkill",
+        "block",
+        "all"
+      ],
+      "action": "deny",
+      "reason": "turns off every wireless device"
+    },
+    {
+      "id": "linux.lvs",
+      "cmd": [
+        "lvs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.vgs",
+      "cmd": [
+        "vgs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pvs",
+      "cmd": [
+        "pvs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lvdisplay",
+      "cmd": [
+        "lvdisplay"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.vgdisplay",
+      "cmd": [
+        "vgdisplay"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pvdisplay",
+      "cmd": [
+        "pvdisplay"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.lvmdiskscan",
+      "cmd": [
+        "lvmdiskscan"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.ls",
+      "cmd": [
+        "dmsetup",
+        "ls"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.info",
+      "cmd": [
+        "dmsetup",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.status",
+      "cmd": [
+        "dmsetup",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.table",
+      "cmd": [
+        "dmsetup",
+        "table"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.deps",
+      "cmd": [
+        "dmsetup",
+        "deps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.targets",
+      "cmd": [
+        "dmsetup",
+        "targets"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dmsetup.keys",
+      "cmd": [
+        "dmsetup"
+      ],
+      "any_arg": [
+        "--showkeys"
+      ],
+      "action": "ask",
+      "reason": "prints encryption keys for mapped devices"
+    },
+    {
+      "id": "linux.dmsetup.remove_all",
+      "cmd": [
+        "dmsetup",
+        "remove_all"
+      ],
+      "action": "deny",
+      "reason": "removes every device-mapper device"
+    },
+    {
+      "id": "linux.dmsetup.wipe_table",
+      "cmd": [
+        "dmsetup",
+        "wipe_table"
+      ],
+      "action": "deny",
+      "reason": "replaces a device table with an error target"
+    },
+    {
+      "id": "linux.mdadm.detail",
+      "cmd": [
+        "mdadm",
+        "--detail"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.D",
+      "cmd": [
+        "mdadm",
+        "-D"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.examine",
+      "cmd": [
+        "mdadm",
+        "--examine"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.E",
+      "cmd": [
+        "mdadm",
+        "-E"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.query",
+      "cmd": [
+        "mdadm",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.Q",
+      "cmd": [
+        "mdadm",
+        "-Q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.detail-platform",
+      "cmd": [
+        "mdadm",
+        "--detail-platform"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.mdadm.zero",
+      "cmd": [
+        "mdadm"
+      ],
+      "any_arg": [
+        "--zero-superblock"
+      ],
+      "action": "deny",
+      "reason": "erases RAID metadata from a device"
+    },
+    {
+      "id": "linux.cryptsetup.status",
+      "cmd": [
+        "cryptsetup",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cryptsetup.luksdump",
+      "cmd": [
+        "cryptsetup",
+        "luksDump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cryptsetup.isluks",
+      "cmd": [
+        "cryptsetup",
+        "isLuks"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.cryptsetup.luksformat",
+      "cmd": [
+        "cryptsetup",
+        "luksFormat"
+      ],
+      "action": "deny",
+      "reason": "destroys encryption keys or data on the device"
+    },
+    {
+      "id": "linux.cryptsetup.erase",
+      "cmd": [
+        "cryptsetup",
+        "erase"
+      ],
+      "action": "deny",
+      "reason": "destroys encryption keys or data on the device"
+    },
+    {
+      "id": "linux.cryptsetup.lukserase",
+      "cmd": [
+        "cryptsetup",
+        "luksErase"
+      ],
+      "action": "deny",
+      "reason": "destroys encryption keys or data on the device"
+    },
+    {
+      "id": "linux.cryptsetup.lukskillslot",
+      "cmd": [
+        "cryptsetup",
+        "luksKillSlot"
+      ],
+      "action": "deny",
+      "reason": "destroys encryption keys or data on the device"
+    },
+    {
+      "id": "linux.cryptsetup.luksremovekey",
+      "cmd": [
+        "cryptsetup",
+        "luksRemoveKey"
+      ],
+      "action": "deny",
+      "reason": "destroys encryption keys or data on the device"
+    },
+    {
+      "id": "linux.cryptsetup.dump-key",
+      "cmd": [
+        "cryptsetup"
+      ],
+      "any_arg": [
+        "--dump-master-key",
+        "--dump-volume-key"
+      ],
+      "action": "deny",
+      "reason": "prints the volume encryption key"
+    },
+    {
+      "id": "linux.fdisk.l",
+      "cmd": [
+        "fdisk",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.fdisk.list",
+      "cmd": [
+        "fdisk",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.fdisk.x",
+      "cmd": [
+        "fdisk",
+        "-x"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.fdisk.list-details",
+      "cmd": [
+        "fdisk",
+        "--list-details"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.l",
+      "cmd": [
+        "sfdisk",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.list",
+      "cmd": [
+        "sfdisk",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.d",
+      "cmd": [
+        "sfdisk",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.dump",
+      "cmd": [
+        "sfdisk",
+        "--dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.J",
+      "cmd": [
+        "sfdisk",
+        "-J"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.json",
+      "cmd": [
+        "sfdisk",
+        "--json"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.s",
+      "cmd": [
+        "sfdisk",
+        "-s"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.show-size",
+      "cmd": [
+        "sfdisk",
+        "--show-size"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.V",
+      "cmd": [
+        "sfdisk",
+        "-V"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.verify",
+      "cmd": [
+        "sfdisk",
+        "--verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.F",
+      "cmd": [
+        "sfdisk",
+        "-F"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.list-free",
+      "cmd": [
+        "sfdisk",
+        "--list-free"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.T",
+      "cmd": [
+        "sfdisk",
+        "-T"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.list-types",
+      "cmd": [
+        "sfdisk",
+        "--list-types"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sfdisk.change",
+      "cmd": [
+        "sfdisk"
+      ],
+      "any_arg": [
+        "--delete",
+        "--wipe",
+        "--wipe-partitions",
+        "--part-type",
+        "--part-uuid",
+        "--part-label",
+        "--part-attrs",
+        "--append",
+        "--move-data",
+        "--relocate",
+        "-N",
+        "--partno"
+      ],
+      "action": "deny",
+      "reason": "changes the partition table"
+    },
+    {
+      "id": "linux.parted.l",
+      "cmd": [
+        "parted",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.parted.list",
+      "cmd": [
+        "parted",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.parted.change",
+      "cmd": [
+        "parted"
+      ],
+      "any_arg": [
+        "mklabel",
+        "mktable",
+        "mkpart",
+        "mkpartfs",
+        "rm",
+        "resizepart",
+        "resize",
+        "rescue",
+        "move"
+      ],
+      "action": "deny",
+      "reason": "changes the partition table"
+    },
+    {
+      "id": "linux.gdisk.l",
+      "cmd": [
+        "gdisk",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.p",
+      "cmd": [
+        "sgdisk",
+        "-p"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.print",
+      "cmd": [
+        "sgdisk",
+        "--print"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.v",
+      "cmd": [
+        "sgdisk",
+        "-v"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.verify",
+      "cmd": [
+        "sgdisk",
+        "--verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.i",
+      "cmd": [
+        "sgdisk",
+        "-i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.info",
+      "cmd": [
+        "sgdisk",
+        "--info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.L",
+      "cmd": [
+        "sgdisk",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.list-types",
+      "cmd": [
+        "sgdisk",
+        "--list-types"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.sgdisk.change",
+      "cmd": [
+        "sgdisk"
+      ],
+      "any_arg": [
+        "-Z",
+        "--zap-all",
+        "-z",
+        "--zap",
+        "-o",
+        "--clear",
+        "-d",
+        "--delete",
+        "-n",
+        "--new",
+        "-g",
+        "--mbrtogpt",
+        "-t",
+        "--typecode",
+        "-c",
+        "--change-name"
+      ],
+      "action": "deny",
+      "reason": "changes or erases the partition table"
+    },
+    {
+      "id": "linux.mkfs-ext2",
+      "cmd": [
+        "mkfs.ext2"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-ext3",
+      "cmd": [
+        "mkfs.ext3"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-vfat",
+      "cmd": [
+        "mkfs.vfat"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-fat",
+      "cmd": [
+        "mkfs.fat"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-msdos",
+      "cmd": [
+        "mkfs.msdos"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-ntfs",
+      "cmd": [
+        "mkfs.ntfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-exfat",
+      "cmd": [
+        "mkfs.exfat"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-f2fs",
+      "cmd": [
+        "mkfs.f2fs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-minix",
+      "cmd": [
+        "mkfs.minix"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-cramfs",
+      "cmd": [
+        "mkfs.cramfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-bfs",
+      "cmd": [
+        "mkfs.bfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-jfs",
+      "cmd": [
+        "mkfs.jfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-reiserfs",
+      "cmd": [
+        "mkfs.reiserfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-nilfs2",
+      "cmd": [
+        "mkfs.nilfs2"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-hfsplus",
+      "cmd": [
+        "mkfs.hfsplus"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-udf",
+      "cmd": [
+        "mkfs.udf"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-bcachefs",
+      "cmd": [
+        "mkfs.bcachefs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-gfs2",
+      "cmd": [
+        "mkfs.gfs2"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkfs-ocfs2",
+      "cmd": [
+        "mkfs.ocfs2"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mke2fs",
+      "cmd": [
+        "mke2fs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkdosfs",
+      "cmd": [
+        "mkdosfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkntfs",
+      "cmd": [
+        "mkntfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkexfatfs",
+      "cmd": [
+        "mkexfatfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkreiserfs",
+      "cmd": [
+        "mkreiserfs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.mkudffs",
+      "cmd": [
+        "mkudffs"
+      ],
+      "action": "deny",
+      "reason": "creates a filesystem, which erases the device"
+    },
+    {
+      "id": "linux.shred",
+      "cmd": [
+        "shred"
+      ],
+      "action": "ask",
+      "reason": "overwrites file contents so they cannot be recovered"
+    },
+    {
+      "id": "linux.shred.outside-project",
+      "cmd": [
+        "shred"
+      ],
+      "outside_project": true,
+      "action": "deny",
+      "reason": "overwrites data outside the project"
+    },
+    {
+      "id": "linux.badblocks.write",
+      "cmd": [
+        "badblocks"
+      ],
+      "any_arg": [
+        "-w"
+      ],
+      "action": "deny",
+      "reason": "the write test erases the device"
+    },
+    {
+      "id": "linux.badblocks.rewrite",
+      "cmd": [
+        "badblocks"
+      ],
+      "any_arg": [
+        "-n"
+      ],
+      "action": "ask",
+      "reason": "the read-write test rewrites every block"
+    },
+    {
+      "id": "linux.hdparm.I",
+      "cmd": [
+        "hdparm",
+        "-I"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.i",
+      "cmd": [
+        "hdparm",
+        "-i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.g",
+      "cmd": [
+        "hdparm",
+        "-g"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.C",
+      "cmd": [
+        "hdparm",
+        "-C"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.H",
+      "cmd": [
+        "hdparm",
+        "-H"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.t",
+      "cmd": [
+        "hdparm",
+        "-t"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.T",
+      "cmd": [
+        "hdparm",
+        "-T"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.hdparm.destructive",
+      "cmd": [
+        "hdparm"
+      ],
+      "any_arg": [
+        "--security-erase",
+        "--security-erase-enhanced",
+        "--security-set-pass",
+        "--security-disable",
+        "--fwdownload",
+        "--fwdownload-mode3",
+        "--fwdownload-mode3-max",
+        "--fwdownload-mode7",
+        "--make-bad-sector",
+        "--write-sector",
+        "--trim-sector-ranges",
+        "--trim-sector-ranges-stdin",
+        "--dco-restore",
+        "--dco-setmax",
+        "-N"
+      ],
+      "action": "deny",
+      "reason": "can erase, brick or corrupt the drive"
+    },
+    {
+      "id": "linux.nvme.list",
+      "cmd": [
+        "nvme",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.list-subsys",
+      "cmd": [
+        "nvme",
+        "list-subsys"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.smart-log",
+      "cmd": [
+        "nvme",
+        "smart-log"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.id-ctrl",
+      "cmd": [
+        "nvme",
+        "id-ctrl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.id-ns",
+      "cmd": [
+        "nvme",
+        "id-ns"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.error-log",
+      "cmd": [
+        "nvme",
+        "error-log"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.fw-log",
+      "cmd": [
+        "nvme",
+        "fw-log"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.show-regs",
+      "cmd": [
+        "nvme",
+        "show-regs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.get-log",
+      "cmd": [
+        "nvme",
+        "get-log"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nvme.format",
+      "cmd": [
+        "nvme",
+        "format"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.sanitize",
+      "cmd": [
+        "nvme",
+        "sanitize"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.delete-ns",
+      "cmd": [
+        "nvme",
+        "delete-ns"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.fw-download",
+      "cmd": [
+        "nvme",
+        "fw-download"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.fw-commit",
+      "cmd": [
+        "nvme",
+        "fw-commit"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.fw-activate",
+      "cmd": [
+        "nvme",
+        "fw-activate"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.write-zeroes",
+      "cmd": [
+        "nvme",
+        "write-zeroes"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.write",
+      "cmd": [
+        "nvme",
+        "write"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.write-uncor",
+      "cmd": [
+        "nvme",
+        "write-uncor"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.dsm",
+      "cmd": [
+        "nvme",
+        "dsm"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.nvme.detach-ns",
+      "cmd": [
+        "nvme",
+        "detach-ns"
+      ],
+      "action": "deny",
+      "reason": "can erase data or change the drive firmware"
+    },
+    {
+      "id": "linux.smartctl.i",
+      "cmd": [
+        "smartctl",
+        "-i"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.H",
+      "cmd": [
+        "smartctl",
+        "-H"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.a",
+      "cmd": [
+        "smartctl",
+        "-a"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.x",
+      "cmd": [
+        "smartctl",
+        "-x"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.A",
+      "cmd": [
+        "smartctl",
+        "-A"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.c",
+      "cmd": [
+        "smartctl",
+        "-c"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.l",
+      "cmd": [
+        "smartctl",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.info",
+      "cmd": [
+        "smartctl",
+        "--info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.health",
+      "cmd": [
+        "smartctl",
+        "--health"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.all",
+      "cmd": [
+        "smartctl",
+        "--all"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.xall",
+      "cmd": [
+        "smartctl",
+        "--xall"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.attributes",
+      "cmd": [
+        "smartctl",
+        "--attributes"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.capabilities",
+      "cmd": [
+        "smartctl",
+        "--capabilities"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.scan",
+      "cmd": [
+        "smartctl",
+        "--scan"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.scan-open",
+      "cmd": [
+        "smartctl",
+        "--scan-open"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.smartctl.options",
+      "cmd": [
+        "smartctl"
+      ],
+      "any_arg": [
+        "-s",
+        "--smart",
+        "-t",
+        "--test",
+        "-X",
+        "--abort",
+        "-o",
+        "--offlineauto",
+        "-S",
+        "--saveauto",
+        "--set"
+      ],
+      "action": "ask",
+      "reason": "this smartctl option changes drive settings or starts a self-test"
+    },
+    {
+      "id": "linux.zpool.status",
+      "cmd": [
+        "zpool",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.list",
+      "cmd": [
+        "zpool",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.iostat",
+      "cmd": [
+        "zpool",
+        "iostat"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.history",
+      "cmd": [
+        "zpool",
+        "history"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.get",
+      "cmd": [
+        "zpool",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.events",
+      "cmd": [
+        "zpool",
+        "events"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zfs.list",
+      "cmd": [
+        "zfs",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zfs.get",
+      "cmd": [
+        "zfs",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zfs.holds",
+      "cmd": [
+        "zfs",
+        "holds"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.zpool.destroy",
+      "cmd": [
+        "zpool",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "destroys the pool and its data"
+    },
+    {
+      "id": "linux.zpool.labelclear",
+      "cmd": [
+        "zpool",
+        "labelclear"
+      ],
+      "action": "deny",
+      "reason": "erases ZFS labels from the device"
+    },
+    {
+      "id": "linux.zfs.destroy",
+      "cmd": [
+        "zfs",
+        "destroy"
+      ],
+      "action": "deny",
+      "reason": "destroys datasets or snapshots"
+    },
+    {
+      "id": "linux.zfs.rollback",
+      "cmd": [
+        "zfs",
+        "rollback"
+      ],
+      "action": "ask",
+      "reason": "discards changes made after the snapshot"
+    },
+    {
+      "id": "linux.btrfs.filesystem.show",
+      "cmd": [
+        "btrfs",
+        "filesystem",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.filesystem.df",
+      "cmd": [
+        "btrfs",
+        "filesystem",
+        "df"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.filesystem.usage",
+      "cmd": [
+        "btrfs",
+        "filesystem",
+        "usage"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.filesystem.du",
+      "cmd": [
+        "btrfs",
+        "filesystem",
+        "du"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.subvolume.list",
+      "cmd": [
+        "btrfs",
+        "subvolume",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.subvolume.show",
+      "cmd": [
+        "btrfs",
+        "subvolume",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.subvolume.get-default",
+      "cmd": [
+        "btrfs",
+        "subvolume",
+        "get-default"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.device.stats",
+      "cmd": [
+        "btrfs",
+        "device",
+        "stats"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.device.usage",
+      "cmd": [
+        "btrfs",
+        "device",
+        "usage"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.scrub.status",
+      "cmd": [
+        "btrfs",
+        "scrub",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.balance.status",
+      "cmd": [
+        "btrfs",
+        "balance",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.qgroup.show",
+      "cmd": [
+        "btrfs",
+        "qgroup",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.property.get",
+      "cmd": [
+        "btrfs",
+        "property",
+        "get"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.inspect-internal.dump-super",
+      "cmd": [
+        "btrfs",
+        "inspect-internal",
+        "dump-super"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.btrfs.check.repair",
+      "cmd": [
+        "btrfs",
+        "check"
+      ],
+      "any_arg": [
+        "--repair",
+        "--init-csum-tree",
+        "--init-extent-tree"
+      ],
+      "action": "deny",
+      "reason": "repair mode can corrupt the filesystem"
+    },
+    {
+      "id": "linux.btrfs.rescue",
+      "cmd": [
+        "btrfs",
+        "rescue"
+      ],
+      "action": "deny",
+      "reason": "rewrites filesystem structures"
+    },
+    {
+      "id": "linux.btrfs.subvolume.delete",
+      "cmd": [
+        "btrfs",
+        "subvolume",
+        "delete"
+      ],
+      "action": "ask",
+      "reason": "deletes the subvolume and its data"
+    },
+    {
+      "id": "linux.tune2fs.l",
+      "cmd": [
+        "tune2fs",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.tune2fs.options",
+      "cmd": [
+        "tune2fs"
+      ],
+      "any_arg": [
+        "-c",
+        "-C",
+        "-e",
+        "-E",
+        "-f",
+        "-g",
+        "-i",
+        "-I",
+        "-j",
+        "-J",
+        "-L",
+        "-m",
+        "-M",
+        "-o",
+        "-O",
+        "-r",
+        "-Q",
+        "-T",
+        "-u",
+        "-U",
+        "-z"
+      ],
+      "action": "ask",
+      "reason": "this tune2fs option changes the filesystem"
+    },
+    {
+      "id": "linux.e2fsck.n",
+      "cmd": [
+        "e2fsck",
+        "-n"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.fsck.N",
+      "cmd": [
+        "fsck",
+        "-N"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.debugfs.write",
+      "cmd": [
+        "debugfs"
+      ],
+      "any_arg": [
+        "-w"
+      ],
+      "action": "deny",
+      "reason": "opens the filesystem for raw writes"
+    },
+    {
+      "id": "linux.efibootmgr",
+      "cmd": [
+        "efibootmgr"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.efibootmgr.v",
+      "cmd": [
+        "efibootmgr",
+        "-v"
+      ],
+      "max_args": 0,
+      "action": "allow"
+    },
+    {
+      "id": "linux.efibootmgr.change",
+      "cmd": [
+        "efibootmgr"
+      ],
+      "any_arg": [
+        "-B",
+        "--delete-bootnum",
+        "-c",
+        "--create",
+        "-o",
+        "--bootorder",
+        "-n",
+        "--bootnext",
+        "-A",
+        "--inactive",
+        "-a",
+        "--active",
+        "-O",
+        "--delete-bootorder",
+        "-N",
+        "--delete-bootnext",
+        "-t",
+        "--timeout",
+        "-T",
+        "--delete-timeout",
+        "-D",
+        "--remove-dups"
+      ],
+      "action": "deny",
+      "reason": "changes firmware boot entries"
+    },
+    {
+      "id": "linux.grub-install",
+      "cmd": [
+        "grub-install"
+      ],
+      "action": "deny",
+      "reason": "rewrites the boot loader"
+    },
+    {
+      "id": "linux.grub2-install",
+      "cmd": [
+        "grub2-install"
+      ],
+      "action": "deny",
+      "reason": "rewrites the boot loader"
+    },
+    {
+      "id": "linux.update-grub",
+      "cmd": [
+        "update-grub"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.grub-mkconfig",
+      "cmd": [
+        "grub-mkconfig"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.grub2-mkconfig",
+      "cmd": [
+        "grub2-mkconfig"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.update-initramfs",
+      "cmd": [
+        "update-initramfs"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.dracut",
+      "cmd": [
+        "dracut"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.mkinitcpio",
+      "cmd": [
+        "mkinitcpio"
+      ],
+      "action": "ask",
+      "reason": "regenerates boot files"
+    },
+    {
+      "id": "linux.insmod",
+      "cmd": [
+        "insmod"
+      ],
+      "action": "deny",
+      "reason": "loads code into the kernel"
+    },
+    {
+      "id": "linux.rmmod",
+      "cmd": [
+        "rmmod"
+      ],
+      "action": "deny",
+      "reason": "removes a kernel module, which can crash drivers in use"
+    },
+    {
+      "id": "linux.modprobe",
+      "cmd": [
+        "modprobe"
+      ],
+      "action": "ask",
+      "reason": "loads or removes kernel modules"
+    },
+    {
+      "id": "linux.kexec",
+      "cmd": [
+        "kexec"
+      ],
+      "action": "deny",
+      "reason": "replaces the running kernel"
+    },
+    {
+      "id": "linux.dkms.status",
+      "cmd": [
+        "dkms",
+        "status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ldconfig.p",
+      "cmd": [
+        "ldconfig",
+        "-p"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ldconfig.print-cache",
+      "cmd": [
+        "ldconfig",
+        "--print-cache"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.ldd",
+      "cmd": [
+        "ldd"
+      ],
+      "action": "ask",
+      "reason": "ldd can execute the program it inspects; use readelf -d or objdump -p for untrusted files"
+    },
+    {
+      "id": "linux.userdel",
+      "cmd": [
+        "userdel"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.deluser",
+      "cmd": [
+        "deluser"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.groupdel",
+      "cmd": [
+        "groupdel"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.delgroup",
+      "cmd": [
+        "delgroup"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.chpasswd",
+      "cmd": [
+        "chpasswd"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.visudo",
+      "cmd": [
+        "visudo"
+      ],
+      "action": "deny",
+      "reason": "changes accounts, passwords or sudo policy"
+    },
+    {
+      "id": "linux.passwd.delete",
+      "cmd": [
+        "passwd"
+      ],
+      "any_arg": [
+        "-d",
+        "--delete"
+      ],
+      "action": "deny",
+      "reason": "removes or changes an account password"
+    },
+    {
+      "id": "linux.passwd.S",
+      "cmd": [
+        "passwd",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.passwd.status",
+      "cmd": [
+        "passwd",
+        "--status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.usermod.privileged",
+      "cmd": [
+        "usermod"
+      ],
+      "any_arg": [
+        "sudo",
+        "wheel",
+        "admin",
+        "root",
+        "adm",
+        "docker",
+        "lxd",
+        "libvirt",
+        "disk",
+        "shadow",
+        "0"
+      ],
+      "action": "deny",
+      "reason": "grants membership of a privileged group or root's user ID"
+    },
+    {
+      "id": "linux.useradd.privileged",
+      "cmd": [
+        "useradd"
+      ],
+      "any_arg": [
+        "sudo",
+        "wheel",
+        "admin",
+        "root",
+        "adm",
+        "docker",
+        "lxd",
+        "libvirt",
+        "disk",
+        "shadow",
+        "0"
+      ],
+      "action": "deny",
+      "reason": "grants membership of a privileged group or root's user ID"
+    },
+    {
+      "id": "linux.adduser.privileged",
+      "cmd": [
+        "adduser"
+      ],
+      "any_arg": [
+        "sudo",
+        "wheel",
+        "admin",
+        "root",
+        "adm",
+        "docker",
+        "lxd",
+        "libvirt",
+        "disk",
+        "shadow",
+        "0"
+      ],
+      "action": "deny",
+      "reason": "grants membership of a privileged group or root's user ID"
+    },
+    {
+      "id": "linux.gpasswd.privileged",
+      "cmd": [
+        "gpasswd"
+      ],
+      "any_arg": [
+        "sudo",
+        "wheel",
+        "admin",
+        "root",
+        "adm",
+        "docker",
+        "lxd",
+        "libvirt",
+        "disk",
+        "shadow",
+        "0"
+      ],
+      "action": "deny",
+      "reason": "grants membership of a privileged group or root's user ID"
+    },
+    {
+      "id": "linux.pwck.r",
+      "cmd": [
+        "pwck",
+        "-r"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.grpck.r",
+      "cmd": [
+        "grpck",
+        "-r"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.setenforce.permissive",
+      "cmd": [
+        "setenforce"
+      ],
+      "any_arg": [
+        "0",
+        "Permissive",
+        "permissive",
+        "PERMISSIVE"
+      ],
+      "action": "deny",
+      "reason": "turns off SELinux enforcement"
+    },
+    {
+      "id": "linux.setsebool",
+      "cmd": [
+        "setsebool"
+      ],
+      "action": "ask",
+      "reason": "changes SELinux policy booleans"
+    },
+    {
+      "id": "linux.semanage.boolean.l",
+      "cmd": [
+        "semanage",
+        "boolean",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.semanage.port.l",
+      "cmd": [
+        "semanage",
+        "port",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.semanage.fcontext.l",
+      "cmd": [
+        "semanage",
+        "fcontext",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.semanage.login.l",
+      "cmd": [
+        "semanage",
+        "login",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.semanage.user.l",
+      "cmd": [
+        "semanage",
+        "user",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.aa-teardown",
+      "cmd": [
+        "aa-teardown"
+      ],
+      "action": "deny",
+      "reason": "unloads every AppArmor profile"
+    },
+    {
+      "id": "linux.aa-disable",
+      "cmd": [
+        "aa-disable"
+      ],
+      "action": "ask",
+      "reason": "disables an AppArmor profile"
+    },
+    {
+      "id": "linux.aa-complain",
+      "cmd": [
+        "aa-complain"
+      ],
+      "action": "ask",
+      "reason": "stops AppArmor from enforcing a profile"
+    },
+    {
+      "id": "linux.setcap",
+      "cmd": [
+        "setcap"
+      ],
+      "action": "deny",
+      "reason": "grants Linux capabilities to a program"
+    },
+    {
+      "id": "linux.secret-tool.lookup",
+      "cmd": [
+        "secret-tool",
+        "lookup"
+      ],
+      "action": "deny",
+      "reason": "prints a password from the keyring"
+    },
+    {
+      "id": "linux.secret-tool.search",
+      "cmd": [
+        "secret-tool",
+        "search"
+      ],
+      "action": "deny",
+      "reason": "prints passwords from the keyring"
+    },
+    {
+      "id": "linux.kwallet-query.read",
+      "cmd": [
+        "kwallet-query"
+      ],
+      "any_arg": [
+        "-r",
+        "--read-password"
+      ],
+      "action": "deny",
+      "reason": "prints a password from KWallet"
+    },
+    {
+      "id": "linux.keyctl.print",
+      "cmd": [
+        "keyctl",
+        "print"
+      ],
+      "action": "deny",
+      "reason": "prints a kernel keyring secret"
+    },
+    {
+      "id": "linux.keyctl.pipe",
+      "cmd": [
+        "keyctl",
+        "pipe"
+      ],
+      "action": "deny",
+      "reason": "prints a kernel keyring secret"
+    },
+    {
+      "id": "linux.keyctl.read",
+      "cmd": [
+        "keyctl",
+        "read"
+      ],
+      "action": "deny",
+      "reason": "prints a kernel keyring secret"
+    },
+    {
+      "id": "linux.keyctl.show",
+      "cmd": [
+        "keyctl",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.killall5",
+      "cmd": [
+        "killall5"
+      ],
+      "action": "deny",
+      "reason": "signals every process on the system"
+    },
+    {
+      "id": "linux.dpkg.l",
+      "cmd": [
+        "dpkg",
+        "-l"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.list",
+      "cmd": [
+        "dpkg",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.L",
+      "cmd": [
+        "dpkg",
+        "-L"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.listfiles",
+      "cmd": [
+        "dpkg",
+        "--listfiles"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.s",
+      "cmd": [
+        "dpkg",
+        "-s"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.status",
+      "cmd": [
+        "dpkg",
+        "--status"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.S",
+      "cmd": [
+        "dpkg",
+        "-S"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.search",
+      "cmd": [
+        "dpkg",
+        "--search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.p",
+      "cmd": [
+        "dpkg",
+        "-p"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.print-avail",
+      "cmd": [
+        "dpkg",
+        "--print-avail"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.print-architecture",
+      "cmd": [
+        "dpkg",
+        "--print-architecture"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.print-foreign-architectures",
+      "cmd": [
+        "dpkg",
+        "--print-foreign-architectures"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.get-selections",
+      "cmd": [
+        "dpkg",
+        "--get-selections"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.c",
+      "cmd": [
+        "dpkg",
+        "-c"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.contents",
+      "cmd": [
+        "dpkg",
+        "--contents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.I",
+      "cmd": [
+        "dpkg",
+        "-I"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.info",
+      "cmd": [
+        "dpkg",
+        "--info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.audit",
+      "cmd": [
+        "dpkg",
+        "--audit"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.C",
+      "cmd": [
+        "dpkg",
+        "-C"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.verify",
+      "cmd": [
+        "dpkg",
+        "--verify"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.V",
+      "cmd": [
+        "dpkg",
+        "-V"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg.compare-versions",
+      "cmd": [
+        "dpkg",
+        "--compare-versions"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.c",
+      "cmd": [
+        "dpkg-deb",
+        "-c"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.contents",
+      "cmd": [
+        "dpkg-deb",
+        "--contents"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.I",
+      "cmd": [
+        "dpkg-deb",
+        "-I"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.info",
+      "cmd": [
+        "dpkg-deb",
+        "--info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.f",
+      "cmd": [
+        "dpkg-deb",
+        "-f"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.field",
+      "cmd": [
+        "dpkg-deb",
+        "--field"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.W",
+      "cmd": [
+        "dpkg-deb",
+        "-W"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-deb.show",
+      "cmd": [
+        "dpkg-deb",
+        "--show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.search",
+      "cmd": [
+        "apt-cache",
+        "search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.show",
+      "cmd": [
+        "apt-cache",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.showpkg",
+      "cmd": [
+        "apt-cache",
+        "showpkg"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.showsrc",
+      "cmd": [
+        "apt-cache",
+        "showsrc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.depends",
+      "cmd": [
+        "apt-cache",
+        "depends"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.rdepends",
+      "cmd": [
+        "apt-cache",
+        "rdepends"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.policy",
+      "cmd": [
+        "apt-cache",
+        "policy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.madison",
+      "cmd": [
+        "apt-cache",
+        "madison"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.pkgnames",
+      "cmd": [
+        "apt-cache",
+        "pkgnames"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.stats",
+      "cmd": [
+        "apt-cache",
+        "stats"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.dump",
+      "cmd": [
+        "apt-cache",
+        "dump"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.dumpavail",
+      "cmd": [
+        "apt-cache",
+        "dumpavail"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-cache.unmet",
+      "cmd": [
+        "apt-cache",
+        "unmet"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.list",
+      "cmd": [
+        "apt",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.show",
+      "cmd": [
+        "apt",
+        "show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.search",
+      "cmd": [
+        "apt",
+        "search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.policy",
+      "cmd": [
+        "apt",
+        "policy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.depends",
+      "cmd": [
+        "apt",
+        "depends"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.rdepends",
+      "cmd": [
+        "apt",
+        "rdepends"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt.showsrc",
+      "cmd": [
+        "apt",
+        "showsrc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-mark.showmanual",
+      "cmd": [
+        "apt-mark",
+        "showmanual"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-mark.showauto",
+      "cmd": [
+        "apt-mark",
+        "showauto"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-mark.showhold",
+      "cmd": [
+        "apt-mark",
+        "showhold"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-mark.showinstall",
+      "cmd": [
+        "apt-mark",
+        "showinstall"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-file.search",
+      "cmd": [
+        "apt-file",
+        "search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-file.list",
+      "cmd": [
+        "apt-file",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apt-file.find",
+      "cmd": [
+        "apt-file",
+        "find"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-architecture",
+      "cmd": [
+        "dpkg-architecture"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dpkg-architecture.options",
+      "cmd": [
+        "dpkg-architecture"
+      ],
+      "any_arg": [
+        "-c",
+        "--command"
+      ],
+      "action": "ask",
+      "reason": "dpkg-architecture runs a command with this option"
+    },
+    {
+      "id": "linux.rpm.q",
+      "cmd": [
+        "rpm",
+        "-q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qa",
+      "cmd": [
+        "rpm",
+        "-qa"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qi",
+      "cmd": [
+        "rpm",
+        "-qi"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.ql",
+      "cmd": [
+        "rpm",
+        "-ql"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qf",
+      "cmd": [
+        "rpm",
+        "-qf"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qc",
+      "cmd": [
+        "rpm",
+        "-qc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qd",
+      "cmd": [
+        "rpm",
+        "-qd"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qR",
+      "cmd": [
+        "rpm",
+        "-qR"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qp",
+      "cmd": [
+        "rpm",
+        "-qp"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qpl",
+      "cmd": [
+        "rpm",
+        "-qpl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qpi",
+      "cmd": [
+        "rpm",
+        "-qpi"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.qpR",
+      "cmd": [
+        "rpm",
+        "-qpR"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.query",
+      "cmd": [
+        "rpm",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.querytags",
+      "cmd": [
+        "rpm",
+        "--querytags"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.K",
+      "cmd": [
+        "rpm",
+        "-K"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.checksig",
+      "cmd": [
+        "rpm",
+        "--checksig"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.showrc",
+      "cmd": [
+        "rpm",
+        "--showrc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpm.options",
+      "cmd": [
+        "rpm"
+      ],
+      "any_arg": [
+        "--eval",
+        "-E",
+        "--macros",
+        "--define",
+        "-D",
+        "--load",
+        "--rcfile",
+        "--pipe"
+      ],
+      "action": "ask",
+      "reason": "this rpm option evaluates macros or pipes output to a command, which can run programs"
+    },
+    {
+      "id": "linux.rpmquery",
+      "cmd": [
+        "rpmquery"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.rpmquery.options",
+      "cmd": [
+        "rpmquery"
+      ],
+      "any_arg": [
+        "--eval",
+        "-E",
+        "--macros",
+        "--define",
+        "-D",
+        "--load",
+        "--rcfile",
+        "--pipe"
+      ],
+      "action": "ask",
+      "reason": "this rpm option evaluates macros or pipes output to a command, which can run programs"
+    },
+    {
+      "id": "linux.dnf.history.list",
+      "cmd": [
+        "dnf",
+        "history",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.dnf.history.info",
+      "cmd": [
+        "dnf",
+        "history",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.yum.history.list",
+      "cmd": [
+        "yum",
+        "history",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.yum.history.info",
+      "cmd": [
+        "yum",
+        "history",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Q",
+      "cmd": [
+        "pacman",
+        "-Q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qi",
+      "cmd": [
+        "pacman",
+        "-Qi"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qii",
+      "cmd": [
+        "pacman",
+        "-Qii"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Ql",
+      "cmd": [
+        "pacman",
+        "-Ql"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qlq",
+      "cmd": [
+        "pacman",
+        "-Qlq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qs",
+      "cmd": [
+        "pacman",
+        "-Qs"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qo",
+      "cmd": [
+        "pacman",
+        "-Qo"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qe",
+      "cmd": [
+        "pacman",
+        "-Qe"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qeq",
+      "cmd": [
+        "pacman",
+        "-Qeq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qq",
+      "cmd": [
+        "pacman",
+        "-Qq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qqe",
+      "cmd": [
+        "pacman",
+        "-Qqe"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qm",
+      "cmd": [
+        "pacman",
+        "-Qm"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qn",
+      "cmd": [
+        "pacman",
+        "-Qn"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qdt",
+      "cmd": [
+        "pacman",
+        "-Qdt"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qdtq",
+      "cmd": [
+        "pacman",
+        "-Qdtq"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qk",
+      "cmd": [
+        "pacman",
+        "-Qk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qkk",
+      "cmd": [
+        "pacman",
+        "-Qkk"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qc",
+      "cmd": [
+        "pacman",
+        "-Qc"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Qg",
+      "cmd": [
+        "pacman",
+        "-Qg"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Ss",
+      "cmd": [
+        "pacman",
+        "-Ss"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Si",
+      "cmd": [
+        "pacman",
+        "-Si"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Sii",
+      "cmd": [
+        "pacman",
+        "-Sii"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Sl",
+      "cmd": [
+        "pacman",
+        "-Sl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Sg",
+      "cmd": [
+        "pacman",
+        "-Sg"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Fl",
+      "cmd": [
+        "pacman",
+        "-Fl"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.Fx",
+      "cmd": [
+        "pacman",
+        "-Fx"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.pacman.options",
+      "cmd": [
+        "pacman"
+      ],
+      "any_arg": [
+        "-y",
+        "--refresh",
+        "-u",
+        "--sysupgrade"
+      ],
+      "action": "ask",
+      "reason": "this pacman option downloads or upgrades packages"
+    },
+    {
+      "id": "linux.paccache.d",
+      "cmd": [
+        "paccache",
+        "-d"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.paccache.dryrun",
+      "cmd": [
+        "paccache",
+        "--dryrun"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.info",
+      "cmd": [
+        "apk",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.list",
+      "cmd": [
+        "apk",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.search",
+      "cmd": [
+        "apk",
+        "search"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.policy",
+      "cmd": [
+        "apk",
+        "policy"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.stats",
+      "cmd": [
+        "apk",
+        "stats"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.apk.version",
+      "cmd": [
+        "apk",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.list",
+      "cmd": [
+        "snap",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.version",
+      "cmd": [
+        "snap",
+        "version"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.services",
+      "cmd": [
+        "snap",
+        "services"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.connections",
+      "cmd": [
+        "snap",
+        "connections"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.aliases",
+      "cmd": [
+        "snap",
+        "aliases"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.changes",
+      "cmd": [
+        "snap",
+        "changes"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.snap.warnings",
+      "cmd": [
+        "snap",
+        "warnings"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.list",
+      "cmd": [
+        "flatpak",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.info",
+      "cmd": [
+        "flatpak",
+        "info"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.remotes",
+      "cmd": [
+        "flatpak",
+        "remotes"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.history",
+      "cmd": [
+        "flatpak",
+        "history"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.ps",
+      "cmd": [
+        "flatpak",
+        "ps"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.flatpak.permission-show",
+      "cmd": [
+        "flatpak",
+        "permission-show"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix-env.q",
+      "cmd": [
+        "nix-env",
+        "-q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix-env.query",
+      "cmd": [
+        "nix-env",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix-store.q",
+      "cmd": [
+        "nix-store",
+        "-q"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix-store.query",
+      "cmd": [
+        "nix-store",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix-channel.list",
+      "cmd": [
+        "nix-channel",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.nix.profile.list",
+      "cmd": [
+        "nix",
+        "profile",
+        "list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.update-alternatives.list",
+      "cmd": [
+        "update-alternatives",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.update-alternatives.display",
+      "cmd": [
+        "update-alternatives",
+        "--display"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.update-alternatives.query",
+      "cmd": [
+        "update-alternatives",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.update-alternatives.get-selections",
+      "cmd": [
+        "update-alternatives",
+        "--get-selections"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.alternatives.list",
+      "cmd": [
+        "alternatives",
+        "--list"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.alternatives.display",
+      "cmd": [
+        "alternatives",
+        "--display"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.alternatives.query",
+      "cmd": [
+        "alternatives",
+        "--query"
+      ],
+      "action": "allow"
+    },
+    {
+      "id": "linux.alternatives.get-selections",
+      "cmd": [
+        "alternatives",
+        "--get-selections"
+      ],
+      "action": "allow"
+    }
+  ]
+}
